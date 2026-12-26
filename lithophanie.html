@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lithophanie gestalten · 3D-Druckservice Rostock</title>
 <meta name="description" content="Ihr Foto als Leuchtbild: Foto laden, Form, Größe und Halterung wählen, im Licht ansehen und den Auftrag abschicken.">
-<!-- Kundenversion 3.13 des Generators 3D-Shop. Enthält three.js (MIT), Manifold (Apache-2.0), earcut (ISC), fflate (MIT)
+<!-- Kundenversion 3.13.1 des Generators 3D-Shop. Enthält three.js (MIT), Manifold (Apache-2.0), earcut (ISC), fflate (MIT)
      und die Schriften Fira Sans, Archivo Black (SIL OFL 1.1) – Lizenztexte in LIZENZEN.txt.
      Quellcode: github.com/fbw159/Generator_3D-Shop, Ordner quellcode/kunde. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230a2989%22%2F%3E%3Cpath%20d%3D%22M19.6%208.4%2028%205.6v6.4z%22%20fill%3D%22%23ffb44a%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M13.1%2012h5.8l1.7%2014H11.4z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M12.4%2017.6h7.2M11.9%2022h8.2%22%20stroke%3D%22%230a2989%22%20stroke-width%3D%221.7%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%226%22%20height%3D%223.6%22%20rx%3D%22.6%22%20fill%3D%22%23ffb44a%22%2F%3E%3Cpath%20d%3D%22M12.2%208%2016%205l3.8%203z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M7%2027.2h18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -10696,7 +10696,7 @@ three/build/three.module.js:
 
   // kunde/auftrag.js
   var SHOP = "3D-Druckservice Rostock";
-  var KUNDEN_VERSION = "3.13";
+  var KUNDEN_VERSION = "3.13.1";
   var $ = (s) => document.querySelector(s);
   var $$ = (s) => Array.from(document.querySelectorAll(s));
   var esc2 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -11071,6 +11071,8 @@ three/build/three.module.js:
   var S = {
     p: null,
     size: "M",
+    wish: "M",
+    // wish: gewünschte Größe, size: die nächste, die es für das Foto gibt (offered)
     gray0: null,
     gray: null,
     grayCanvas: null,
@@ -11103,10 +11105,29 @@ three/build/three.module.js:
   function sizeValue(shape, key) {
     return (SIZES[shape].find((x2) => x2[0] === key) || SIZES[shape][1])[2];
   }
-  function sized(p, key) {
+  function sized(p, key, ratio = S.ratio) {
     if (imRahmen(p)) return normalize({ ...p, rahmen: key, quer: photoIsWide(p) });
     const q = normalize({ ...p, ...p.shape === "zylinder" ? { diameter: sizeValue("zylinder", key) } : { width: sizeValue(p.shape, key) } });
-    return S.gray0 ? normalize({ ...q, ...fittedSize(q, S.gray0, S.ratio) }) : q;
+    return S.gray0 ? normalize({ ...q, ...fittedSize(q, S.gray0, ratio) }) : q;
+  }
+  function offered(p, ratio = S.ratio) {
+    if (p.shape === "zylinder" || imRahmen(p)) return sizesOf(p);
+    let last = 0;
+    return sizesOf(p).filter(([key]) => {
+      const q = sized(p, key, ratio), area2 = q.width * q.height;
+      if (area2 <= 1.2 * last) return false;
+      last = area2;
+      return true;
+    });
+  }
+  function sizeFor(p, ratio = S.ratio) {
+    const order = ["S", "M", "L"], keys = offered(p, ratio).map((x2) => x2[0]);
+    return keys.filter((k) => order.indexOf(k) <= order.indexOf(S.wish)).pop() || keys[0];
+  }
+  function sidesCut(p) {
+    if (!S.srcPhoto || S.ratio || p.shape === "zylinder" || imRahmen(p) || p.height > FIT_HMIN) return false;
+    const g = S.gray0, photo = (p.image.rotate || 0) % 2 === 1 ? g.h / g.w : g.w / g.h;
+    return photo > 1.06 * ((p.width - 2 * p.frameW) / (p.height - 2 * p.frameW));
   }
   function dimsText(p) {
     if (imRahmen(p)) return `${cm(p.width)} × ${cm(p.height)} cm`;
@@ -11115,6 +11136,7 @@ three/build/three.module.js:
     return `${cm(p.width)} × ${cm(p.height)} cm`;
   }
   function applySize() {
+    S.size = sizeFor(S.p);
     S.p = sized(S.p, S.size);
     fixLights();
   }
@@ -11224,11 +11246,15 @@ three/build/three.module.js:
     $("#formen").style.setProperty("--n", S.lampe ? 3 : 2);
     $("#umrisse").hidden = p.shape !== "flach";
     for (const b of $$("#umrisse .opt")) b.setAttribute("aria-pressed", String(b.dataset.v === p.contour));
-    $("#groessen").innerHTML = sizesOf(p).map(([k, name]) => {
+    const sizes = offered(p);
+    $("#groessen").style.setProperty("--n", Math.max(2, sizes.length));
+    $("#groessen").innerHTML = sizes.map(([k, name]) => {
       const q = k === S.size ? p : sized(p, k);
       return `<button type="button" class="opt" data-v="${k}" aria-pressed="${k === S.size}">${name}<small>${esc2(dimsText(q))}</small></button>`;
     }).join("");
-    $("#groesse-info").textContent = imRahmen(p) ? "Der Bilderrahmen hat feste Größen. Den Ausschnitt können Sie im Foto verschieben." : p.shape === "zylinder" ? `${p.repeats > 1 ? `Ihr Foto ist ${p.repeats}-mal ringsum zu sehen, damit man es von jeder Seite ganz sieht.` : "Ihr Foto läuft einmal rund um die Lampe."} Die Höhe richtet sich nach dem Foto.` : "Die Höhe richtet sich nach dem Seitenverhältnis Ihres Fotos.";
+    const few = sizes.length < 3 ? ` Weil es sehr hoch ist, gibt es hier nur diese ${sizes.length === 1 ? "Größe" : "zwei Größen"}. Mit einem kleineren Ausschnitt haben Sie mehr Auswahl.` : "";
+    const cut = sidesCut(p) ? ` Weil es sehr breit ist, fehlen links und rechts Ränder.${S.size === "L" ? "" : " In einer größeren Größe ist mehr davon zu sehen."}` : "";
+    $("#groesse-info").textContent = imRahmen(p) ? "Der Bilderrahmen hat feste Größen. Den Ausschnitt können Sie im Foto verschieben." : p.shape === "zylinder" ? `${p.repeats > 1 ? `Ihr Foto ist ${p.repeats}-mal ringsum zu sehen, damit man es von jeder Seite ganz sieht.` : "Ihr Foto läuft einmal rund um die Lampe."} Die Höhe richtet sich nach dem Foto.` : `Die Höhe richtet sich nach dem Seitenverhältnis Ihres Fotos.${few}${cut}`;
     const hs = Object.keys(HOLDERS[p.shape]).filter((k) => k !== "bilderrahmen" || S.rahmen);
     $("#halter").innerHTML = hs.map((k) => {
       const [name, sub] = HALTER[k] || [HOLDERS[p.shape][k], ""];
@@ -11291,7 +11317,7 @@ three/build/three.module.js:
     clearTimeout(store.t);
     store.t = setTimeout(() => {
       try {
-        localStorage.setItem(STORE, JSON.stringify({ shape: S.p.shape, contour: S.p.contour, holder: S.p.holder, holderColor: S.p.holderColor, lights: S.p.lights, size: S.size }));
+        localStorage.setItem(STORE, JSON.stringify({ shape: S.p.shape, contour: S.p.contour, holder: S.p.holder, holderColor: S.p.holderColor, lights: S.p.lights, size: S.wish }));
       } catch (e) {
       }
     }, 300);
@@ -11307,7 +11333,7 @@ three/build/three.module.js:
           p.holderColor = c.hex;
           p.holderColorName = c.file;
         }
-        if (["S", "M", "L"].includes(s.size)) S.size = s.size;
+        if (["S", "M", "L"].includes(s.size)) S.size = S.wish = s.size;
       }
     } catch (e) {
     }
@@ -11462,7 +11488,7 @@ three/build/three.module.js:
         applySize();
         schedule({ frame: true });
       },
-      label: (ratio) => dimsText(normalize({ ...S.p, ...sizeForRatio(sized(S.p, S.size), ratio) })).replace(" (abgewickelt)", "")
+      label: (ratio) => dimsText(sized(S.p, sizeFor(S.p, ratio), ratio)).replace(" (abgewickelt)", "")
     });
     $("#btn-ganz").addEventListener("click", () => {
       S.ratio = null;
@@ -11511,7 +11537,7 @@ three/build/three.module.js:
     $("#groessen").addEventListener("click", (e) => {
       const b = e.target.closest(".opt");
       if (!b) return;
-      S.size = b.dataset.v;
+      S.wish = b.dataset.v;
       applySize();
       schedule({ model: true, frame: true });
     });
