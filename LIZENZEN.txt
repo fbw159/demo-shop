@@ -1,4 +1,4 @@
-3D-Druckservice Rostock – Kundenversion 3.13.2: Lizenzen der eingebetteten Bibliotheken und Schriften
+3D-Druckservice Rostock – Kundenversion 3.14: Lizenzen der eingebetteten Bibliotheken und Schriften
 ==============================================================================
 
 Programm: eigene Entwicklung für den 3D-Druckservice Rostock (Quellcode: github.com/fbw159/Generator_3D-Shop,
@@ -23,8 +23,8 @@ Die Daten, die Stadtkarte und Topografie laden (OpenStreetMap, Höhendaten, amtl
 3D-Gebäude und Geländemodelle, Natural Earth), haben eigene Lizenzen und verlangen meist
 eine Quellenangabe – siehe DATENQUELLEN.md.
 
-Fest in der Stadtkarte enthalten sind seit Version 3.3 die Formen von 55 Wahrzeichen aus
-OpenStreetMap: © OpenStreetMap-Mitwirkende, Open Database License (ODbL) 1.0,
+Fest in der Stadtkarte enthalten sind seit Version 3.3 die Formen von 55 Wahrzeichen und
+seit 3.14 die Umrisse von drei weiteren aus OpenStreetMap: © OpenStreetMap-Mitwirkende, Open Database License (ODbL) 1.0,
 https://www.openstreetmap.org/copyright und https://opendatacommons.org/licenses/odbl/1-0/
 Diese abgeleitete Datenbank steht selbst unter der ODbL 1.0. Lesbar liegt sie hier:
 github.com/fbw159/Generator_3D-Shop, quellcode/stadtkarte/src/core/wahrzeichen_osm.js
