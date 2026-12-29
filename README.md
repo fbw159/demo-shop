@@ -70,4 +70,4 @@ PayPal fehlt ebenfalls. Angeschlossen wird beides in `js/kasse.js`, Funktion `ab
 
 ## Früher
 
-Bis zum 29.12.2026 lag hier die schlichte Kundenversion des Generators („3D-Shop_Kundenversion“). Ihr letzter Stand ist der Tag `kundenversion-3.18`. Ihr Quellcode liegt weiter in `Generator_3D-Shop` unter `quellcode/kunde`, daraus entstehen die Gestaltungsseiten.
+Bis zum 29.12.2026 lag hier die schlichte Kundenversion des Generators („3D-Shop_Kundenversion“). Ihr letzter Stand (3.18) ist der Commit [4ed2375](https://github.com/fbw159/demo-shop/tree/4ed2375). Ihr Quellcode liegt weiter in `Generator_3D-Shop` unter `quellcode/kunde`, daraus entstehen die Gestaltungsseiten.
