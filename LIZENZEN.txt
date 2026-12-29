@@ -1,4 +1,4 @@
-3D-Druckservice Rostock – Kundenversion 3.17: Lizenzen der eingebetteten Bibliotheken und Schriften
+3D-Druckservice Rostock – Kundenversion 3.18: Lizenzen der eingebetteten Bibliotheken und Schriften
 ==============================================================================
 
 Programm: eigene Entwicklung für den 3D-Druckservice Rostock (Quellcode: github.com/fbw159/Generator_3D-Shop,
