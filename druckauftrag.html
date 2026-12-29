@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("./", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eigene Datei drucken lassen, 3D-Druck in Rostock – WeseBro 3D</title>
+<meta name="description" content="STL, 3MF oder OBJ hochladen und den Richtpreis sofort sehen. Wir drucken in PLA, ab einem Stück, in 17 Farben. Festes Angebot per E-Mail.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eigene Datei drucken lassen, 3D-Druck in Rostock – WeseBro 3D">
+<meta property="og:description" content="STL, 3MF oder OBJ hochladen und den Richtpreis sofort sehen. Wir drucken in PLA, ab einem Stück, in 17 Farben. Festes Angebot per E-Mail.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="bilder/zeichen-180.png">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html" aria-current="page">Druckauftrag</a><a href="ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html" aria-current="page">Druckauftrag</a><a href="ueber-uns.html">Über uns</a><div class="klein"><a href="fragen.html">Fragen und Antworten</a><a href="versand-zahlung.html">Versand und Zahlung</a><a href="material-pflege.html">Material und Pflege</a><a href="kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle">
+<div class="seitenkopf"><h1 id="titel" tabindex="-1">Eigene Datei drucken&nbsp;lassen</h1><p class="vorspann" id="vorspann">Datei auswählen, Farbe und Stückzahl festlegen, Richtpreis sehen. Ihre Anfrage ist kostenlos und unverbindlich. Danach bekommen Sie ein festes Angebot per <span class="nu">E-Mail</span>.</p></div>
+<div id="auftrag">
+<form id="anfrage" class="korb-raster anfrage" novalidate>
+<div class="block" id="b-datei">
+<div class="ablage" id="ablage"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4.5M7.5 9 12 4.5 16.5 9M4.5 15.5v4h15v-4"/></svg><b>Datei auswählen<span class="nur-maus"> oder hierher ziehen</span></b><p>STL, 3MF, OBJ oder STEP, bis 100 MB. Auch mehrere auf einmal.</p><input type="file" id="wahl" multiple accept=".stl,.3mf,.obj,.step,.stp,model/stl,model/3mf,model/obj" aria-label="Dateien auswählen"></div>
+<p class="leise" style="margin:10px 0 0">Ihre Datei wird hier im Browser gelesen und erst mit der Anfrage übertragen. Noch keine Datei? <button type="button" class="textknopf" id="beispiel" style="padding:0">Beispielteil laden</button></p>
+<div id="datei-meldung" role="status"></div>
+<ul class="dateien" id="dateien"></ul>
+</div>
+<aside class="richtpreis klebt" id="richtpreis" aria-live="polite" aria-labelledby="rp"><h2 id="rp" style="font-size:1.2rem;margin-bottom:12px">Richtpreis</h2><div id="rp-inhalt"><p class="preis">ab 12,90 €</p><p>Sobald Ihre Datei geladen ist, steht hier der Preis für Ihr Teil.</p></div></aside>
+<div class="block" id="b-angaben"><h2>Ihre Angaben</h2>
+<label class="feld"><span>Wofür ist das Teil?</span><input class="eingabe" id="zweck" type="text" maxlength="200" required><small>Zum Beispiel „Halter für eine Lichterkette, innen“. Manche Teile dürfen wir nicht drucken, deshalb fragen wir.</small></label>
+<label class="haken"><input type="checkbox" id="passgenau"><span>Das Teil muss genau passen. Üblich sind Abweichungen bis 0,3 mm, ab 100 mm Länge 0,3 %.</span></label>
+<label class="feld" style="margin-top:14px"><span>Nachricht <span class="leise">(freiwillig)</span></span><textarea class="eingabe" id="nachricht" maxlength="1500"></textarea></label>
+<div class="paar"><label class="feld"><span>Ihr Name</span><input class="eingabe" id="name" type="text" maxlength="80" autocomplete="name" required></label>
+<label class="feld"><span><span class="nu">E-Mail</span>-Adresse</span><input class="eingabe" id="email" type="email" inputmode="email" maxlength="120" autocomplete="email" required></label></div>
+<label class="feld"><span>Postleitzahl <span class="leise">(freiwillig, für den Versand)</span></span><input class="eingabe" id="plz" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" style="max-width:11rem"></label>
+<label class="haken"><input type="checkbox" id="rechte"><span>Ich darf diese Datei drucken lassen, und das Teil steht nicht auf der Liste <a href="was-wir-nicht-drucken.html" target="_blank">„Was wir nicht drucken“</a>.</span></label>
+<button class="knopf voll" type="submit" disabled data-bereit style="margin-top:16px">Anfrage senden</button>
+<p class="leise" style="margin:12px 0 0">Ihre Datei nutzen wir nur für diese Anfrage. <a href="datenschutz.html">Datenschutz</a></p>
+</div>
+</form>
+</div>
+<div id="gesendet" class="lesen" hidden></div>
+
+<section class="abschnitt" aria-labelledby="was"><div class="zweispalt">
+<div><h2 id="was">Was wir drucken</h2>
+<ul class="punkte" style="margin-top:18px"><li>PLA in 17 Farben, auch mehrfarbig</li><li>Teile bis 256 × 256 × 256 mm</li><li>Schichthöhe 0,2 mm, auf Wunsch feiner</li><li>Ein Stück oder eine kleine Serie</li></ul>
+<p>PLA ist steif und lässt sich sauber drucken, wird aber ab etwa 55 °C weich. Für draußen, fürs Auto oder neben der Heizung ist es das falsche Material. Ob Ihr Teil für seinen Zweck hält und passt, prüfen wir nicht.</p>
+<p><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></p></div>
+<div><div class="bild ton-s" style="aspect-ratio:4/3"><picture><source type="image/avif" srcset="bilder/produkte/ld_1-540.avif 540w, bilder/produkte/ld_1-1080.avif 1080w" sizes="(min-width: 960px) 45vw, 100vw"><img src="bilder/produkte/ld_1-540.webp" srcset="bilder/produkte/ld_1-540.webp 540w, bilder/produkte/ld_1-1080.webp 1080w" sizes="(min-width: 960px) 45vw, 100vw" width="1080" height="1080" alt="Verschiedene gedruckte Teile: Zahnrad, Drehknopf, Winkel, Schelle, Haken und ein Gehäuse mit Deckel" loading="lazy" decoding="async"></picture></div><p class="galerie-hinweis"><span>Computeransicht des Modells – kein Foto des fertigen Drucks.</span></p></div>
+</div></section>
+
+<section class="abschnitt" aria-labelledby="pb"><div class="zweispalt">
+<div><h2 id="pb">Was es kostet</h2><p class="vorspann" style="margin-top:14px">Der Preis richtet sich nach Material und Druckzeit. Bei mehreren gleichen Teilen verteilt sich der Aufwand für das Einrichten.</p><p>Endpreis, keine Umsatzsteuer gemäß § 19 UStG, zuzüglich <a href="versand-zahlung.html">Versand</a>. Abholen in Rostock kostet nichts. Aufwendige Nacharbeit wie Schleifen oder Kleben bieten wir vorher gesondert an.</p></div>
+<table class="beispiele"><thead><tr><th scope="col">Beispiel</th><th scope="col">Material und Zeit</th><th scope="col">Richtpreis</th></tr></thead><tbody>
+<tr><th scope="row">Kleinteil: Knopf, Clip oder Kappe</th><td>15 g, 45 min</td><td>12,90&nbsp;€</td></tr>
+<tr><th scope="row">Halterung fürs Regal</th><td>60 g, 2:30 h</td><td>18,70&nbsp;€</td></tr>
+<tr><th scope="row">20 gleiche Clips</th><td>160 g, 8 h</td><td>36,90&nbsp;€</td></tr>
+<tr><th scope="row">Gehäuse</th><td>180 g, 7 h</td><td>37,40&nbsp;€</td></tr>
+<tr><th scope="row">Großes Teil</th><td>450 g, 16 h</td><td>77,90&nbsp;€</td></tr>
+</tbody></table></div></section>
+
+<section class="abschnitt" aria-labelledby="farben"><h2 id="farben">Unsere Farben</h2>
+<p class="vorspann" style="margin:12px 0 24px">„Matte“ wirkt samtig, „Basic“ glänzt leicht. Am Bildschirm sehen Farben immer etwas anders aus als in der Hand.</p>
+<ul class="palette"><li><i style="--c:#FFFFFF"></i><span>Weiß<small>PLA Matte</small></span></li><li><i style="--c:#F7F8F5"></i><span>Jadeweiß<small>PLA Basic</small></span></li><li><i style="--c:#9B9EA0"></i><span>Grau<small>PLA Matte</small></span></li><li><i style="--c:#1E1F21"></i><span>Schwarz<small>PLA Matte</small></span></li><li><i style="--c:#E8DBB7"></i><span>Beige<small>PLA Matte</small></span></li><li><i style="--c:#AE835B"></i><span>Braun<small>PLA Matte</small></span></li><li><i style="--c:#DE4343"></i><span>Rot<small>PLA Matte</small></span></li><li><i style="--c:#C12E1F"></i><span>Rot, kräftig<small>PLA Basic</small></span></li><li><i style="--c:#EC008C"></i><span>Magenta<small>PLA Basic</small></span></li><li><i style="--c:#FEC600"></i><span>Sonnenblumen-Gelb<small>PLA Basic</small></span></li><li><i style="--c:#61C680"></i><span>Grün<small>PLA Matte</small></span></li><li><i style="--c:#00AE42"></i><span>Bambusgrün<small>PLA Basic</small></span></li><li><i style="--c:#A3D8E1"></i><span>Eisblau<small>PLA Matte</small></span></li><li><i style="--c:#00B1B7"></i><span>Türkis<small>PLA Basic</small></span></li><li><i style="--c:#0078BF"></i><span>Marineblau<small>PLA Matte</small></span></li><li><i style="--c:#0056B8"></i><span>Kobaltblau<small>PLA Basic</small></span></li><li><i style="--c:#0A2989"></i><span>Nachtblau<small>PLA Basic</small></span></li></ul></section>
+
+<section class="abschnitt" aria-labelledby="wie"><div class="zweispalt"><div><h2 id="wie" style="margin-bottom:22px">So geht es weiter</h2><ol class="schritte">
+<li><h3>Sie schicken die Datei</h3><p>Mit Farbe, Stückzahl und einem Satz dazu, wofür das Teil gedacht ist.</p></li>
+<li><h3>Wir prüfen und machen ein Angebot</h3><p>Lässt sich das Teil drucken, bekommen Sie einen festen Preis mit Lieferzeit. Wir halten uns <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tage</mark> daran.</p></li>
+<li><h3>Sie sagen Ja</h3><p>Eine kurze Antwort auf unsere <span class="nu">E-Mail</span> genügt. Erst dann entsteht ein Vertrag.</p></li>
+<li><h3>Wir drucken</h3><p>Das fertige Teil kommt mit der Post, oder Sie holen es in Rostock ab. Ihre Datei löschen wir <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark> nach der Lieferung.</p></li></ol></div>
+<div><div class="sicherheit"><h2>Sicherheitshinweise</h2><p>Gefertigt nach Ihrer Datei. Ob das Teil für Ihren Zweck geeignet ist, prüfen wir nicht. Nicht für Lebensmittel, nicht als Spielzeug, nicht für Aufgaben, von denen Sicherheit abhängt. Kleine Teile von Kindern unter 3 Jahren fernhalten. PLA wird ab etwa 55 °C weich und ist brennbar. Nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung stellen. Von offenem Feuer fernhalten.</p></div>
+<p class="leise" style="margin-top:16px">Was wir nach Ihrer Datei fertigen, können Sie nicht widerrufen (§ 312g Abs. 2 Nr. 1 BGB). Ihre Rechte bei Mängeln haben Sie trotzdem.</p></div></div></section>
+</div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="sortiment.html">Sortiment</a></li><li><a href="stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="fotolampe.html">Fotolampe gestalten</a></li><li><a href="druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="versand-zahlung.html">Versand und Zahlung</a></li><li><a href="fragen.html">Fragen und Antworten</a></li><li><a href="material-pflege.html">Material und Pflege</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li><li><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"3D-Druck nach eigener Datei","provider":{"@type":"Organization","name":"WeseBro 3D"},"areaServed":"DE"}</script>
+<script src="js/app.js?v=89338691" defer></script>
+<script src="js/druckauftrag.js?v=89338691" defer></script>
+</body>
+</html>

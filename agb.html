@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("./", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allgemeine Geschäftsbedingungen – WeseBro 3D</title>
+<meta name="description" content="Die Bedingungen für Bestellungen bei WeseBro 3D.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Allgemeine Geschäftsbedingungen – WeseBro 3D">
+<meta property="og:description" content="Die Bedingungen für Bestellungen bei WeseBro 3D.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="bilder/zeichen-180.png">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="" class="rechtsseite">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a><div class="klein"><a href="fragen.html">Fragen und Antworten</a><a href="versand-zahlung.html">Versand und Zahlung</a><a href="material-pflege.html">Material und Pflege</a><a href="kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle"><div class="seitenkopf"><h1>Allgemeine Geschäftsbedingungen</h1></div><div class="lesen"><p>Stand: 24.12.2026</p>
+<h2 id="1-fuer-wen-diese-bedingungen-gelten">1. Für wen diese Bedingungen gelten</h2>
+<p>1.1 Diese Bedingungen gelten für alle Verträge, die Sie über <mark class="offen">[DOMAIN]</mark> oder per <span class="nu">E-Mail</span> mit uns schließen. Wir sind: WeseBro 3D, <mark class="offen">[VORNAME NACHNAME 1]</mark> und <mark class="offen">[VORNAME NACHNAME 2]</mark> GbR, <mark class="offen">[STRASSE HAUSNUMMER]</mark>, <mark class="offen">[PLZ ORT]</mark>, Telefon <mark class="offen">[TELEFON]</mark>, <span class="nu">E-Mail</span> <mark class="offen">[E-MAIL]</mark>.</p>
+<p>1.2 Verbraucher sind Sie, wenn Sie als natürliche Person nicht überwiegend für eine gewerbliche oder selbständige berufliche Tätigkeit bestellen (§ 13 BGB). Unternehmer sind Sie, wenn Sie für Ihre gewerbliche oder selbständige berufliche Tätigkeit bestellen (§ 14 BGB). Wo etwas nur für die einen oder die anderen gilt, steht es dabei.</p>
+<p>1.3 Bedingungen von Unternehmern, die von unseren abweichen, gelten nur, wenn wir ihnen in Textform zugestimmt haben.</p>
+<h2 id="2-was-wir-anbieten">2. Was wir anbieten</h2>
+<p>2.1 <strong>Katalogware:</strong> Modelle aus unserem Shop, die für alle gleich sind. Viele davon drucken wir erst nach der Bestellung. Katalogware bleiben sie auch dann, wenn Sie Farbe, Größe oder Ausführung aus einer Liste wählen.</p>
+<p>2.2 <strong>Personalisierte Ware:</strong> Stücke, die wir nach Ihren Angaben herstellen, zum Beispiel Stadt- und Reliefkarten mit dem von Ihnen gewählten Ausschnitt, Leuchtbilder und Lampen (Lithophanien) aus Ihrem Foto und Modelle mit Namen, Initialen, eigenem Text oder WLAN-Daten. Dafür gilt zusätzlich Ziffer 9.</p>
+<p>2.3 <strong>Lohndruck:</strong> Drucke nach einer Datei, die Sie uns schicken. Dafür gilt zusätzlich Ziffer 10.</p>
+<h2 id="3-so-kommt-der-vertrag-zustande">3. So kommt der Vertrag zustande</h2>
+<p>3.1 <strong>Bestellung im Shop.</strong> Sie legen Artikel in den Warenkorb oder gestalten sie zuerst selbst, gehen zur Kasse, geben Name, Lieferadresse und <span class="nu">E-Mail</span>-Adresse ein, wählen die Zahlungsart und prüfen alles in der Übersicht. Mit dem Klick auf „zahlungspflichtig bestellen“ geben Sie ein verbindliches Angebot ab.</p>
+<p>3.2 <strong>Eingaben prüfen und ändern.</strong> Bis zu diesem Klick können Sie alle Angaben sehen und berichtigen: im Warenkorb, über „Ändern“ in der Übersicht oder mit der Zurück-Taste Ihres Browsers.</p>
+<p>3.3 <strong>Eingangsbestätigung.</strong> Wir bestätigen den Eingang Ihrer Bestellung sofort per <span class="nu">E-Mail</span>. Damit nehmen wir sie noch nicht an.</p>
+<p>3.4 <strong>Vertragsschluss.</strong> Der Vertrag ist geschlossen, sobald wir Ihre Bestellung in einer zweiten <span class="nu">E-Mail</span> annehmen („Auftragsbestätigung“). Dafür haben wir <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">drei Werktage</mark> Zeit, gerechnet ab dem Tag nach Ihrer Bestellung. Nehmen wir in dieser Zeit nicht an, sind Sie an die Bestellung nicht mehr gebunden, und wir erstatten Ihnen einen schon gezahlten Betrag unverzüglich. Werktage sind in diesen Bedingungen Montag bis Freitag ohne gesetzliche Feiertage in Mecklenburg-Vorpommern.</p>
+<p>3.5 <strong>Angebot auf Anfrage.</strong> Bei Lohndruck, Sonderwünschen und größeren Mengen ist Ihre Anfrage kostenlos und unverbindlich. Sie bekommen von uns ein Angebot per <span class="nu">E-Mail</span>, an das wir <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tage</mark> gebunden sind. Der Vertrag ist geschlossen, wenn Sie es in dieser Zeit in Textform annehmen, zum Beispiel mit einer Antwort auf unsere <span class="nu">E-Mail</span>.</p>
+<p>3.6 <strong>Vertragstext.</strong> Wir speichern den Vertragstext und schicken ihn Ihnen mit der Auftragsbestätigung per <span class="nu">E-Mail</span>. Auf der Website können Sie ihn danach nicht mehr abrufen. Diese Bedingungen können Sie jederzeit auf dieser Seite ansehen, speichern und ausdrucken.</p>
+<p>3.7 <strong>Sprache.</strong> Verträge schließen wir auf Deutsch.</p>
+<h2 id="4-preise-und-versandkosten">4. Preise und Versandkosten</h2>
+<p>4.1 Unsere Preise sind Endpreise in Euro. Wir berechnen keine Umsatzsteuer, weil für uns die Steuerbefreiung für Kleinunternehmer gilt (§ 19 UStG).</p>
+<p>4.2 Dazu kommen die Versandkosten. Sie stehen auf der Seite „Versand und Zahlung“ und vor der Bestellung noch einmal in der Übersicht.</p>
+<h2 id="5-lieferung">5. Lieferung</h2>
+<p>5.1 Wir liefern nur an Adressen in Deutschland. Aus einem anderen Land der EU können Sie bestellen, wenn Sie eine Lieferadresse in Deutschland angeben.</p>
+<p>5.2 <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">Nach Absprache können Sie Ihre Ware auch kostenlos in Rostock abholen.</mark></p>
+<p>5.3 Die Lieferzeit steht beim Artikel oder in unserem Angebot. Sie beginnt am Tag nach dem Vertragsschluss (Ziffer 3). Haben wir eine Freigabe durch Sie vereinbart, beginnt sie am Tag nach Ihrer Freigabe. Haben wir Zahlung per Überweisung vereinbart, beginnt sie am Tag nach dem Zahlungseingang.</p>
+<p>5.4 Alles, was Sie zusammen bestellen, kommt in einer Sendung. Haben Ihre Artikel verschiedene Lieferzeiten, gilt die längste. Teilen wir eine Lieferung auf, entstehen Ihnen dadurch keine zusätzlichen Versandkosten.</p>
+<p>5.5 Kaufen Sie als Verbraucher, tragen wir das Risiko, dass die Ware auf dem Weg zu Ihnen verloren geht oder beschädigt wird. Kaufen Sie als Unternehmer, geht dieses Risiko auf Sie über, sobald wir die Ware dem Versandunternehmen übergeben.</p>
+<p>5.6 Kommt die Ware beschädigt an, schreiben Sie uns bitte bald, am besten mit einem Foto. Das hilft uns gegenüber dem Versandunternehmen. Als Verbraucher verlieren Sie keine Rechte, wenn Sie das nicht tun.</p>
+<p>5.7 Kommt eine Sendung an uns zurück, weil Sie eine falsche Adresse angegeben oder sie nicht abgeholt haben, schicken wir sie auf Wunsch noch einmal. Haben Sie den Grund zu vertreten, tragen Sie die Kosten dafür, sonst tragen wir sie. Ihr Widerrufsrecht bleibt davon unberührt.</p>
+<h2 id="6-zahlung">6. Zahlung</h2>
+<p>6.1 Im Shop zahlen Sie mit <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">PayPal</mark>. Haben wir Ihnen ein Angebot gemacht, geht auch eine Überweisung. Zahlungsarten kosten bei uns nichts extra.</p>
+<p>6.2 Bei PayPal geben Sie den Betrag mit der Bestellung frei. Wir buchen ihn erst ab, wenn wir Ihre Bestellung annehmen. Eine Überweisung ist innerhalb von <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">sieben Tagen</mark> nach dem Vertragsschluss fällig.</p>
+<h2 id="7-eigentumsvorbehalt">7. Eigentumsvorbehalt</h2>
+<p>7.1 Die Ware bleibt unser Eigentum, bis Sie sie vollständig bezahlt haben.</p>
+<h2 id="8-widerrufsrecht">8. Widerrufsrecht</h2>
+<p>8.1 Katalogware können Sie als Verbraucher innerhalb von 14 Tagen widerrufen. Alles dazu steht in der <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a>.</p>
+<p>8.2 Bei personalisierter Ware und bei Lohndruck besteht kein Widerrufsrecht, weil wir sie nach Ihrer individuellen Auswahl oder Bestimmung herstellen (§ 312g Abs. 2 Nr. 1 BGB). Darauf weisen wir beim Artikel und vor der Bestellung hin. Ihre Rechte bei Mängeln (Ziffer 12) haben Sie trotzdem.</p>
+<h2 id="9-personalisierte-ware">9. Personalisierte Ware</h2>
+<p>9.1 <strong>Ihre Angaben.</strong> Bitte prüfen Sie Schreibweise, Ort, Ausschnitt, Foto, Netzname und Passwort genau. Wir stellen das Stück so her, wie Sie es bestellt haben. Fällt uns ein offensichtlicher Fehler auf, fragen wir vor dem Druck nach.</p>
+<p>9.2 <strong>Karten.</strong> Unsere Karten beruhen auf offenen und amtlichen Daten mit dem Stand, der am Tag Ihrer Bestellung abrufbar ist. Wir vereinfachen sie für den Druck und verstärken die Höhen. Neubauten, kleine Gebäude und schmale Wege können fehlen oder anders aussehen als in Wirklichkeit. Die Karten sind Dekoration und nicht zum Zurechtfinden gedacht.</p>
+<p>9.3 <strong>Vorschau.</strong> Die <span class="nu">3D-Ansicht</span> zeigt Form und Anordnung. Farben können auf Ihrem Bildschirm anders wirken als am fertigen Stück.</p>
+<p>9.4 <strong>Rechte an Ihren Inhalten.</strong> Schicken Sie uns nur Fotos, Texte, Logos und Strecken, die Sie dafür verwenden dürfen. Sind auf einem Foto andere Personen zu erkennen, brauchen Sie deren Einverständnis, soweit das Gesetz es verlangt.</p>
+<p>9.5 <strong>Was wir damit tun.</strong> Ihre Inhalte bleiben Ihre. Wir dürfen sie für Ihre Bestellung speichern, bearbeiten und drucken. Für anderes, etwa als Beispiel auf unserer Website, verwenden wir sie nur, wenn Sie dem ausdrücklich zustimmen.</p>
+<p>9.6 <strong>Ansprüche anderer.</strong> Verlangt jemand etwas von uns, weil Ihre Inhalte seine Rechte verletzen, und haben Sie das zu vertreten, stellen Sie uns von diesen Ansprüchen frei. Dazu gehören die notwendigen Kosten der Rechtsverteidigung.</p>
+<p>9.7 <strong>Was wir nicht drucken.</strong> Inhalte, die gegen Gesetze oder Rechte anderer verstoßen oder auf unserer Liste „<a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a>“ stehen, nehmen wir nicht an. Es gilt die Liste in der Fassung vom Tag Ihrer Bestellung. Stellen wir einen solchen Fall erst nach Vertragsschluss fest und konnten wir ihn vorher auch bei sorgfältiger Prüfung nicht erkennen, können wir vom Vertrag zurücktreten. Sie bekommen dann gezahlte Beträge unverzüglich zurück.</p>
+<h2 id="10-lohndruck">10. Lohndruck</h2>
+<p>10.1 <strong>Ihre Datei.</strong> Sie schicken uns eine Datei im Format <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">STL, 3MF, OBJ oder STEP</mark> und sagen uns, wofür das Teil gedacht ist. Wir prüfen, ob es sich auf unseren Druckern herstellen lässt. Ob es passt, hält oder seinen Zweck erfüllt, prüfen wir nicht.</p>
+<p>10.2 <strong>Material.</strong> Wir drucken in PLA in den Farben unserer Farbliste. PLA wird ab etwa 55 °C weich und ist nicht für den dauerhaften Einsatz im Freien gedacht.</p>
+<p>10.3 <strong>Maße.</strong> Abweichungen bis zu <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">0,3 mm (ab 100 mm Länge 0,3 %)</mark> sind bei diesem Verfahren üblich. Müssen Teile genau passen, sagen Sie es uns bitte vorher. Dann empfehlen wir einen Probedruck.</p>
+<p>10.4 <strong>Wofür unsere Drucke nicht gedacht sind.</strong> Für Lebensmittel, für Spielzeug und Dinge für Kinder, für Schutzausrüstung und Medizin, für tragende oder sicherheitswichtige Teile, für Fahrzeuge und für Teile, die Strom aus der Steckdose führen oder abdecken. Solche Aufträge nehmen wir nicht an.</p>
+<p>10.5 <strong>Freigabe.</strong> Wenn es im Angebot steht, schicken wir Ihnen vor dem Druck eine Vorschau oder ein Probestück und drucken erst nach Ihrer Freigabe in Textform.</p>
+<p>10.6 <strong>Was wir schulden.</strong> Wir schulden einen Druck, der Ihrer Datei im Rahmen der Ziffern 10.2 und 10.3 entspricht. Für Fehler in der Datei sind Sie verantwortlich. Fällt uns bei der Prüfung ein Fehler auf, sagen wir es Ihnen vor dem Druck.</p>
+<p>10.7 <strong>Kündigung.</strong> Bis das Teil fertig ist, können Sie den Auftrag jederzeit kündigen. Dann gilt § 648 BGB: Wir können den vereinbarten Preis verlangen, müssen aber abziehen, was wir dadurch sparen, mit anderer Arbeit verdienen oder böswillig zu verdienen unterlassen. Das Gesetz vermutet, dass uns danach fünf Prozent des Preises für den noch nicht erbrachten Teil zustehen.</p>
+<p>10.8 <strong>Vertraulichkeit.</strong> Ihre Datei verwenden wir nur für Ihren Auftrag. Wir geben sie nicht weiter und löschen sie <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark> nach der Lieferung. Kommt kein Auftrag zustande, löschen wir sie <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark>, nachdem unser Angebot abgelaufen ist.</p>
+<p>10.9 Die Ziffern 9.4 bis 9.7 gelten auch für Dateien.</p>
+<h2 id="11-was-unsere-drucke-ausmacht">11. Was unsere Drucke ausmacht</h2>
+<p>11.1 Unsere Drucke entstehen Schicht für Schicht aus Kunststoff. Feine Linien, eine senkrechte Naht und kleine Farbunterschiede zwischen zwei Filamentrollen sind dabei üblich.</p>
+<p>11.2 Wenn beim Artikel nichts anderes steht, ist die Ware für Innenräume gedacht. Grenzen wie „nur für kalte Getränke“ oder „nur für <span class="nu">LED-Teelichter</span>“ stehen beim Artikel. Weicht ein Artikel damit von dem ab, was Sie bei Ware dieser Art erwarten dürfen, sagen wir Ihnen das vor der Bestellung eigens und vereinbaren es ausdrücklich und gesondert mit Ihnen.</p>
+<h2 id="12-ihre-rechte-bei-maengeln">12. Ihre Rechte bei Mängeln</h2>
+<p>12.1 Es gelten die gesetzlichen Rechte bei Mängeln. Für Verbraucher beträgt die Verjährungsfrist zwei Jahre ab der Lieferung. In einigen Fällen verlängert das Gesetz sie, zum Beispiel nach einer Nachbesserung.</p>
+<p>12.2 Für Unternehmer verjähren Ansprüche wegen Mängeln ein Jahr nach der Lieferung. Die gesetzliche Frist bleibt aber für Schadensersatz nach Ziffer 13.1, für Mängel, die wir arglistig verschwiegen haben, für Ware, die ihrer üblichen Verwendung entsprechend für ein Bauwerk verwendet wurde, und für den Rückgriff in der Lieferkette nach § 445b BGB.</p>
+<p>12.3 Stimmt etwas nicht, schreiben Sie uns bitte an <mark class="offen">[E-MAIL]</mark>, am besten mit Bestellnummer und Foto.</p>
+<p>12.4 Eine Garantie über Ihre gesetzlichen Rechte hinaus geben wir nicht.</p>
+<h2 id="13-haftung">13. Haftung</h2>
+<p>13.1 Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz, für Mängel, die wir arglistig verschwiegen haben, und soweit wir eine Garantie übernommen haben.</p>
+<p>13.2 Bei leichter Fahrlässigkeit haften wir im Übrigen nur, wenn wir eine wesentliche Vertragspflicht verletzen. Das ist eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen. Unsere Haftung ist dann auf den Schaden begrenzt, der bei Vertragsschluss typisch und vorhersehbar war.</p>
+<p>13.3 Eine weitere Haftung bei leichter Fahrlässigkeit ist ausgeschlossen.</p>
+<p>13.4 Das alles gilt auch, wenn Personen handeln, deren Verhalten uns zugerechnet wird.</p>
+<h2 id="14-schluss">14. Schluss</h2>
+<p>14.1 Es gilt deutsches Recht ohne das UN-Kaufrecht. Als Verbraucher behalten Sie den Schutz der zwingenden Vorschriften des Landes, in dem Sie Ihren gewöhnlichen Aufenthalt haben.</p>
+</div></div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="sortiment.html">Sortiment</a></li><li><a href="stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="fotolampe.html">Fotolampe gestalten</a></li><li><a href="druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="versand-zahlung.html">Versand und Zahlung</a></li><li><a href="fragen.html">Fragen und Antworten</a></li><li><a href="material-pflege.html">Material und Pflege</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li><li><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script src="js/app.js?v=89338691" defer></script>
+</body>
+</html>

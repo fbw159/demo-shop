@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+# Zwischenstände der Produktbilder
+quellcode/werkzeuge/render/out/
+quellcode/werkzeuge/render/probe/
+quellcode/werkzeuge/render/karten/
+quellcode/werkzeuge/render/litho/
+quellcode/werkzeuge/render/gen/

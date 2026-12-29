@@ -1,0 +1,77 @@
+
+/* ------------------------------------------------------------------ Gestaltung des Shops (quellcode/gestalten/gestalten.css) */
+:root { --ink: #14202e; --ink-2: #44535f; --ink-3: #5d6b76; --paper: #f4f7f8; --line: #b9c7cf; --line-2: #e3eaee; --marine-t: #e9eefa; --glut: #ffc65a; --stage: #dfe7eb; --night: #16233f; --display: "Archivo", "Arial Black", "Segoe UI", system-ui, sans-serif; --kopf: 64px; --leiste: 450px; --radius: 4px; }
+body { font-size: 16px; }
+/* Demo: Streifen über dem Kopf (vorlage.mjs, demoStreifen). Bühne und Leiste werden um seine Höhe kürzer. */
+[data-demo] { --demo: 36px; }
+.demo { display: grid; align-items: center; min-height: var(--demo, 0px); margin: 0; padding: 4px 16px; background: #ffc65a; color: #14202e; font-size: .95rem; line-height: 1.3; text-align: center; }
+.demo .mehr { display: none; }
+@media (min-width: 760px) { .demo .mehr { display: inline; } }
+@media (max-width: 980px) and (orientation: landscape) and (max-height: 520px) { [data-demo] { --demo: 24px; } .demo { padding: 2px 16px; font-size: .8rem; } }
+@media (min-width: 981px), (max-width: 980px) and (orientation: landscape) and (max-height: 520px) { .werkstatt { height: calc(100vh - var(--kopf) - var(--demo, 0px)); height: calc(100dvh - var(--kopf) - var(--demo, 0px)); } }
+.kopf { gap: 10px; padding: 0 max(16px, env(safe-area-inset-left)); border-bottom-color: var(--line-2); }
+.marke { gap: 11px; margin-right: auto; }
+.marke svg { width: 31px; height: 38px; }
+.marke b { display: block; font: 800 1.28rem/1 var(--display); font-stretch: 118%; letter-spacing: -.02em; }
+.kopf nav { margin-left: 0; }
+.kopf nav a { height: 46px; padding: 0 12px; border-radius: 4px; color: var(--ink); }
+.kopf nav a:hover { background: none; text-decoration: underline; text-underline-offset: .4em; }
+.kopf-knopf { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; color: var(--ink); }
+.kopf-knopf .ikon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.korbzahl { position: absolute; right: 3px; top: 3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #b92a1c; color: #fff; font: 600 .78rem/20px var(--font); text-align: center; }
+.leiste h1 { font: 800 1.75rem/1.08 var(--display); font-stretch: 118%; letter-spacing: -.012em; margin-bottom: 8px; }
+.step > h2 { font: 700 1.12rem/1.25 var(--display); font-stretch: 106%; }
+.step > h2 .no { font: 800 1.35rem/1 var(--display); font-stretch: 118%; }
+.step > h2 small { font-size: .9rem; }
+.input, .opt, .btn, .btn.small, .info, .zusammenfassung, .foto-laden, .crop, .buehne-werkzeug button, .buehne-knoepfe button, .buehne-hinweis, .treffer li, .hell-info, .toast, .busy .card { border-radius: 4px; }
+.leiste .foto-laden, .leiste .crop { border-radius: 4px; }
+.btn { font-weight: 600; }
+.btn.big { min-height: 50px; }
+.opt small, .hint, .step > h2 small, .leiste-fuss .was, .quellen, .testbetrieb, .count, .foto-laden small, .teelichter .opt small { font-size: .875rem; }
+.info, .zusammenfassung, label.field > span, .sublabel { font-size: .95rem; }
+.testbetrieb { color: var(--ink-3); margin-top: 18px; }
+.leiste-fuss .was { display: none; }
+.preis { flex: 1 1 auto; line-height: 1.2; }
+.preis b { display: block; font: 800 1.3rem/1.15 var(--display); font-stretch: 108%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preis small { color: var(--ink-3); font-size: .85rem; white-space: nowrap; }
+.phase-pruefen .leiste-fuss .preis { order: -1; }
+dialog.fertig { border-radius: 0; }
+.fertig h2 { font: 800 1.7rem/1.1 var(--display); font-stretch: 116%; }
+.fertig .inhalt:first-child { padding-bottom: 16px; }
+.fertig h2:focus { outline: none; }
+.fertig .bild { display: grid; justify-items: center; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: min(36vh, 380px); background: var(--stage); }
+.fertig .bild img { display: block; height: 100%; min-height: 0; max-width: 100%; aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.fertig dl { font-size: .95rem; }
+.fertig .knoepfe { position: sticky; bottom: 0; margin: 18px -26px -24px; padding: 14px 26px; background: var(--sheet); border-top: 1px solid var(--line-2); }
+.fertig .knoepfe .btn { flex: 1 1 180px; min-height: 50px; text-decoration: none; }
+.leiste .text-info { border-radius: 0; background: #fff8e5; font-size: .95rem; }
+.leiste .text-info.schlecht { border-left-color: #b92a1c; background: #fdf0ee; color: #b92a1c; font-weight: 500; }
+#foto-info { overflow-wrap: anywhere; }
+.input[aria-invalid="true"] { border-color: #b92a1c; background: #fff7f6; }
+.recht { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin: 26px 0 6px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+.recht a { padding: 7px 0; color: var(--ink-2); font-size: .9rem; text-underline-offset: .18em; }
+.recht .btn { margin-top: 8px; padding: 0 14px; color: var(--ink); text-decoration: none; }
+.leaflet-container { font-family: var(--font); }
+/* Handy: + und − nebeneinander über dem Rahmen, der Hinweis über der Quellenangabe */
+@media (max-width: 600px) {
+  .leaflet-top .leaflet-control-zoom { display: flex; margin: 12px 12px 0 0; }
+  .leaflet-top .leaflet-control-zoom a { width: 42px; height: 40px; border: 0; line-height: 40px; }
+  .leaflet-top .leaflet-control-zoom a + a { border-left: 1px solid var(--line); }
+  .buehne-hinweis { bottom: 21px; padding: 4px 11px; }
+}
+@media (max-width: 980px) {
+  .leiste-fuss { gap: 10px; }
+  .kopf nav a:first-child { display: none; }
+}
+.laedt { position: absolute; inset: 0; z-index: 600; display: grid; place-content: center; margin: 0; background: var(--stage); font-weight: 600; animation: auftauchen .25s .5s both; }
+.dunkel .laedt { background: var(--night); color: #fff; }
+.leiste[inert] > .leiste-inhalt, .leiste[inert] > .leiste-fuss > * { animation: verblassen .25s .5s both; }
+@keyframes auftauchen { from { opacity: 0; } }
+@keyframes verblassen { to { opacity: .45; } }
+/* schmal oder quer: „Zurück zur Gestaltung“ steht schon oben in der Leiste, unten ist nur Platz für Preis und Warenkorb */
+@media (max-width: 374px), (max-width: 980px) and (orientation: landscape) and (max-height: 520px) { .phase-pruefen #btn-zurueck { display: none; } }
+@media (min-width: 981px) { .toast { left: 33%; bottom: 100px; } }          /* über der Bühne, sonst verdeckt der Hinweis die Leiste */
+/* Leuchtbild auf dem Handy: niedrigere Bühne, damit das Feld für das Foto gleich zu sehen ist */
+@media (max-width: 980px) and (orientation: portrait) { [data-artikel="LI"] .buehne { height: 38vh; height: 38svh; min-height: 250px; } }
+@media (max-width: 600px) { .fertig .knoepfe { margin: 18px -18px -20px; padding: 12px 18px; } }
+@media (max-width: 460px) { .kopf nav { display: none; } .phase-pruefen #btn-zurueck { padding: 0 12px; } }

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("../", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herzschale mit Initialen – WeseBro 3D</title>
+<meta name="description" content="Eine flache Schale für Ringe, Schmuck oder den Schlüssel. Im Boden liegen Ihre Initialen oder ein kurzer Name in Schreibschrift, eingerahmt von einer roten Linie. 14,90 € zuzüglich Versand.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Herzschale mit Initialen – WeseBro 3D">
+<meta property="og:description" content="Eine flache Schale für Ringe, Schmuck oder den Schlüssel. Im Boden liegen Ihre Initialen oder ein kurzer Name in Schreibschrift, eingerahmt von einer roten Linie. 14,90 € zuzüglich Versand.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="../bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../bilder/zeichen-180.png">
+<link rel="preload" href="../schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="../">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="../index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="../sortiment.html" aria-current="page">Sortiment</a><a href="../stadtkarte.html">Stadtkarte</a><a href="../reliefkarte.html">Reliefkarte</a><a href="../leuchtbild.html">Leuchtbild</a><a href="../druckauftrag.html">Druckauftrag</a><a href="../ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="../sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="../warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="../sortiment.html" aria-current="page">Sortiment</a><a href="../stadtkarte.html">Stadtkarte</a><a href="../reliefkarte.html">Reliefkarte</a><a href="../leuchtbild.html">Leuchtbild</a><a href="../druckauftrag.html">Druckauftrag</a><a href="../ueber-uns.html">Über uns</a><div class="klein"><a href="../fragen.html">Fragen und Antworten</a><a href="../versand-zahlung.html">Versand und Zahlung</a><a href="../material-pflege.html">Material und Pflege</a><a href="../kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle">
+<article class="produkt" data-produkt="M17">
+<div class="galerie" id="galerie">
+<div class="galerie-bild"><div class="tafel-bild" data-nr="0" data-datei="m17_1"><picture class="ton-e"><source type="image/avif" srcset="../bilder/produkte/m17_1-540.avif 540w, ../bilder/produkte/m17_1-1080.avif 1080w" sizes="(min-width: 760px) 50vw, 100vw"><img src="../bilder/produkte/m17_1-540.webp" srcset="../bilder/produkte/m17_1-540.webp 540w, ../bilder/produkte/m17_1-1080.webp 1080w" sizes="(min-width: 760px) 50vw, 100vw" width="1080" height="1080" alt="Weiße Herzschale mit blauen Initialen und roter Zierlinie" fetchpriority="high" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="1" data-datei="m17_2"><picture class="ton-s"><source type="image/avif" srcset="../bilder/produkte/m17_2-540.avif 540w, ../bilder/produkte/m17_2-1080.avif 1080w" sizes="(min-width: 760px) 50vw, 100vw"><img src="../bilder/produkte/m17_2-540.webp" srcset="../bilder/produkte/m17_2-540.webp 540w, ../bilder/produkte/m17_2-1080.webp 1080w" sizes="(min-width: 760px) 50vw, 100vw" width="1080" height="1080" alt="Die Herzschale mit Ringen und Schlüssel neben einer Karte im Scheckkartenformat" loading="lazy" decoding="async"></picture></div><div class="tafel-bild live-tafel aus" data-datei="vorschau" hidden></div></div>
+<p class="galerie-hinweis"><span data-render>Computeransicht des Modells – kein Foto des fertigen Drucks.</span><span data-vergleich hidden>Zum Vergleich: Karte im Scheckkartenformat (85,6 × 54 mm).</span></p>
+<ul class="daumen" aria-label="Bilder"><li><button type="button" class="ton-e" data-zu="0" aria-label="Bild 1: Weiße Herzschale mit blauen Initialen und roter Zierlinie" aria-current="true"><img src="../bilder/produkte/m17_1-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-s" data-zu="1" aria-label="Bild 2: Die Herzschale mit Ringen und Schlüssel neben einer Karte im Scheckkartenformat"><img src="../bilder/produkte/m17_2-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li class="ton-n" hidden><span class="vorschau" data-vorschau-klein aria-hidden="true"></span><button type="button" data-zu="2" aria-label="Ihre Vorschau"></button></li></ul>
+</div>
+
+<div class="kaufen">
+<p class="krume"><a href="../sortiment.html">Sortiment</a> / <a href="../sortiment.html#name">Mit Ihrem Namen</a></p>
+<h1>Herzschale mit Initialen</h1>
+
+<div class="preisblock"><p class="preis" data-preis>14,90 €</p><p>Endpreis, keine Umsatzsteuer gemäß § 19 UStG. Zuzüglich <a href="../versand-zahlung.html">Versandkosten</a> <span class="nu" data-versand>(Päckchen S, 4,90 €)</span>.</p></div>
+<p class="kurztext">Eine flache Schale für Ringe, Schmuck oder den Schlüssel. Im Boden liegen Ihre Initialen oder ein kurzer Name in Schreibschrift, eingerahmt von einer roten Linie.</p>
+<form id="kaufform" novalidate>
+
+<fieldset class="personal"><legend>Ihre Angaben</legend>
+<div class="live"><div class="vorschau" data-vorschau="herzschale"></div><p>Die Vorschau zeigt ungefähr, wie Ihr fertiges Produkt aussehen wird. Bitte kontrollieren Sie Ihre Eingaben sorgfältig. Wir übernehmen Ihren Text genau so, wie Sie ihn eingeben.</p></div>
+<p class="leise nur-breit">Beim Tippen wird Ihre Vorschau automatisch aktualisiert.</p>
+<div><label class="feld"><span>Initialen oder kurzer Name</span><input class="eingabe" type="text" data-feld="text" maxlength="44" placeholder="A &amp; M" required autocomplete="off" autocapitalize="words" spellcheck="false"></label></div>
+</fieldset>
+<div class="kaufreihe"><div class="menge"><button type="button" data-menge="-1" aria-label="Eins weniger" disabled><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input type="number" id="menge" value="1" min="1" max="20" inputmode="numeric" aria-label="Menge"><button type="button" data-menge="1" aria-label="Eins mehr"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+<button class="knopf voll" type="submit" disabled data-bereit>In den Warenkorb</button></div>
+<p class="leise" id="zuviel" role="status" hidden>Mehr als 20 Stück gewünscht? <a href="../kontakt.html">Schreiben Sie uns gerne eine Anfrage.</a></p>
+</form>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2.2"/></svg><span>Lieferzeit: <span data-zeit><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">7 bis 12 Werktage</mark></span> ab Auftragsbestätigung.</span></p>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg><span>Versand innerhalb Deutschlands oder kostenlose Abholung in Rostock nach Absprache.</span></p>
+<p class="meldung">Dieses Produkt wird nach Ihren persönlichen Vorgaben angefertigt. Daher ist ein Widerruf ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Ihre gesetzlichen Rechte bei Mängeln bleiben davon unberührt.</p>
+
+</div>
+</article>
+
+<div class="einzelheiten">
+<div><h2>Einzelheiten</h2><p>Ein Geschenk zu Hochzeit, Verlobung oder Muttertag. Kurze Texte wirken am besten.</p>
+<ul class="punkte"><li>Schrift und Linie liegen bündig im Boden</li><li>22 mm hoher Rand, leicht nach außen geneigt</li><li>Bis etwa zehn Zeichen</li></ul>
+
+
+</div>
+<div><h2>Maße und Material</h2><dl class="angaben">
+<div><dt>Modell</dt><dd data-nummer>M17</dd></div>
+<div><dt>Maße</dt><dd data-masse>138 × 125 × 22 mm</dd></div>
+<div><dt>Material</dt><dd>PLA Matte in Weiß, PLA Basic in Kobaltblau und Rot</dd></div>
+<div><dt>Dabei</dt><dd data-dabei>ein Teil</dd></div>
+
+<div><dt>Hersteller</dt><dd>WeseBro 3D, <mark class="offen">[VORNAME NACHNAME 1]</mark> und <mark class="offen">[VORNAME NACHNAME 2]</mark> GbR, <mark class="offen">[STRASSE HAUSNUMMER]</mark>, <mark class="offen">[PLZ ORT]</mark>, <mark class="offen">[E-MAIL]</mark></dd></div>
+</dl></div>
+<section class="sicherheit" aria-labelledby="sicher"><h2 id="sicher">Sicherheitshinweise</h2><p>Nicht für Bonbons, Nüsse oder andere Lebensmittel. Nicht als Schale für Kerzen oder Teelichter. Kein Spielzeug. Kleine Teile können abbrechen und verschluckt werden. Von Kindern unter 3 Jahren fernhalten. PLA wird ab etwa 55 °C weich und ist brennbar. Nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung stellen. Von offenem Feuer fernhalten. Nur für innen.</p></section>
+<div><h2>Gut zu wissen</h2><p>Unsere Produkte entstehen im <span class="nu">3D-Druck</span>. Dabei können feine Schichtlinien, eine sichtbare Naht und leichte Farbunterschiede auftreten. Das sind typische Merkmale des Druckverfahrens. <a href="../material-pflege.html">Material und Pflege</a></p></div>
+</div>
+
+<section class="abschnitt" aria-labelledby="auch"><div class="abschnitt-kopf"><h2 id="auch">Das könnte Ihnen auch gefallen</h2></div><ul class="waren vier"><li class="ware" data-gruppen="name kueste zuhause" data-cent="1290" data-text="schraubdose mit ihrem deckel motiv, text und farben nach wahl dose schraubdose deckel selbst gestalten eigener text wunschtext name datum hochzeit geburtstag taufe geschenk anker segelboot steuerrad herz sonne meer wellen kompass windrose aufbewahrung box behälter schachtel personalisiert mit namen personalisiert">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/m24_1-540.avif 540w, ../bilder/produkte/m24_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m24_1-540.webp" srcset="../bilder/produkte/m24_1-540.webp 540w, ../bilder/produkte/m24_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Drei Schraubdosen: eine blaue mit Segelboot und Text, eine rote mit Herz, zwei Namen und Datum, eine kleine gelbe mit Anker" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/m24_2-540.avif 540w, ../bilder/produkte/m24_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m24_2-540.webp" srcset="../bilder/produkte/m24_2-540.webp 540w, ../bilder/produkte/m24_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/schraubdose-eigener-deckel.html">Schraubdose mit Ihrem Deckel</a></h3>
+<p>Motiv, Text und Farben nach Wahl</p>
+<p class="preis">ab 12,90 €</p>
+</li>
+<li class="ware" data-gruppen="name kueste" data-cent="1690" data-text="rundes türschild „bullauge“ ihr name im bullauge, ø 16 cm türschild namensschild familie wohnungstür bullauge wohnungsnummer zimmernummer schild klingelschild haustür mit namen personalisiert">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/m13_1-540.avif 540w, ../bilder/produkte/m13_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m13_1-540.webp" srcset="../bilder/produkte/m13_1-540.webp 540w, ../bilder/produkte/m13_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Rundes Türschild mit der Aufschrift Familie Petersen und drei Wellen an einer Wand" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/m13_2-540.avif 540w, ../bilder/produkte/m13_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m13_2-540.webp" srcset="../bilder/produkte/m13_2-540.webp 540w, ../bilder/produkte/m13_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/tuerschild-bullauge.html">Rundes Türschild „Bullauge“</a></h3>
+<p>Ihr Name im Bullauge, Ø 16 cm</p>
+<p class="preis">16,90 €</p>
+</li>
+<li class="ware" data-gruppen="name zuhause" data-cent="1490" data-text="namensschild für den tisch name in schreibschrift, mit fuß namensschild tischschild büro empfang schreibtisch name schreibtischschild mit namen personalisiert">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/m12_1-540.avif 540w, ../bilder/produkte/m12_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m12_1-540.webp" srcset="../bilder/produkte/m12_1-540.webp 540w, ../bilder/produkte/m12_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Blaues Tischschild mit dem Namen Lena Hansen, darunter Projektleitung" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/m12_2-540.avif 540w, ../bilder/produkte/m12_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m12_2-540.webp" srcset="../bilder/produkte/m12_2-540.webp 540w, ../bilder/produkte/m12_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/namensschild-tisch.html">Namens&shy;schild für den Tisch</a></h3>
+<p>Name in Schreibschrift, mit Fuß</p>
+<p class="preis">14,90 €</p>
+</li>
+<li class="ware" data-gruppen="name kueste" data-cent="1290" data-text="lesezeichen mit namen set mit 5 stück 5 stück, namen auf wunsch lesezeichen buch name anker segelboot kompass steuerrad welle geschenk buchzeichen mit namen personalisiert">
+<div class="bild ton-e"><picture><source type="image/avif" srcset="../bilder/produkte/m18_1-540.avif 540w, ../bilder/produkte/m18_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m18_1-540.webp" srcset="../bilder/produkte/m18_1-540.webp 540w, ../bilder/produkte/m18_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Fünf weiße Lesezeichen mit Anker, Segelboot, Kompass, Steuerrad und Welle" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/m18_2-540.avif 540w, ../bilder/produkte/m18_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/m18_2-540.webp" srcset="../bilder/produkte/m18_2-540.webp 540w, ../bilder/produkte/m18_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/lesezeichen-set.html">Lese&shy;zeichen mit Namen <span class="unsichtbar">Set mit 5 Stück</span></a></h3>
+<p>5 Stück, Namen auf Wunsch</p>
+<p class="preis">12,90 €</p>
+</li></ul></section>
+</div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="../index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="../sortiment.html">Sortiment</a></li><li><a href="../stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="../reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="../leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="../fotolampe.html">Fotolampe gestalten</a></li><li><a href="../druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="../was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="../versand-zahlung.html">Versand und Zahlung</a></li><li><a href="../fragen.html">Fragen und Antworten</a></li><li><a href="../material-pflege.html">Material und Pflege</a></li><li><a href="../kontakt.html">Kontakt</a></li><li><a href="../ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="../impressum.html">Impressum</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../agb.html">AGB</a></li><li><a href="../widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="../gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="../quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="../widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Herzschale mit Initialen","sku":"M17","description":"Eine flache Schale für Ringe, Schmuck oder den Schlüssel. Im Boden liegen Ihre Initialen oder ein kurzer Name in Schreibschrift, eingerahmt von einer roten Linie. Ein Geschenk zu Hochzeit, Verlobung oder Muttertag. Kurze Texte wirken am besten.","material":"PLA Matte in Weiß, PLA Basic in Kobaltblau und Rot","brand":{"@type":"Brand","name":"WeseBro 3D"},"offers":{"@type":"Offer","priceCurrency":"EUR","price":"14.90"}}</script>
+<script src="../js/app.js?v=89338691" defer></script>
+<script src="../js/vorschau.js?v=89338691" defer></script>
+<script src="../js/produkt.js?v=89338691" defer></script>
+</body>
+</html>

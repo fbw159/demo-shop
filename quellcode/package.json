@@ -1,0 +1,20 @@
+{
+  "name": "demo-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quellcode der Shop-Website. Aufbau: siehe ../README.md",
+  "scripts": {
+    "bauen": "node bauen.mjs",
+    "bilder": "node werkzeuge/bilder.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "marked": "18.4.4",
+    "qrcode-generator": "2.0.4"
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.5"
+  }
+}

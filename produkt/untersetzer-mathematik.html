@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("../", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathematik-Untersetzer – WeseBro 3D</title>
+<meta name="description" content="Schon die Form ist Mathematik: ein Gleichdick, in jeder Richtung genau 100 mm breit. 19,90 € zuzüglich Versand.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mathematik-Untersetzer – WeseBro 3D">
+<meta property="og:description" content="Schon die Form ist Mathematik: ein Gleichdick, in jeder Richtung genau 100 mm breit. 19,90 € zuzüglich Versand.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="../bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../bilder/zeichen-180.png">
+<link rel="preload" href="../schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="../">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="../index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="../sortiment.html" aria-current="page">Sortiment</a><a href="../stadtkarte.html">Stadtkarte</a><a href="../reliefkarte.html">Reliefkarte</a><a href="../leuchtbild.html">Leuchtbild</a><a href="../druckauftrag.html">Druckauftrag</a><a href="../ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="../sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="../warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="../sortiment.html" aria-current="page">Sortiment</a><a href="../stadtkarte.html">Stadtkarte</a><a href="../reliefkarte.html">Reliefkarte</a><a href="../leuchtbild.html">Leuchtbild</a><a href="../druckauftrag.html">Druckauftrag</a><a href="../ueber-uns.html">Über uns</a><div class="klein"><a href="../fragen.html">Fragen und Antworten</a><a href="../versand-zahlung.html">Versand und Zahlung</a><a href="../material-pflege.html">Material und Pflege</a><a href="../kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle">
+<article class="produkt" data-produkt="U14">
+<div class="galerie" id="galerie">
+<div class="galerie-bild"><div class="tafel-bild" data-nr="0" data-datei="u14_1"><picture class="ton-e"><source type="image/avif" srcset="../bilder/produkte/u14_1-540.avif 540w, ../bilder/produkte/u14_1-1080.avif 1080w" sizes="(min-width: 760px) 50vw, 100vw"><img src="../bilder/produkte/u14_1-540.webp" srcset="../bilder/produkte/u14_1-540.webp 540w, ../bilder/produkte/u14_1-1080.webp 1080w" sizes="(min-width: 760px) 50vw, 100vw" width="1080" height="1080" alt="Blaue Kiste mit dreieckig gerundeten Untersetzern" fetchpriority="high" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="1" data-datei="u14_2"><picture class="ton-s"><source type="image/avif" srcset="../bilder/produkte/u14_2-540.avif 540w, ../bilder/produkte/u14_2-1080.avif 1080w" sizes="(min-width: 760px) 50vw, 100vw"><img src="../bilder/produkte/u14_2-540.webp" srcset="../bilder/produkte/u14_2-540.webp 540w, ../bilder/produkte/u14_2-1080.webp 1080w" sizes="(min-width: 760px) 50vw, 100vw" width="1080" height="1080" alt="Sechs Untersetzer mit mathematischen Motiven" loading="lazy" decoding="async"></picture></div></div>
+<p class="galerie-hinweis"><span data-render>Computeransicht des Modells – kein Foto des fertigen Drucks.</span><span data-vergleich hidden>Zum Vergleich: Karte im Scheckkartenformat (85,6 × 54 mm).</span></p>
+<ul class="daumen" aria-label="Bilder"><li><button type="button" class="ton-e" data-zu="0" aria-label="Bild 1: Blaue Kiste mit dreieckig gerundeten Untersetzern" aria-current="true"><img src="../bilder/produkte/u14_1-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-s" data-zu="1" aria-label="Bild 2: Sechs Untersetzer mit mathematischen Motiven"><img src="../bilder/produkte/u14_2-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li></ul>
+</div>
+
+<div class="kaufen">
+<p class="krume"><a href="../sortiment.html">Sortiment</a> / <a href="../sortiment.html#untersetzer">Untersetzer</a></p>
+<h1>Mathematik-Untersetzer</h1>
+
+<div class="preisblock"><p class="preis" data-preis>19,90 €</p><p>Endpreis, keine Umsatzsteuer gemäß § 19 UStG. Zuzüglich <a href="../versand-zahlung.html">Versandkosten</a> <span class="nu" data-versand>(Päckchen S, 4,90 €)</span>.</p></div>
+<p class="kurztext">Schon die Form ist Mathematik: ein Gleichdick, in jeder Richtung genau 100 mm breit.</p>
+<form id="kaufform" novalidate>
+
+
+<div class="kaufreihe"><div class="menge"><button type="button" data-menge="-1" aria-label="Eins weniger" disabled><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input type="number" id="menge" value="1" min="1" max="20" inputmode="numeric" aria-label="Menge"><button type="button" data-menge="1" aria-label="Eins mehr"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+<button class="knopf voll" type="submit" disabled data-bereit>In den Warenkorb</button></div>
+<p class="leise" id="zuviel" role="status" hidden>Mehr als 20 Stück gewünscht? <a href="../kontakt.html">Schreiben Sie uns gerne eine Anfrage.</a></p>
+</form>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2.2"/></svg><span>Lieferzeit: <span data-zeit><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">5 bis 8 Werktage</mark></span> ab Auftragsbestätigung.</span></p>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg><span>Versand innerhalb Deutschlands oder kostenlose Abholung in Rostock nach Absprache.</span></p>
+
+<p class="meldung warnung"><strong>Bitte beachten:</strong> nur für kalte Getränke. Das bestätigen Sie an der Kasse noch einmal.</p>
+</div>
+</article>
+
+<div class="einzelheiten">
+<div><h2>Einzelheiten</h2><p>Darauf: Mandelbrot-Menge, Goldener Schnitt, Pythagoras, Sierpiński-Dreieck, Eulersche Identität und Normalverteilung. Auf der Kiste steht: Q.E.D.</p>
+<ul class="punkte"><li>Blaue Kiste auf weißem Fuß</li><li>Auf der Rückseite steht eingeprägt: nur für kalte Getränke</li><li>4 mm dick, die Motive liegen bündig in der Oberfläche</li></ul>
+<p><strong>Motive:</strong> Mandelbrot-Menge, Goldener Schnitt, Satz des Pythagoras, Sierpiński-Dreieck, Eulersche Identität, Normalverteilung.</p>
+
+</div>
+<div><h2>Maße und Material</h2><dl class="angaben">
+<div><dt>Modell</dt><dd data-nummer>U14</dd></div>
+<div><dt>Maße</dt><dd data-masse>6 Stück, Gleichdick 100 mm, 4 mm dick</dd></div>
+<div><dt>Material</dt><dd>PLA Matte in Weiß und Schwarz, PLA Basic in Kobaltblau und Rot</dd></div>
+<div><dt>Dabei</dt><dd data-dabei>6 Untersetzer, Halter</dd></div>
+<div><dt>Nicht dabei</dt><dd>Gläser</dd></div>
+<div><dt>Hersteller</dt><dd>WeseBro 3D, <mark class="offen">[VORNAME NACHNAME 1]</mark> und <mark class="offen">[VORNAME NACHNAME 2]</mark> GbR, <mark class="offen">[STRASSE HAUSNUMMER]</mark>, <mark class="offen">[PLZ ORT]</mark>, <mark class="offen">[E-MAIL]</mark></dd></div>
+</dl></div>
+<section class="sicherheit" aria-labelledby="sicher"><h2 id="sicher">Sicherheitshinweise</h2><p>Nur für kalte Getränke. Heiße Tassen, Gläser und Kannen machen die Untersetzer weich, sie können kleben bleiben und das Gefäß kippen lassen. Kein Untersetzer für Töpfe, Kerzen oder Teelichter. Kein Spielzeug. PLA wird ab etwa 55 °C weich und ist brennbar. Nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung stellen. Von offenem Feuer fernhalten. Nicht in die Spülmaschine. Lebensmittel nicht direkt darauflegen.</p></section>
+<div><h2>Gut zu wissen</h2><p>Unsere Produkte entstehen im <span class="nu">3D-Druck</span>. Dabei können feine Schichtlinien, eine sichtbare Naht und leichte Farbunterschiede auftreten. Das sind typische Merkmale des Druckverfahrens. <a href="../material-pflege.html">Material und Pflege</a></p><p>Sie können diesen Artikel innerhalb von 14 Tagen widerrufen. <a href="../widerrufsbelehrung.html">Zur Widerrufsbelehrung</a></p></div>
+</div>
+
+<section class="abschnitt" aria-labelledby="auch"><div class="abschnitt-kopf"><h2 id="auch">Das könnte Ihnen auch gefallen</h2></div><ul class="waren vier"><li class="ware" data-gruppen="untersetzer fach" data-cent="2290" data-text="chemie-untersetzer mit elementsymbolen 7 stück mit halter untersetzer glasuntersetzer chemie chemikerin elemente periodensystem labor laborantin bier cola geschenk bismut erbium cobalt lanthan kohlenstoff helium schwefel">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/u07_1-540.avif 540w, ../bilder/produkte/u07_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u07_1-540.webp" srcset="../bilder/produkte/u07_1-540.webp 540w, ../bilder/produkte/u07_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Blaue Schale mit Untersetzern, davor Lanthan und Bismut" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/u07_2-540.avif 540w, ../bilder/produkte/u07_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u07_2-540.webp" srcset="../bilder/produkte/u07_2-540.webp 540w, ../bilder/produkte/u07_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/untersetzer-elemente.html">Chemie-Untersetzer <span class="unsichtbar">mit Elementsymbolen</span></a></h3>
+<p>7 Stück mit Halter</p>
+<p class="preis">22,90 €</p>
+</li>
+<li class="ware" data-gruppen="untersetzer fach" data-cent="1990" data-text="chemie-untersetzer „moleküle im glas“ 6 stück mit halter untersetzer glasuntersetzer chemie chemikerin molekül strukturformel coffein labor laborantin pharmazie apotheke promotion geschenk coffein ethanol chinin citronensäure menthol anethol">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/u11_1-540.avif 540w, ../bilder/produkte/u11_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u11_1-540.webp" srcset="../bilder/produkte/u11_1-540.webp 540w, ../bilder/produkte/u11_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Sechseckige Schale mit Strukturformeln, davor Coffein" loading="lazy" decoding="async"></picture><div class="zweit ton-e" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/u11_2-540.avif 540w, ../bilder/produkte/u11_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u11_2-540.webp" srcset="../bilder/produkte/u11_2-540.webp 540w, ../bilder/produkte/u11_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/untersetzer-molekuele.html">Chemie-Untersetzer „Moleküle im Glas“</a></h3>
+<p>6 Stück mit Halter</p>
+<p class="preis">19,90 €</p>
+</li>
+<li class="ware" data-gruppen="untersetzer fach" data-cent="1990" data-text="biologie-untersetzer „unterm mikroskop“ 6 stück mit halter untersetzer glasuntersetzer biologie biologin biologe mikroskop dna bärtierchen labor laborantin medizin medizinerin ärztin arzt geschenk nervenzelle bakteriophage t4 mitochondrium bärtierchen kieselalge dna">
+<div class="bild ton-e"><picture><source type="image/avif" srcset="../bilder/produkte/u12_1-540.avif 540w, ../bilder/produkte/u12_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u12_1-540.webp" srcset="../bilder/produkte/u12_1-540.webp 540w, ../bilder/produkte/u12_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Schwarze Kiste mit runden Untersetzern, vorn die DNA" loading="lazy" decoding="async"></picture><div class="zweit ton-s" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/u12_2-540.avif 540w, ../bilder/produkte/u12_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u12_2-540.webp" srcset="../bilder/produkte/u12_2-540.webp 540w, ../bilder/produkte/u12_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/untersetzer-mikroskop.html">Biologie-Untersetzer „Unterm Mikroskop“</a></h3>
+<p>6 Stück mit Halter</p>
+<p class="preis">19,90 €</p>
+</li>
+<li class="ware" data-gruppen="untersetzer fach" data-cent="1990" data-text="physik-untersetzer „naturgesetze“ 6 stück mit halter untersetzer glasuntersetzer physik physikerin formeln naturgesetze maxwell schrödinger geschenk studium lehrerin gravitationsgesetz maxwell-gleichungen energiequanten masse und energie schrödingergleichung unschärferelation">
+<div class="bild ton-s"><picture><source type="image/avif" srcset="../bilder/produkte/u13_1-540.avif 540w, ../bilder/produkte/u13_1-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u13_1-540.webp" srcset="../bilder/produkte/u13_1-540.webp 540w, ../bilder/produkte/u13_1-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="Nachtblaue Schale mit Formeln, davor die Schrödingergleichung" loading="lazy" decoding="async"></picture><div class="zweit ton-n" aria-hidden="true"><picture><source type="image/avif" srcset="../bilder/produkte/u13_2-540.avif 540w, ../bilder/produkte/u13_2-1080.avif 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw"><img src="../bilder/produkte/u13_2-540.webp" srcset="../bilder/produkte/u13_2-540.webp 540w, ../bilder/produkte/u13_2-1080.webp 1080w" sizes="(min-width: 1080px) 24vw, (min-width: 700px) 32vw, 41vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></picture></div></div>
+<h3><a href="../produkt/untersetzer-naturgesetze.html">Physik-Untersetzer „Naturgesetze“</a></h3>
+<p>6 Stück mit Halter</p>
+<p class="preis">19,90 €</p>
+</li></ul></section>
+</div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="../index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="../sortiment.html">Sortiment</a></li><li><a href="../stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="../reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="../leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="../fotolampe.html">Fotolampe gestalten</a></li><li><a href="../druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="../was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="../versand-zahlung.html">Versand und Zahlung</a></li><li><a href="../fragen.html">Fragen und Antworten</a></li><li><a href="../material-pflege.html">Material und Pflege</a></li><li><a href="../kontakt.html">Kontakt</a></li><li><a href="../ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="../impressum.html">Impressum</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../agb.html">AGB</a></li><li><a href="../widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="../gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="../quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="../widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Mathematik-Untersetzer","sku":"U14","description":"Schon die Form ist Mathematik: ein Gleichdick, in jeder Richtung genau 100 mm breit. Darauf: Mandelbrot-Menge, Goldener Schnitt, Pythagoras, Sierpiński-Dreieck, Eulersche Identität und Normalverteilung. Auf der Kiste steht: Q.E.D.","material":"PLA Matte in Weiß und Schwarz, PLA Basic in Kobaltblau und Rot","brand":{"@type":"Brand","name":"WeseBro 3D"},"offers":{"@type":"Offer","priceCurrency":"EUR","price":"19.90"}}</script>
+<script src="../js/app.js?v=89338691" defer></script>
+<script src="../js/vorschau.js?v=89338691" defer></script>
+<script src="../js/produkt.js?v=89338691" defer></script>
+</body>
+</html>

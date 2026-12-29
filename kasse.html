@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("./", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasse – WeseBro 3D</title>
+<meta name="description" content="Adresse, Zahlung und Bestellübersicht.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kasse – WeseBro 3D">
+<meta property="og:description" content="Adresse, Zahlung und Bestellübersicht.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="bilder/zeichen-180.png">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="" class="kassenseite">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a><div class="klein"><a href="fragen.html">Fragen und Antworten</a><a href="versand-zahlung.html">Versand und Zahlung</a><a href="material-pflege.html">Material und Pflege</a><a href="kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle">
+<div class="seitenkopf"><h1 id="kassentitel" tabindex="-1">Kasse</h1>
+<ol class="weg-kasse" id="weg"><li data-s="adresse" aria-current="step">Adresse</li><li data-s="pruefen">Prüfen</li><li data-s="fertig">Fertig</li></ol></div>
+
+<div id="schritt-adresse"><div class="korb-raster kasse">
+<form id="adressform" novalidate>
+<p class="vorspann">Wir liefern an Adressen in Deutschland. Sie zahlen mit PayPal. <a href="versand-zahlung.html" target="_blank">Versand und Zahlung</a></p>
+<div class="block"><h2>Lieferung</h2>
+<fieldset class="wahl" id="lieferart"><legend class="unsichtbar">Wie möchten Sie die Ware bekommen?</legend><div class="wahl-reihe">
+<label><input type="radio" name="lieferart" value="versand" checked><span>Versand<small data-versandtext></small></span></label>
+<label><input type="radio" name="lieferart" value="abholung"><span>Abholung in Rostock<small>kostenlos, Termin nach Absprache</small></span></label>
+</div></fieldset></div>
+<div class="block"><h2 id="adresse-t">Ihre Lieferadresse</h2>
+<p class="leise" id="abhol-text" hidden>Bei Abholung brauchen wir nur die Adresse für Ihre Rechnung. Den Termin stimmen wir mit Ihnen ab, sobald alles fertig ist.</p>
+<label class="feld"><span>Vor- und Nachname</span><input class="eingabe" id="name" name="name" type="text" maxlength="80" autocomplete="name" required></label>
+<label class="feld"><span>Firma oder Adresszusatz <span class="leise">(freiwillig)</span></span><input class="eingabe" id="zusatz" name="zusatz" type="text" maxlength="80" autocomplete="address-line2"></label>
+<label class="feld"><span>Straße und Hausnummer</span><input class="eingabe" id="strasse" name="strasse" type="text" maxlength="80" autocomplete="address-line1" required></label>
+<div class="paar eins-zwei"><label class="feld"><span>Postleitzahl</span><input class="eingabe" id="plz" name="plz" type="text" maxlength="5" autocomplete="postal-code" inputmode="numeric" required></label><label class="feld"><span>Ort</span><input class="eingabe" id="ort" name="ort" type="text" maxlength="80" autocomplete="address-level2" required></label></div>
+<label class="feld"><span><span class="nu">E-Mail</span>-Adresse</span><input class="eingabe" id="email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required><small>für die Bestätigung und falls wir eine Frage haben</small></label>
+<label class="feld"><span>Telefon <span class="leise">(freiwillig)</span></span><input class="eingabe" id="telefon" name="telefon" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+<label class="haken"><input type="checkbox" id="andere"><span>Die Rechnung geht an eine andere Adresse</span></label>
+<div id="rechnung" hidden style="padding-top:14px">
+<label class="feld"><span>Name oder Firma</span><input class="eingabe" id="r_name" name="r_name" type="text" maxlength="80" autocomplete="billing name" required></label>
+<label class="feld"><span>Straße und Hausnummer</span><input class="eingabe" id="r_strasse" name="r_strasse" type="text" maxlength="80" autocomplete="billing address-line1" required></label>
+<div class="paar eins-zwei"><label class="feld"><span>Postleitzahl</span><input class="eingabe" id="r_plz" name="r_plz" type="text" maxlength="10" autocomplete="billing postal-code" required></label><label class="feld"><span>Ort</span><input class="eingabe" id="r_ort" name="r_ort" type="text" maxlength="80" autocomplete="billing address-level2" required></label></div>
+<label class="feld"><span>Land</span><input class="eingabe" id="r_land" name="r_land" type="text" maxlength="80" autocomplete="billing country-name" value="Deutschland" required></label>
+</div></div>
+<div class="block"><h2>Zahlung</h2>
+<label class="zahlart"><input type="radio" name="zahlung" value="PayPal" checked><span><strong>PayPal</strong><br>Sie geben den Betrag mit der Bestellung frei. Wir buchen ihn erst ab, wenn wir Ihre Bestellung annehmen.</span></label>
+</div>
+<div class="block"><label class="feld"><span>Nachricht an uns <span class="leise">(freiwillig)</span></span><textarea class="eingabe" id="nachricht" maxlength="600"></textarea></label></div>
+<div class="knopfreihe"><button class="knopf voll" type="submit" disabled data-bereit>Weiter zur Übersicht</button><a class="knopf still" href="warenkorb.html">Zurück zum Warenkorb</a></div>
+</form>
+<aside class="summe klebt" aria-labelledby="s1"><h2 id="s1">Ihre Bestellung</h2><div data-summe></div></aside>
+</div></div>
+
+<div id="schritt-pruefen" class="pruefen" hidden>
+<div id="kassen-meldung" role="alert"></div>
+<div class="vorab">
+<p>Es gelten unsere <a href="agb.html" target="_blank">AGB</a>. Hier finden Sie die <a href="widerrufsbelehrung.html" target="_blank">Widerrufsbelehrung</a>, die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> und <a href="gewaehrleistung.html" target="_blank">Ihre gesetzlichen Gewährleistungsrechte</a>.</p>
+<button type="button" class="eu-knopf" id="eu-gross" aria-label="Hinweis zur gesetzlichen Gewährleistung vergrößern"><img class="eu-hinweis" src="bilder/eu-gewaehrleistung.png" width="1654" height="2339" alt="Hinweis der Europäischen Union zur gesetzlichen Gewährleistung: In der EU haben Sie Anspruch auf mindestens zwei Jahre gesetzliche Gewährleistung. Der volle Text steht als PDF auf der Seite „Ihre gesetzlichen Gewährleistungsrechte“."></button>
+<div id="haken-liste" class="block"></div>
+</div>
+<form id="bestellform" novalidate>
+<section class="uebersicht" aria-labelledby="ueb"><h2 id="ueb">Ihre Bestellung im Überblick</h2><div id="ueb-inhalt"></div></section>
+<button class="knopf voll ganz bestellen" type="submit" id="bestellen">zahlungspflichtig bestellen</button>
+</form>
+</div>
+
+<div id="schritt-fertig" class="lesen" hidden></div>
+<div id="kasse-leer" hidden><p class="vorspann">Ihr Warenkorb ist leer.</p><a class="knopf voll" href="sortiment.html">Sortiment ansehen</a></div>
+<noscript><p class="meldung warnung">Für die Kasse braucht Ihr Browser JavaScript. Sie können auch per <span class="nu">E-Mail</span> bestellen: <mark class="offen">[E-MAIL]</mark></p></noscript>
+</div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="sortiment.html">Sortiment</a></li><li><a href="stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="fotolampe.html">Fotolampe gestalten</a></li><li><a href="druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="versand-zahlung.html">Versand und Zahlung</a></li><li><a href="fragen.html">Fragen und Antworten</a></li><li><a href="material-pflege.html">Material und Pflege</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li><li><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script src="js/app.js?v=89338691" defer></script>
+<script src="js/vorschau.js?v=89338691" defer></script>
+<script src="js/kasse.js?v=89338691" defer></script>
+</body>
+</html>

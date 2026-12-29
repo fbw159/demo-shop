@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("./", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datenschutzerklärung – WeseBro 3D</title>
+<meta name="description" content="Welche Daten wir brauchen, wofür, wie lange und welche Rechte Sie haben.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datenschutzerklärung – WeseBro 3D">
+<meta property="og:description" content="Welche Daten wir brauchen, wofür, wie lange und welche Rechte Sie haben.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="bilder/zeichen-180.png">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="" class="rechtsseite">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a><div class="klein"><a href="fragen.html">Fragen und Antworten</a><a href="versand-zahlung.html">Versand und Zahlung</a><a href="material-pflege.html">Material und Pflege</a><a href="kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle"><div class="seitenkopf"><h1>Datenschutz&shy;erklärung</h1></div><div class="lesen"><p>Stand: 24.12.2026</p>
+<h2 id="1-das-wichtigste-in-kuerze">1. Das Wichtigste in Kürze</h2>
+<ul>
+<li><p>Wir verwenden Ihre Daten, um Ihre Bestellung zu erledigen. Wir werten Ihr Verhalten nicht aus und verkaufen keine Daten.</p>
+</li>
+<li><p>Fotos, Strecken und Druckdateien nutzen wir nur für Ihren Auftrag und löschen sie <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark> nach der Lieferung.</p>
+</li>
+<li><p>Wenn Sie eine Karte gestalten, holt Ihr Browser die Kartendaten direkt bei Kartendiensten ab. Diese erfahren dabei Ihre IP-Adresse und den Ausschnitt, den Sie ansehen.</p>
+</li>
+</ul>
+<p><strong>Verantwortlich</strong> für die Verarbeitung Ihrer Daten sind wir:</p>
+<p>WeseBro 3D, <mark class="offen">[VORNAME NACHNAME 1]</mark> und <mark class="offen">[VORNAME NACHNAME 2]</mark> GbR</p>
+<p><mark class="offen">[STRASSE HAUSNUMMER]</mark>, <mark class="offen">[PLZ ORT]</mark></p>
+<p>Telefon <mark class="offen">[TELEFON]</mark>, <span class="nu">E-Mail</span> <mark class="offen">[E-MAIL]</mark></p>
+<h2 id="2-wenn-sie-unsere-website-besuchen">2. Wenn Sie unsere Website besuchen</h2>
+<p>Beim Aufruf jeder Seite speichert der Server Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei, die übertragene Datenmenge, die zuvor besuchte Seite sowie Angaben zu Browser und Betriebssystem. Wir brauchen das, um die Seite auszuliefern und Störungen und Angriffe zu erkennen. Darin liegt unser berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO). Die Protokolle werden nach <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tagen</mark> gelöscht.</p>
+<p>Die Website liegt bei <mark class="offen">[HOSTER, ANSCHRIFT]</mark>. Die Server stehen in <mark class="offen">[LAND]</mark>. Der Anbieter verarbeitet die Daten in unserem Auftrag und nach unseren Weisungen (Art. 28 DSGVO).</p>
+<h2 id="3-was-ihr-browser-speichert">3. Was Ihr Browser speichert</h2>
+<p>Wir setzen keine Cookies für Statistik oder Werbung. Ihr Browser merkt sich nur, was für die von Ihnen gewünschten Funktionen nötig ist. Dafür ist keine Einwilligung erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<div class="tabelle drei" tabindex="0"><table><thead><tr><th scope="col">Eintrag</th><th scope="col">Inhalt</th><th scope="col">Wie lange</th></tr></thead><tbody><tr><td>kunde.stadtkarte.v1<br>kunde.topografie.v1<br>kunde.lithophanie.v1<br>kunde.zeit</td><td data-spalte="Inhalt">Ihre letzten Einstellungen beim Gestalten: Ausschnitt, Form, Größe, Halterung, Beschriftung und Markierung. Fotos speichern wir dort nicht. Dazu der Zeitpunkt Ihres letzten Besuchs.</td><td data-spalte="Wie lange">30 Tage nach Ihrem letzten Besuch. Gelöscht werden sie, sobald Sie danach wieder auf die Seite kommen.</td></tr><tr><td>Vermerk „Berechnung läuft“</td><td data-spalte="Inhalt">Zeitpunkt und Angaben zur laufenden Berechnung. So kann die Seite nach einem Absturz einen kleineren Ausschnitt empfehlen.</td><td data-spalte="Wie lange">Bis die Berechnung fertig ist.</td></tr><tr><td>shop.korb.v1<br>Datenbank „shop“<br>shop.kasse.v1<br>shop.fertig.v1</td><td data-spalte="Inhalt">Ihr Warenkorb mit allen Eingaben, die Druckaufträge Ihrer Karten und Leuchtbilder samt Foto und Ihre Angaben an der Kasse. Das alles bleibt in Ihrem Browser, bis Sie bestellen. Danach steht dort noch die Bestätigung Ihrer Bestellung.</td><td data-spalte="Wie lange">Bis Sie bestellen oder den Artikel entfernen. Nach 30 Tagen löscht die Seite beides, sobald Sie das nächste Mal vorbeikommen. Die Angaben an der Kasse und die Bestätigung bleiben nur, bis Sie den Tab schließen.</td></tr></tbody></table></div><h2 id="4-wenn-sie-bestellen">4. Wenn Sie bestellen</h2>
+<p>Wir verarbeiten Ihren Namen, Ihre Anschrift, Ihre <span class="nu">E-Mail</span>-Adresse, die bestellte Ware, Ihre Angaben zur Gestaltung, die Zahlungsart und unseren Schriftwechsel. Eine Telefonnummer ist freiwillig. Ohne die Pflichtangaben können wir den Vertrag nicht erfüllen. Rechtsgrundlage ist der Vertrag mit Ihnen (Art. 6 Abs. 1 Buchst. b DSGVO).</p>
+<p>Bestellen Sie ein Geschenk oder ein Stück mit dem Namen einer anderen Person, verarbeiten wir auch deren Angaben. Wir bekommen sie von Ihnen. Rechtsgrundlage ist das berechtigte Interesse daran, dass das Stück fertig wird und ankommt (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+<h2 id="5-wenn-sie-etwas-gestalten">5. Wenn Sie etwas gestalten</h2>
+<h3 id="5-1-stadt-und-reliefkarten">5.1 Stadt- und Reliefkarten</h3>
+<p>Öffnen Sie die Gestaltungsseite für eine Karte, lädt Ihr Browser Karten, Gebäude und Höhen direkt bei den Diensten in der Tabelle. Jeder dieser Dienste erfährt Ihre IP-Adresse, Angaben zu Browser und Gerät, die Adresse unserer Seite und den Kartenausschnitt oder Suchbegriff. Ihren Namen und Ihre Bestellung erfährt er von uns nicht. Ohne diese Abfragen können wir keine Karte berechnen. Rechtsgrundlage ist, dass Sie uns darum bitten, eine Karte für Sie vorzubereiten (Art. 6 Abs. 1 Buchst. b DSGVO).</p>
+<p><strong>Bitte geben Sie in der Ortssuche nur Orte und Adressen ein, keine Namen von Personen.</strong></p>
+<div class="tabelle drei" tabindex="0"><table><thead><tr><th scope="col">Wofür</th><th scope="col">Dienst</th><th scope="col">Betreiber</th></tr></thead><tbody><tr><td>Hintergrundkarte zum Auswählen</td><td data-spalte="Dienst">tile.openstreetmap.org</td><td data-spalte="Betreiber">OpenStreetMap Foundation, Vereinigtes Königreich. Die Kacheln kommen von Servern eines weltweiten Verteilnetzes. <a href="https://osmfoundation.org/wiki/Privacy_Policy">Datenschutz</a></td></tr><tr><td>Ortssuche</td><td data-spalte="Dienst">nominatim.openstreetmap.org</td><td data-spalte="Betreiber">OpenStreetMap Foundation, wie oben</td></tr><tr><td>Ortssuche, wenn die erste nicht antwortet</td><td data-spalte="Dienst">photon.komoot.io</td><td data-spalte="Betreiber">komoot GmbH, Kienberger Allee 4, 12529 Schönefeld</td></tr><tr><td>Straßen, Gebäude, Gewässer</td><td data-spalte="Dienst">overpass.private.coffee</td><td data-spalte="Betreiber">Private.coffee, Verein in Graz, Österreich. Speichert IP-Adressen nach eigenen Angaben bis zu 48 Stunden. <a href="https://private.coffee/de/privacy.html">Datenschutz</a></td></tr><tr><td>dasselbe, wenn der erste Dienst nicht antwortet</td><td data-spalte="Dienst">overpass-api.de</td><td data-spalte="Betreiber">FOSSGIS e. V., Römerweg 5, 79199 Kirchzarten</td></tr><tr><td><span class="nu">3D-Gebäude</span> und Gelände in Deutschland, Ersatz für die Hintergrundkarte</td><td data-spalte="Dienst">sgx.geodatenzentrum.de<br>sg.geodatenzentrum.de</td><td data-spalte="Betreiber">basemap.de, bereitgestellt vom Bundesamt für Kartographie und Geodäsie, Frankfurt am Main. <a href="https://basemap.de/datenschutz-und-impressum/">Datenschutz</a></td></tr><tr><td>Gelände außerhalb Deutschlands</td><td data-spalte="Dienst">tiles.mapterhorn.com<br>download.mapterhorn.com</td><td data-spalte="Betreiber">Mapterhorn, ausgeliefert über Cloudflare, Inc., USA. Speichert Zugriffsdaten nach eigenen Angaben bis zu 30 Tage. <a href="https://mapterhorn.com/privacy-policy/">Datenschutz</a></td></tr><tr><td>Höhen, wenn es nichts Genaueres gibt</td><td data-spalte="Dienst">s3.amazonaws.com</td><td data-spalte="Betreiber">Amazon Web Services, Inc., USA</td></tr><tr><td>Küsten und Länder für Reliefkarten</td><td data-spalte="Dienst">cdn.jsdelivr.net, ersatzweise raw.githubusercontent.com</td><td data-spalte="Betreiber">jsDelivr, ein weltweites Verteilnetz, und GitHub, Inc., USA</td></tr><tr><td>Gebäude und Gelände, wenn Ihre Karte im Ausland liegt</td><td data-spalte="Dienst">Server des jeweiligen Landes</td><td data-spalte="Betreiber">die Vermessungs- und Umweltämter von Österreich, Südtirol, Schweiz, Niederlanden, Belgien (Flandern), Frankreich, Spanien, Tschechien, Estland, Norwegen, Großbritannien, USA, Kanada und Japan, in den Niederlanden auch die TU Delft (3DBAG). Die Daten für Wales liegen auf Servern von Microsoft, die für Schottland auf Servern von Amazon.</td></tr></tbody></table></div><p><strong>Länder außerhalb der EU.</strong> Für das Vereinigte Königreich und die Schweiz hat die EU-Kommission festgestellt, dass Daten dort angemessen geschützt sind. Dasselbe gilt für Unternehmen in den USA, die nach dem EU-US-Datenschutzrahmen zertifiziert sind, darunter Amazon, Cloudflare, Microsoft und GitHub (Art. 45 DSGVO). Wo beides nicht gilt, werden Ihre Daten nur übertragen, weil die Karte, die Sie sich wünschen, sonst nicht entstehen kann (Art. 49 Abs. 1 Buchst. b DSGVO). Das betrifft nur Karten von Orten in dem jeweiligen Land.</p>
+<h3 id="5-2-fotos-fuer-leuchtbilder">5.2 Fotos für Leuchtbilder</h3>
+<p>Ihr Foto verarbeitet zunächst nur Ihr eigener Browser. Zu uns kommt es erst, wenn Sie den Auftrag abschicken. Wir nutzen es nur, um Ihr Stück herzustellen (Art. 6 Abs. 1 Buchst. b DSGVO). Sind andere Personen darauf zu sehen, stützen wir uns auf das berechtigte Interesse, das von Ihnen bestellte Bild herzustellen (Art. 6 Abs. 1 Buchst. f DSGVO). Wir erkennen keine Gesichter und geben das Foto nicht weiter. Müssen wir ein Stück später ersetzen, bitten wir Sie noch einmal um das Foto.</p>
+<h3 id="5-3-eigene-strecken-fuer-reliefkarten">5.3 Eigene Strecken für Reliefkarten</h3>
+<p>Laden Sie eine GPX-Datei hoch, verwenden wir nur den Verlauf der Strecke. Eine solche Datei kann verraten, wo Sie wohnen und wann Sie unterwegs waren. Schneiden Sie Anfang und Ende ab, wenn Sie das nicht möchten. Rechtsgrundlage ist der Vertrag mit Ihnen (Art. 6 Abs. 1 Buchst. b DSGVO).</p>
+<h3 id="5-4-wlan-aufsteller">5.4 WLAN-Aufsteller</h3>
+<p>Für den Code brauchen wir den Namen und das Passwort Ihres WLANs. Wir verwenden beides nur für Ihren Aufsteller und löschen es <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tage</mark> nach der Lieferung. Rechtsgrundlage ist der Vertrag mit Ihnen (Art. 6 Abs. 1 Buchst. b DSGVO). Wir empfehlen ein Gästenetz.</p>
+<h2 id="6-lohndruck">6. Lohndruck</h2>
+<p>Ihre Datei und Ihre Angaben zum Zweck des Teils verwenden wir, um den Auftrag zu prüfen, ein Angebot zu machen und zu drucken (Art. 6 Abs. 1 Buchst. b DSGVO).</p>
+<h2 id="7-wenn-sie-uns-schreiben-oder-anrufen">7. Wenn Sie uns schreiben oder anrufen</h2>
+<p>Wir verarbeiten Ihre Angaben, um zu antworten. Geht es um einen Vertrag, ist das die Rechtsgrundlage (Art. 6 Abs. 1 Buchst. b DSGVO), sonst unser Interesse, Ihre Frage zu beantworten (Buchst. f). Unsere E-Mails liegen bei <mark class="offen">[E-MAIL-ANBIETER, ANSCHRIFT]</mark>, der sie in unserem Auftrag verarbeitet.</p>
+<h2 id="8-zahlung-mit-paypal">8. Zahlung mit PayPal</h2>
+<p>Wählen Sie PayPal, öffnet sich ein Fenster von PayPal. Erst dann erhält PayPal Daten von Ihnen, auch über Cookies, die PayPal für die Zahlung setzt. Wir übermitteln den Betrag und die Bestellnummer, dazu Name, Lieferadresse und <span class="nu">E-Mail</span>-Adresse. PayPal teilt uns mit, ob Sie gezahlt haben, und nennt uns Ihren Namen, Ihre <span class="nu">E-Mail</span>-Adresse und Ihre bei PayPal hinterlegte Anschrift. Rechtsgrundlage ist der Vertrag mit Ihnen (Art. 6 Abs. 1 Buchst. b DSGVO). Anbieter ist PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburg. Was PayPal darüber hinaus verarbeitet, zum Beispiel zur Betrugsprüfung, verantwortet PayPal selbst: <a href="https://www.paypal.com/de/legalhub/paypal/privacy-full">Datenschutzerklärung von PayPal</a></p>
+<h2 id="9-versand">9. Versand</h2>
+<p>Wir geben Ihren Namen und die Lieferadresse an das Versandunternehmen: für Päckchen und Pakete an die DHL Paket GmbH, Charles-de-Gaulle-Straße 20, 53113 Bonn, für Warensendungen an die Deutsche Post AG, Charles-de-Gaulle-Straße 20, 53113 Bonn (Art. 6 Abs. 1 Buchst. b DSGVO). Ihre <span class="nu">E-Mail</span>-Adresse geben wir nur weiter, wenn Sie an der Kasse zugestimmt haben, damit DHL Ihnen den Liefertermin ankündigen kann (Art. 6 Abs. 1 Buchst. a DSGVO). Diese Zustimmung können Sie jederzeit widerrufen.</p>
+<h2 id="10-wer-ihre-daten-sonst-noch-bekommt">10. Wer Ihre Daten sonst noch bekommt</h2>
+<p>Unser Buchhaltungsprogramm <mark class="offen">[NAME, ANBIETER]</mark>, unsere Bank <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">und unsere Steuerberatung</mark>, soweit es für Zahlung und Buchhaltung nötig ist (Art. 6 Abs. 1 Buchst. b und c DSGVO), außerdem Behörden, wenn ein Gesetz uns dazu verpflichtet (Buchst. c). Anbieter, die für uns arbeiten, sind vertraglich an unsere Weisungen gebunden.</p>
+<h2 id="11-widerruf-reklamation-und-produktsicherheit">11. Widerruf, Reklamation und Produktsicherheit</h2>
+<p>Wenn Sie widerrufen, etwas reklamieren oder uns ein Problem mit der Sicherheit eines Produkts melden, verarbeiten wir Ihre Angaben, um unsere gesetzlichen Pflichten zu erfüllen (Art. 6 Abs. 1 Buchst. c DSGVO). Müssen wir vor einem Produkt warnen oder es zurückrufen, nutzen wir dafür Ihre Kontaktdaten. Dazu sind wir nach Art. 35 der EU-Verordnung über die allgemeine Produktsicherheit verpflichtet.</p>
+<h2 id="12-wie-lange-wir-daten-speichern">12. Wie lange wir Daten speichern</h2>
+<div class="tabelle" tabindex="0"><table>
+<thead>
+<tr>
+<th><strong>Daten</strong></th>
+<th><strong>Dauer</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fotos, GPX-Strecken, Druckdateien und Entwürfe</td>
+<td><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark> nach der Lieferung</td>
+</tr>
+<tr>
+<td>WLAN-Name und Passwort</td>
+<td><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tage</mark> nach der Lieferung</td>
+</tr>
+<tr>
+<td>Anfragen, aus denen kein Auftrag wird</td>
+<td><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">sechs Monate</mark>, Dateien <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">30 Tage</mark> nach Ablauf des Angebots</td>
+</tr>
+<tr>
+<td>Bestelldaten</td>
+<td>bis mögliche Ansprüche verjährt sind, in der Regel drei Jahre ab dem Ende des Jahres</td>
+</tr>
+<tr>
+<td>Rechnungen und andere Buchungsbelege</td>
+<td>acht Jahre (§ 147 AO)</td>
+</tr>
+<tr>
+<td>Geschäftliche Briefe und E-Mails</td>
+<td>sechs Jahre (§ 147 AO)</td>
+</tr>
+<tr>
+<td>Meldungen zu unsicheren Produkten</td>
+<td>so lange die Prüfung es erfordert, höchstens fünf Jahre</td>
+</tr>
+<tr>
+<td>Protokolle des Servers</td>
+<td><mark class="vorschlag" title="Vorschlag, noch zu bestätigen">14 Tage</mark></td>
+</tr>
+</tbody></table></div>
+<p>Die Fristen von sechs und acht Jahren beginnen am Ende des Kalenderjahres. Rechnungen und Geschäftsbriefe heben wir auf, weil das Gesetz es verlangt (Art. 6 Abs. 1 Buchst. c DSGVO). Bestelldaten behalten wir bis zur Verjährung, weil wir ein berechtigtes Interesse daran haben, Ansprüche prüfen zu können (Buchst. f).</p>
+<h2 id="13-ihre-rechte">13. Ihre Rechte</h2>
+<p>Sie können von uns verlangen, dass wir Ihnen Auskunft über Ihre Daten geben (Art. 15 DSGVO), falsche Daten berichtigen (Art. 16), Daten löschen (Art. 17), ihre Verarbeitung einschränken (Art. 18) oder sie Ihnen in einem gängigen Format übergeben (Art. 20). Eine Einwilligung können Sie jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3). Eine <span class="nu">E-Mail</span> an <mark class="offen">[E-MAIL]</mark> genügt.</p>
+<div class="kasten"><p><strong>Widerspruchsrecht (Art. 21 DSGVO)</strong></p>
+<p>Verarbeiten wir Daten auf der Grundlage eines berechtigten Interesses (Art. 6 Abs. 1 Buchst. f DSGVO), können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht weiter, es sei denn, wir haben zwingende schutzwürdige Gründe, die überwiegen, oder wir brauchen sie, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p></div><p>Sie können sich außerdem bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen:</p>
+<p>Der Landesbeauftragte für Datenschutz und Informationsfreiheit Mecklenburg-Vorpommern</p>
+<p>Werderstraße 74a, 19055 Schwerin</p>
+<p>Telefon 0385 59494-0, <span class="nu">E-Mail</span> <a href="mailto:info@datenschutz-mv.de">info@datenschutz-mv.de</a>, <a href="https://www.datenschutz-mv.de">www.datenschutz-mv.de</a></p>
+<h2 id="14-sonstiges">14. Sonstiges</h2>
+<p>Unsere Website überträgt Daten nur verschlüsselt. Entscheidungen, die Sie rechtlich betreffen, treffen bei uns Menschen und keine Automaten (kein Profiling, Art. 22 DSGVO).</p>
+</div></div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="sortiment.html">Sortiment</a></li><li><a href="stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="fotolampe.html">Fotolampe gestalten</a></li><li><a href="druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="versand-zahlung.html">Versand und Zahlung</a></li><li><a href="fragen.html">Fragen und Antworten</a></li><li><a href="material-pflege.html">Material und Pflege</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li><li><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script src="js/app.js?v=89338691" defer></script>
+</body>
+</html>

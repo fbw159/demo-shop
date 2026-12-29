@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de" data-demo>
+<head>
+<meta charset="utf-8">
+<script>(() => {
+const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+let da = c !== null && P(c) === H;
+if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
+if (c !== null) u.searchParams.delete('code');
+if (da) { if (c !== null) history.replaceState(history.state, '', u); return; }
+const w = new URL("./", u), z = new URL('zugang.html', w);
+z.searchParams.set('weiter', u.pathname.startsWith(w.pathname) ? u.pathname.slice(w.pathname.length) + u.search + u.hash : '');
+if (c !== null) z.searchParams.set('falsch', '1');
+location.replace(z);
+})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berge, Inseln und Küsten als 3D-Reliefkarte – WeseBro 3D</title>
+<meta name="description" content="Gebirge, Insel oder Küste als 3D-Reliefkarte: Gebiet, Form und Text selbst wählen, auf Wunsch mit Ihrer eigenen Strecke, in 3D ansehen und bestellen.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Berge, Inseln und Küsten als 3D-Reliefkarte – WeseBro 3D">
+<meta property="og:description" content="Gebirge, Insel oder Küste als 3D-Reliefkarte: Gebiet, Form und Text selbst wählen, auf Wunsch mit Ihrer eigenen Strecke, in 3D ansehen und bestellen.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="icon" href="bilder/zeichen-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="bilder/zeichen-180.png">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/shop.css?v=89338691">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-wurzel="">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo"><span><strong>Demo:</strong> Hier wird noch nichts verkauft.<span class="mehr"> Sie können alles ausprobieren, Bestellungen kommen nicht bei uns an.</span></span></p>
+<header class="kopf"><div class="huelle">
+<a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#0a2989"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#0a2989"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#0a2989"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#0a2989"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#0a2989"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<nav class="haupt" aria-label="Hauptmenü"><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html" aria-current="page">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a></nav>
+<a class="kopf-knopf" href="sortiment.html#suche" aria-label="Sortiment durchsuchen"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="kopf-knopf" id="korb-knopf" href="warenkorb.html" aria-label="Warenkorb, leer"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.6 11H5.6z"/><path d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg><span class="korbzahl" hidden></span></a>
+<button class="kopf-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg></button>
+</div></header>
+<nav class="menue" id="menue" aria-label="Menü" hidden><a href="sortiment.html">Sortiment</a><a href="stadtkarte.html">Stadtkarte</a><a href="reliefkarte.html" aria-current="page">Reliefkarte</a><a href="leuchtbild.html">Leuchtbild</a><a href="druckauftrag.html">Druckauftrag</a><a href="ueber-uns.html">Über uns</a><div class="klein"><a href="fragen.html">Fragen und Antworten</a><a href="versand-zahlung.html">Versand und Zahlung</a><a href="material-pflege.html">Material und Pflege</a><a href="kontakt.html">Kontakt</a></div></nav>
+<main id="inhalt">
+<div class="huelle">
+<article class="produkt" data-galerie data-vergleich-bilder="to_3">
+<div class="galerie" id="galerie">
+<div class="galerie-bild"><div class="tafel-bild" data-nr="0" data-datei="to_1"><picture class="ton-n"><source type="image/avif" srcset="bilder/produkte/to_1-540.avif 540w, bilder/produkte/to_1-1080.avif 1080w" sizes="(min-width: 760px) 52vw, 100vw"><img src="bilder/produkte/to_1-540.webp" srcset="bilder/produkte/to_1-540.webp 540w, bilder/produkte/to_1-1080.webp 1080w" sizes="(min-width: 760px) 52vw, 100vw" width="1080" height="1080" alt="Quadratische Reliefkarte der Zugspitze mit weißem Rahmen auf zwei Standfüßen" fetchpriority="high" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="1" data-datei="to_2"><picture class="ton-e"><source type="image/avif" srcset="bilder/produkte/to_2-540.avif 540w, bilder/produkte/to_2-1080.avif 1080w" sizes="(min-width: 760px) 52vw, 100vw"><img src="bilder/produkte/to_2-540.webp" srcset="bilder/produkte/to_2-540.webp 540w, bilder/produkte/to_2-1080.webp 1080w" sizes="(min-width: 760px) 52vw, 100vw" width="1080" height="1080" alt="Dieselbe Karte aus der Nähe: der Eibsee, grauer Fels und weißer Schnee" loading="lazy" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="2" data-datei="to_5"><picture class="ton-e"><source type="image/avif" srcset="bilder/produkte/to_5-540.avif 540w, bilder/produkte/to_5-1080.avif 1080w" sizes="(min-width: 760px) 52vw, 100vw"><img src="bilder/produkte/to_5-540.webp" srcset="bilder/produkte/to_5-540.webp 540w, bilder/produkte/to_5-1080.webp 1080w" sizes="(min-width: 760px) 52vw, 100vw" width="1080" height="1080" alt="Reliefkarte mit einer eigenen Strecke als roter Linie vom Tal bis zum Gipfel" loading="lazy" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="3" data-datei="to_4"><picture class="ton-n"><source type="image/avif" srcset="bilder/produkte/to_4-540.avif 540w, bilder/produkte/to_4-1080.avif 1080w" sizes="(min-width: 760px) 52vw, 100vw"><img src="bilder/produkte/to_4-540.webp" srcset="bilder/produkte/to_4-540.webp 540w, bilder/produkte/to_4-1080.webp 1080w" sizes="(min-width: 760px) 52vw, 100vw" width="1080" height="1080" alt="Drei sechseckige Karten ohne Rahmen, aneinandergelegt rund um den Königssee" loading="lazy" decoding="async"></picture></div><div class="tafel-bild aus" data-nr="4" data-datei="to_3"><picture class="ton-s"><source type="image/avif" srcset="bilder/produkte/to_3-540.avif 540w, bilder/produkte/to_3-1080.avif 1080w" sizes="(min-width: 760px) 52vw, 100vw"><img src="bilder/produkte/to_3-540.webp" srcset="bilder/produkte/to_3-540.webp 540w, bilder/produkte/to_3-1080.webp 1080w" sizes="(min-width: 760px) 52vw, 100vw" width="1080" height="1080" alt="Rechteckige Reliefkarte von Rügen neben einer Karte im Scheckkartenformat" loading="lazy" decoding="async"></picture></div></div>
+<p class="galerie-hinweis"><span data-render>Computeransicht des Modells – kein Foto des fertigen Drucks.</span><span data-vergleich hidden>Zum Vergleich: Karte im Scheckkartenformat (85,6 × 54 mm).</span></p>
+<ul class="daumen" aria-label="Bilder"><li><button type="button" class="ton-n" data-zu="0" aria-label="Bild 1: Quadratische Reliefkarte der Zugspitze mit weißem Rahmen auf zwei Standfüßen" aria-current="true"><img src="bilder/produkte/to_1-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-e" data-zu="1" aria-label="Bild 2: Dieselbe Karte aus der Nähe: der Eibsee, grauer Fels und weißer Schnee"><img src="bilder/produkte/to_2-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-e" data-zu="2" aria-label="Bild 3: Reliefkarte mit einer eigenen Strecke als roter Linie vom Tal bis zum Gipfel"><img src="bilder/produkte/to_5-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-n" data-zu="3" aria-label="Bild 4: Drei sechseckige Karten ohne Rahmen, aneinandergelegt rund um den Königssee"><img src="bilder/produkte/to_4-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li><li><button type="button" class="ton-s" data-zu="4" aria-label="Bild 5: Rechteckige Reliefkarte von Rügen neben einer Karte im Scheckkartenformat"><img src="bilder/produkte/to_3-540.webp" alt="" width="76" height="76" loading="lazy" decoding="async"></button></li></ul>
+</div>
+<div class="kaufen">
+<h1>Berge, Inseln und Küsten als <span class="nu">3D-Reliefkarte</span></h1>
+<p class="vorspann" style="margin:14px 0 0">Das Tal aus dem letzten Urlaub, die Lieblingsinsel, die eigene Wanderung: Sie wählen das Gebiet, wir drucken es als Relief zum Anfassen.</p>
+<div class="preisblock"><p class="preis">ab 29,90 €</p><p>Endpreis, keine Umsatzsteuer gemäß § 19 UStG. Zuzüglich <a href="versand-zahlung.html">Versandkosten</a>.</p></div>
+<table class="beispiele groessen"><caption class="unsichtbar">Größen und Preise</caption><tbody><tr><th scope="row">Klein</th><td>15 cm</td><td>29,90 €</td></tr><tr><th scope="row">Mittel</th><td>18 cm</td><td>39,90 €</td></tr><tr><th scope="row">Groß</th><td>21 cm, als Rechteck und Sechseck 23 cm</td><td>49,90 €</td></tr></tbody></table>
+<p class="leise dazu">Je Karte, zum Aufhängen. Mit zwei Standfüßen 2,00 € mehr, mit Ihrer eigenen Strecke 5,00 € mehr.</p>
+<div class="kaufreihe"><a class="knopf voll" href="gestalten/reliefkarte.html">Reliefkarte jetzt gestalten</a></div>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2.2"/></svg><span>Lieferzeit: <mark class="vorschlag" title="Vorschlag, noch zu bestätigen">7 bis 12 Werktage</mark> ab Auftragsbestätigung.</span></p>
+<p class="lieferzeile"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg><span>DHL Paket, 6,90 €, oder kostenlose Abholung in Rostock nach Absprache.</span></p>
+<p class="meldung">Dieses Produkt wird nach Ihren persönlichen Vorgaben angefertigt. Daher ist ein Widerruf ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Ihre gesetzlichen Rechte bei Mängeln bleiben davon unberührt.</p>
+
+</div>
+</article>
+
+<div class="einzelheiten">
+<div><h2>So geht’s</h2><ol class="schritte"><li><h3>Gebiet suchen</h3><p>Karte verschieben und zoomen. Was im Rahmen liegt, wird gedruckt.</p></li><li><h3>Form, Größe und Text wählen</h3><p>Hier laden Sie auf Wunsch auch Ihre Strecke.</p></li><li><h3>In 3D ansehen</h3><p>Ihr Browser berechnet das Relief so, wie es gedruckt wird. Sie können es noch flacher oder höher stellen und Flüsse und Seen ausschalten.</p></li><li><h3>In den Warenkorb legen</h3><p>Bis zum Klick auf „zahlungspflichtig bestellen“ können Sie alles ändern.</p></li></ol></div>
+<div><h2>Das können Sie wählen</h2><ul class="punkte"><li>Jedes Gebiet, vom einzelnen Tal bis zum ganzen Kontinent</li><li>Vier Formen: Quadrat, Rechteck, Kreis, Sechseck</li><li>Mit weißem Rahmen zum Aufhängen oder auf zwei Standfüßen, den Kreis nur zum Aufhängen</li><li>Ohne Rahmen: das Relief bis zum Rand, auf Wunsch bis zu sieben Karten aneinander</li><li>Zwei Zeilen Text auf dem Rahmen, zum Beispiel Name und Höhe</li><li>Auf Wunsch ein Herz, ein Stern oder ein Pin an der Stelle, die Sie markieren</li><li>Ihre Wanderung oder Radtour als rote Linie, aus einer GPX-Datei von Uhr, Handy oder Tourenplaner</li></ul><p>Land wird grün, Wasser blau, Fels grau und Schnee weiß. Wo Fels und Schnee anfangen, richtet sich nach dem Klima der Gegend.</p><p>Damit man auch sanfte Hügel sieht und fühlt, verstärken wir die Höhen je nach Gebiet. Wie stark, steht in der <span class="nu">3D-Ansicht</span>.</p><p>Ohne Rahmen hängt jede Karte an einem kleinen Aufhänger auf der Rückseite. Mehrere Karten halten Klammern von hinten zusammen, das Relief läuft über die Fugen weiter.</p><p>Straßen, Wege und Orte sind nicht eingezeichnet. Unsere Karten sind Dekoration und nicht zum Zurechtfinden gedacht.</p></div>
+<div><h2>Maße und Material</h2><dl class="angaben">
+<div><dt>Modell</dt><dd>3D-Reliefkarte mit eigenem Ausschnitt, TO</dd></div>
+<div><dt>Maße</dt><dd>15, 18, 21 oder 23 cm breit, die Höhe des Reliefs hängt vom Gebiet ab</dd></div>
+<div><dt>Material</dt><dd>PLA Matte in Weiß, Marineblau, Grün und Grau, eine eigene Strecke aus PLA Basic in Rot</dd></div>
+<div><dt>Dabei</dt><dd>Karte, je nach Wahl Standfüße oder Aufhänger, bei mehreren Karten Klammern zum Verbinden</dd></div>
+<div><dt>Nicht dabei</dt><dd>Schrauben, Dübel</dd></div>
+<div><dt>Hersteller</dt><dd>WeseBro 3D, <mark class="offen">[VORNAME NACHNAME 1]</mark> und <mark class="offen">[VORNAME NACHNAME 2]</mark> GbR, <mark class="offen">[STRASSE HAUSNUMMER]</mark>, <mark class="offen">[PLZ ORT]</mark>, <mark class="offen">[E-MAIL]</mark></dd></div></dl></div>
+<section class="sicherheit" aria-labelledby="sicher"><h2 id="sicher">Sicherheitshinweise</h2><p>Kein Spielzeug. Dünne Türme und Spitzen können stechen, abbrechen und verschluckt werden. Von Kindern unter 3 Jahren fernhalten. Zum Aufhängen zwei Schrauben mit Kopf bis 8 mm und Schaft bis 4 mm verwenden, sie liegen nicht bei. Nicht über Bett oder Sitzplatz hängen. PLA wird ab etwa 55 °C weich und ist brennbar. Nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung stellen. Von offenem Feuer fernhalten. Nur für innen.</p></section>
+<p class="leise">Reliefkarten auf den Bildern: Höhen © GeoBasis-DE / BKG 2026 (Daten verändert), CC BY 4.0, Mapterhorn und Copernicus, Gewässer © OpenStreetMap-Mitwirkende (ODbL). Alle Angaben dazu stehen unter <a href="quellen-lizenzen.html#reliefkarten">Quellen und Lizenzen</a>, die Quellen Ihrer eigenen Karte in der <span class="nu">3D-Ansicht</span> und auf dem Beileger. Für den Druck vereinfacht, Höhen angepasst.</p>
+<p class="leise">Beim Gestalten lädt Ihr Browser die Karten direkt bei den Kartendiensten. Welche das sind, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+</div>
+</div>
+</main>
+<footer class="fuss"><div class="huelle"><div class="fuss-raster">
+<div><a class="marke" href="index.html" aria-label="WeseBro 3D, zur Startseite"><svg viewBox="0 0 42 51" aria-hidden="true"><rect x="2" y="44.4" width="38" height="5.4" rx="2.7" fill="#fff"/><rect x="5" y="37.6" width="32" height="5.4" rx="2.7" fill="#fff"/><rect x="8" y="30.8" width="26" height="5.4" rx="2.7" fill="#fff"/><rect x="6" y="24" width="30" height="5.4" rx="2.7" fill="#fff"/><rect x="14" y="12.4" width="14" height="10.2" rx="2.7" fill="#ffc03a"/><rect x="10" y="5.6" width="22" height="5.4" rx="2.7" fill="#fff"/></svg><span class="marke-name">WeseBro 3D</span></a>
+<p>3D-Druck aus Rostock. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
+<p><mark class="offen">[E-MAIL]</mark><br><mark class="offen">[TELEFON]</mark></p></div>
+<div><h2>Einkaufen</h2><ul><li><a href="sortiment.html">Sortiment</a></li><li><a href="stadtkarte.html">Stadtkarte gestalten</a></li><li><a href="reliefkarte.html">Reliefkarte gestalten</a></li><li><a href="leuchtbild.html">Leuchtbild gestalten</a></li><li><a href="fotolampe.html">Fotolampe gestalten</a></li><li><a href="druckauftrag.html">Eigene Datei drucken lassen</a></li><li><a href="was-wir-nicht-drucken.html">Was wir nicht drucken</a></li></ul></div>
+<div><h2>Hilfe</h2><ul><li><a href="versand-zahlung.html">Versand und Zahlung</a></li><li><a href="fragen.html">Fragen und Antworten</a></li><li><a href="material-pflege.html">Material und Pflege</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="ueber-uns.html">Über uns</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li><li><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a></li><li><a href="gewaehrleistung.html">Ihre gesetzlichen Gewährleistungsrechte</a></li><li><a href="quellen-lizenzen.html">Quellen und Lizenzen</a></li></ul>
+<a class="knopf klein" href="widerrufen.html">Vertrag widerrufen</a></div>
+</div>
+<p class="fuss-ende"><span>© 2026 WeseBro 3D</span><span>Alle Preise sind Endpreise, keine Umsatzsteuer nach § 19 UStG, zuzüglich Versand.</span><span>Demo, Stand 29.12.2026</span></p>
+</div></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"3D-Reliefkarte mit eigenem Ausschnitt","sku":"TO","description":"Das Tal aus dem letzten Urlaub, die Lieblingsinsel, die eigene Wanderung: Sie wählen das Gebiet, wir drucken es als Relief zum Anfassen.","material":"PLA Matte in Weiß, Marineblau, Grün und Grau, eine eigene Strecke aus PLA Basic in Rot","brand":{"@type":"Brand","name":"WeseBro 3D"},"offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"29.90","highPrice":"56.90","offerCount":12}}</script>
+<script src="js/app.js?v=89338691" defer></script>
+<script src="js/galerie.js?v=89338691" defer></script>
+</body>
+</html>

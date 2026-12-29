@@ -1,0 +1,60 @@
+{
+  "name": "WeseBro 3D",
+  "zusatz": "3D-Druck aus Rostock",
+  "kuerzel": "WB",
+  "nameErklaerung": "Der Name WeseBro setzt sich aus unseren beiden Nachnamen zusammen. Das „Bro“ darin ist dabei eigentlich gar kein Zufall: Wir kennen uns schon seit dem Kindergarten. Aus zwei Nachnamen wurde so ein gemeinsamer Name für unser Projekt.",
+  "entwurf": true,
+  "bestellungenGehenRaus": false,
+  "demo": { "zugang": "90ha8xkvdddt", "pfad": "/demo-shop/" },
+  "stand": "29.12.2026",
+  "rechtstexteStand": "24.12.2026",
+
+  "angaben": {
+    "VORNAME NACHNAME 1": "",
+    "VORNAME NACHNAME 2": "",
+    "STRASSE HAUSNUMMER": "",
+    "PLZ ORT": "",
+    "TELEFON": "",
+    "E-MAIL": "",
+    "DOMAIN": "",
+    "UST-IDNR.": "",
+    "W-IDNR.": "",
+    "HOSTER, ANSCHRIFT": "",
+    "LAND": "",
+    "E-MAIL-ANBIETER, ANSCHRIFT": "",
+    "NAME, ANBIETER": ""
+  },
+
+  "vorschlaegeBestaetigt": false,
+  "kleinunternehmer": true,
+  "zahlungsart": "PayPal",
+  "abholung": true,
+
+  "versand": {
+    "W": { "name": "Warensendung (Deutsche Post)", "kurz": "Warensendung", "cent": 350 },
+    "S": { "name": "DHL Päckchen S", "kurz": "Päckchen S", "cent": 490 },
+    "M": { "name": "DHL Päckchen M", "kurz": "Päckchen M", "cent": 590 },
+    "P": { "name": "DHL Paket", "kurz": "Paket", "cent": 690 }
+  },
+  "lieferzeit": {
+    "katalog": "5 bis 8 Werktage",
+    "persoenlich": "7 bis 12 Werktage",
+    "anfrage": "steht in unserem Angebot"
+  },
+
+  "lohndruck": {
+    "grundpauschale": 8.9,
+    "jeGramm": 0.10,
+    "jeStunde": 1.5,
+    "mehrfarbig": 3,
+    "mindestens": 12.9,
+    "nacharbeitJeStunde": 30
+  },
+
+  "zeige": {
+    "herzform": true,
+    "bilderrahmen": false,
+    "lampe": true,
+    "reliefkarte": true
+  }
+}
