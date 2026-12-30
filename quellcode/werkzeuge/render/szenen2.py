@@ -499,7 +499,7 @@ def leer_m21e():
 
 @szene("leer_u17", 1400, 1000)
 def leer_u17():
-    """Sechs Disketten mit ganz leerem Etikett: Schrift und Schreiblinien zeichnet die Seite (js/wunsch.js). Der Generator der Untersetzer hat eine
+    """Sechs Disketten ohne Schrift und Linien: Beides zeichnet die Seite (js/wunsch.js). Der Generator der Untersetzer hat eine
     eigene Bibliothek „lib“, deshalb läuft er in einem eigenen Python."""
     import subprocess
     code = """

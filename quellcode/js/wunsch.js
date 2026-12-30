@@ -11,7 +11,7 @@ const H = window.HS, { modell, umriss, mass } = H.vorschau;
 
 // ------------------------------------------------------------------ Disketten (u17_disketten_wunschtext.py)
 const U = D.diskette, REIHE = [98, 102];                       // REIHE: Abstand der sechs Disketten im Bild (szenen2.py, leer_u17)
-/** Schreiblinien; wo Schrift zu nah käme (Haken unter Ç und Ş), bleibt die Linie dort weg. */
+/** Linien des Etiketts; wo Schrift zu nah käme (Haken unter Ç und Ş), bleibt die Linie dort weg. */
 function linien(rr) {
   let d = '';
   for (const y of U.linien) {
@@ -22,11 +22,11 @@ function linien(rr) {
   }
   return d;
 }
-modell.disketten = (f, o) => {
+modell.disketten = (f) => {
   const fehler = {}, hoehen = {}, stuecke = [];
   for (let i = 0; i < 6; i++) {
     const teile = [], dx = ((i % 3) - 1) * REIHE[0], dy = (0.5 - Math.floor(i / 3)) * REIHE[1];
-    if (o.variante !== 'U17L') for (const [n, id] of [`o${i + 1}`, `u${i + 1}`].entries()) {
+    for (const [n, id] of [`o${i + 1}`, `u${i + 1}`].entries()) {
       const t = gross(f[id]);
       if (!t) continue;
       const z = zeile(t, U.cap[n], U.breite, U.sperren);

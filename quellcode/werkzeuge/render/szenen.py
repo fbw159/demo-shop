@@ -920,17 +920,6 @@ for _k in SETS:
     SZENEN[_k + "_2"] = ((lambda k=_k: us_alle(k)), KANTE, KANTE)
 
 
-@szene("u17_3")
-def u17_3():
-    """Set 17 leer: sechsmal das Etikett ohne Text."""
-    ordner, leer = SETS["u17"][0], us_objekte(SETS["u17"][0])[-1]
-    us_halter(ordner, "kiste", [leer] * 4, T(-20, 52, 0) @ R("Z", 6))
-    us_teile(ordner, leer, T(60, -34, 0) @ R("Z", -10))
-    us_teile(ordner, leer, T(-44, -54, 0) @ R("Z", 12))
-    mitte(15, 1.3)
-    st.kamera((6, -4, 24), azim=-10, elev=34, abstand=9.0, brennweite=124)
-
-
 # ---------------------------------------------------------------- Ausführung
 def laufen(name, proben=None, klein=1.0, aus=AUS):
     f, b, h = SZENEN[name]

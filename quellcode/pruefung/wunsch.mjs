@@ -41,24 +41,23 @@ export default async function pruefe({ ok, seite }) {
   ok('ohne Text wie ein fertiger Artikel', [await p.textContent('[data-zeit]'), await p.isVisible('[data-nur-mit-namen]')], ['5 bis 8 Werktage', false]);
 
   // ---------------------------------------------------------------- Disketten
-  await p.geh(D, 600); ok('Preis mit Text', (await p.textContent('[data-preis]')).replace(/\u00a0/g, ' '), '24,90 €');
-  ok('ohne Text keine Bestellung', [(await kaufen(p)).length, await fehler(p)], [0, ['Bitte beschriften Sie mindestens eine Zeile, oder wählen Sie oben „Leer“.']]);
+  await p.geh(D, 600); ok('nur mit Text: ein Preis, keine Auswahl „leer“, kein Wort von einem Stift', [(await p.textContent('[data-preis]')).replace(/\u00a0/g, ' '), await p.locator('input[name=variante]').count(), /\bleere?[ns]? etikett|selbst ?(be)?schr|\bstift\b/i.test(await p.textContent('main'))], ['24,90 €', 0, false]);
+  ok('ohne Text keine Bestellung', [(await kaufen(p)).length, await fehler(p)], [0, ['Bitte schreiben Sie mindestens eine Zeile.']]);
   await p.fill('[data-feld=o1]', 'Straße'); await p.fill('[data-feld=u1]', 'Oma & Opa'); await p.fill('[data-feld=u3]', 'nur unten'); await p.fill('[data-feld=o4]', 'Weihnachtsfeier'); await p.waitForTimeout(250);
   ok('zu lang: Meldung am Etikett, die Beispiele sind weg', [await fehler(p), await p.getAttribute('[data-feld=o2]', 'placeholder')], [['Zu lang. Bitte um rund 5 Zeichen kürzen.'], '']);
   await p.fill('[data-feld=o4]', 'Feier'); await p.waitForTimeout(200); await p.bild('disketten');
-  ok('so steht es im Warenkorb', await kaufen(p), ['Etiketten: Mit Ihrem Text, bis zu zwölf Zeilen', 'Diskette 1: STRASSE / OMA & OPA', 'Diskette 2: leeres Etikett', 'Diskette 3: – / NUR UNTEN', 'Diskette 4: FEIER / –', 'Diskette 5: leeres Etikett', 'Diskette 6: leeres Etikett']);
-  await p.check('input[value=U17L]', { force: true }); await p.waitForTimeout(200); ok('leer: keine Felder, kürzere Lieferzeit, Widerruf möglich, eigener Preis', [await p.isVisible('.personal'), await p.textContent('[data-zeit]'), await p.isVisible('[data-nur-mit-namen]'), (await p.textContent('[data-preis]')).replace(/\u00a0/g, ' ')], [false, '5 bis 8 Werktage', false, '19,90 €']);
-  ok('leeres Set im Warenkorb', await kaufen(p), ['Etiketten: Leer, zum Selbstbeschriften']);
+  ok('so steht es im Warenkorb', await kaufen(p), ['Diskette 1: STRASSE / OMA & OPA', 'Diskette 2: ohne Text', 'Diskette 3: – / NUR UNTEN', 'Diskette 4: FEIER / –', 'Diskette 5: ohne Text', 'Diskette 6: ohne Text']);
+  ok('immer Einzelanfertigung', [(await p.textContent('[data-zeit]')).replace(/\u00a0/g, ' '), (await p.textContent('.kaufen')).includes('Widerruf ausgeschlossen')], ['7 bis 12 Werktage', true]);
 
   // ---------------------------------------------------------------- Warenkorb, Ändern, Bestellung
-  await p.geh('warenkorb.html', 900); ok('Bilder: drei Vorschauen, ein Produktbild', await p.$$eval('#posten > li', (l) => l.map((x) => (x.querySelector('.vorschau svg path') ? 'Vorschau' : 'Bild'))), ['Vorschau', 'Vorschau', 'Vorschau', 'Bild']); await p.bild('korb', { fullPage: true });
+  await p.geh('warenkorb.html', 900); ok('Bilder: überall die Vorschau', await p.$$eval('#posten > li', (l) => l.map((x) => (x.querySelector('.vorschau svg path') ? 'Vorschau' : 'Bild'))), ['Vorschau', 'Vorschau', 'Vorschau']); await p.bild('korb', { fullPage: true });
   await p.locator('#posten > li').first().locator('text=Ändern').click(); await p.waitForTimeout(700); ok('Ändern füllt alles wieder aus', await p.evaluate(() => { const w = (id) => document.querySelector(`[data-feld=${id}]:checked`).value; return [w('motiv'), w('dose'), w('deckel'), w('motivfarbe'), document.querySelector('[data-feld=oben]').value, document.querySelector('input[name=variante]:checked').value]; }), ['Herz', 'Rot', '', 'Weiß', 'LOTTA & BEN', 'M24M']);
   await p.geh('kasse.html', 500); for (const [k, v] of Object.entries({ name: 'Anna Beispiel', strasse: 'Musterweg 1', plz: '18055', ort: 'Rostock', email: 'anna@example.org' })) await p.fill(`#${k}`, v);
-  await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); ok('Gesamtpreis: 15,90 + 12,90 + 24,90 + 19,90 + Versand 5,90', (await p.textContent('#ueb-inhalt .gesamt td')).replace(/\u00a0/g, ' '), '79,50 €');
+  await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); ok('Gesamtpreis: 15,90 + 12,90 + 24,90 + Versand 5,90', (await p.textContent('#ueb-inhalt .gesamt td')).replace(/\u00a0/g, ' '), '59,60 €');
   for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
   await p.click('#bestellen'); await p.waitForTimeout(700); const z = unzipSync(new Uint8Array(fs.readFileSync(await p.bestellZip())));
   const o = JSON.parse(strFromU8(z['bestellung.json'])), zettel = strFromU8(z['arbeitszettel.txt']).replace(/\r/g, '');
-  ok('Bestellung: Artikel, Preise, nach Kundenangaben', o.posten.map((x) => [x.modell, x.einzelpreis, x.nachKundenangaben, Boolean(x.werkstatt)]), [['M24M', 15.9, true, true], ['M24K', 12.9, false, true], ['U17T', 24.9, true, true], ['U17L', 19.9, false, false]]);
+  ok('Bestellung: Artikel, Preise, nach Kundenangaben', o.posten.map((x) => [x.modell, x.einzelpreis, x.nachKundenangaben, Boolean(x.werkstatt)]), [['M24M', 15.9, true, true], ['M24K', 12.9, false, true], ['U17', 24.9, true, true]]);
   const block = (n) => zettel.split(/\nArtikel /).find((t) => t.startsWith(`${n}:`)).split('\n').slice(1).map((t) => t.trim().replace(/:\s+/, ': ')).filter(Boolean);
   ok('Arbeitszettel: Dose mit Text', block(1).filter((t) => !/^(Auftragsnummer|Nachname)/.test(t)), ['B_Modelle\\24_Schraubdose_Wunschdeckel\\Schraubdose erstellen.exe', 'Größe: mittel, Ø 78 mm', 'Motiv auf dem Deckel: Herz', 'Text oben: LOTTA & BEN', 'Text unten: 14.02.2027', 'Farbe der Dose: Rot', 'Farbe des Deckels: wie die Dose', 'Farbe des Motivs: Weiß', 'Akzentfarbe: Weiß']);
   ok('Arbeitszettel: Dose ohne Text steht auch darauf', block(2).filter((t) => /exe$|Größe|Motiv auf|Text oben/.test(t)), ['B_Modelle\\24_Schraubdose_Wunschdeckel\\Schraubdose erstellen.exe', 'Größe: klein, Ø 58 mm', 'Motiv auf dem Deckel: Herz', 'Text oben: (leer lassen)']);

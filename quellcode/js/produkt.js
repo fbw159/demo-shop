@@ -30,7 +30,7 @@ for (const r of $$('input[name=variante]', form)) r.addEventListener('change', (
 const felder = P.felder || [], ein = (id) => $$(`[data-feld="${id}"]`, form);
 /** WLAN-Name und Passwort bleiben Zeichen für Zeichen, wie sie eingegeben sind. */
 const lies = () => { const o = {}; for (const x of felder) o[x.id] = x.wahl ? (ein(x.id).find((r) => r.checked) || {}).value : x.roh ? ein(x.id)[0].value : rein(ein(x.id)[0].value); return o; };
-/** Felder, die zur Auswahl gehören: Auf die kleine Schraubdose passt neben dem Motiv kein Text, leere Etiketten haben keine Zeilen. */
+/** Felder, die zur Auswahl gehören: Auf die kleine Schraubdose passt neben dem Motiv kein Text. */
 const gilt_ = (x, f = lies()) => gilt(x, f, (variante() || {}).id);
 const benannt = () => { const f = lies(); return felder.some((x) => !x.wahl && !x.zahl && gilt_(x, f) && (f[x.id] || '').trim()); };
 const kasten = $('.live'), live = $('.live .vorschau'), mini = $('[data-vorschau-klein]'), hinweis = live ? h('p.vorschau-hinweis', { role: 'status', hidden: true }) : null;
@@ -102,7 +102,7 @@ function sofort(x, t, f = lies()) {
   return z.length ? fremdText(z) : null;
 }
 function regeln() {
-  const f = lies(), r = [], da = felder.filter((x) => gilt_(x, f)), erstes = da.find((x) => !x.wahl), ohneText = erstes && !benannt() && (P.vorschau === 'disketten' ? 'Bitte beschriften Sie mindestens eine Zeile, oder wählen Sie oben „Leer“.' : P.vorschau === 'schallplatten' ? 'Bitte schreiben Sie mindestens einen Titel.' : f.motiv === 'text' ? 'Bitte tragen Sie einen Text ein, oder wählen Sie ein Motiv.' : null);
+  const f = lies(), r = [], da = felder.filter((x) => gilt_(x, f)), erstes = da.find((x) => !x.wahl), ohneText = erstes && !benannt() && (P.vorschau === 'disketten' ? 'Bitte schreiben Sie mindestens eine Zeile.' : P.vorschau === 'schallplatten' ? 'Bitte schreiben Sie mindestens einen Titel.' : f.motiv === 'text' ? 'Bitte tragen Sie einen Text ein, oder wählen Sie ein Motiv.' : null);
   for (const x of da) {
     const e = ein(x.id)[0], t = (f[x.id] || '').trim();
     if (x.wahl) { r.push([e, (lage && lage.fehler[x.id]) || null]); continue; }          // zum Beispiel Rot auf Rot; die Meldung hängt immer am ersten Knopf

@@ -163,7 +163,7 @@ def schraubdose(v, f):
 # ---- Untersetzer -------------------------------------------------------------------------------------------------------
 def disketten(v, f):
     familie("untersetzer")
-    return lauf("u17_disketten_wunschtext", *["" if v == "U17L" else f"{f.get(f'o{i}', '')}|{f.get(f'u{i}', '')}" for i in range(1, 7)], "--ordner", ORDNER)
+    return lauf("u17_disketten_wunschtext", *[f"{f.get(f'o{i}', '')}|{f.get(f'u{i}', '')}" for i in range(1, 7)], "--ordner", ORDNER)
 
 
 def _set(modul):
