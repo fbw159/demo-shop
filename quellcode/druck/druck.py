@@ -239,7 +239,7 @@ def auswahl(v, text):
 ARTEN = {k: globals()[k] for k in ("wlan", "organizer", "namensschild", "tuerschild", "herzschale", "lesezeichen", "kartenbox", "schraubdose", "disketten", "trikots", "schallplatten", "auswahl")}
 MIT_TEXT = ("trikots", "schallplatten", "auswahl")
 # Was noch nicht gedruckt werden soll, die Seite sagt es am Knopf und in der Bestellung. Ist das Modell umgebaut, Zeile herausnehmen und neu packen.
-WARTEN = {"kartenbox": "Diese Box noch nicht drucken, der Schiebedeckel hält noch nicht fest. Zuerst kommt die neue Passprobe."}
+WARTEN = {}
 
 
 def bauen(auftrag):

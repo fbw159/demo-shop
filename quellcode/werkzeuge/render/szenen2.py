@@ -469,13 +469,14 @@ def leer_m10():
 
 def leer_m21(faecher):
     import m21_spielkartenbox as m
-    M = m.masse(32, faecher)
+    M = m.masse(m.SPIELE["skat"][0], faecher)
     alt = m.zeilen_setzen
     m.zeilen_setzen = lambda *_: []                          # vier Farben auf ihrem Platz über der Schrift, Schrift selbst fehlt
     try:
         b, dt, o_box, o_deckel, satz = m.bauen(M, faecher, "SKAT", "")
     finally:
         m.zeilen_setzen = alt
+    dt = m.gebogen(M, b, dt)[0]                              # geschlossen drückt der Rand die Federzungen etwas nach innen
     D = R("Z", 0) if faecher == 2 else R("Z", -90)
     aus_manifold(b, filament("Kobaltblau"), D, "box")
     for q in dt:

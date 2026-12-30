@@ -682,10 +682,16 @@ def kartenbox(faecher, M=None, auf=0.0):
     M = M or T(0, 0, 0)
     n = "zwei_Decks" if faecher == 2 else "ein_Deck"
     import m21_spielkartenbox as m
-    masse = m.masse(32, faecher)
+    masse = m.masse(m.SPIELE["skat"][0], faecher)
     teile(O21, "Box_" + n, M @ R("Z", 90))
     # Deckel: Druck mit Sichtseite unten, um 90° gedreht -> zurückdrehen und aufsetzen
-    teile(O21, "Deckel_" + n, M @ T(auf, 0, masse["h"]) @ R("Y", 180) @ R("Z", -90))
+    D = M @ T(auf, 0, masse["h"]) @ R("Y", 180) @ R("Z", -90)
+    if auf:
+        teile(O21, "Deckel_" + n, D)
+        return m, masse
+    b, dt = m.bauen(masse, faecher, "SKAT")[:2]                # geschlossen drückt der Rand die Federzungen etwas nach innen
+    for p in m.deckel_aufs_bett(m.gebogen(masse, b, dt)[0]):
+        aus_manifold(p.mesh, {2: filament("Jadeweiss", schein=0.0), 3: filament("RotBasic"), 4: filament("Schwarz")}[p.filament], D, p.name)
     return m, masse
 
 

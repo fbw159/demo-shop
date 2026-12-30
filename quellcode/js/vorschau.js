@@ -106,7 +106,7 @@ const MODELL = {
     return { zeilen: [zentriert(t, 'block', 9, 1.2, k, 24.5, 0)], leer: 'm11', farbe: '#101113', praegung: true };
   },
   kartenbox(f, o) {
-    const zwei = o.variante !== 'M21E', S = zwei ? { platz: 102, eine: [12, -13], zwei: [[11, -9.8], [9, -27]], dx: 1.65, dy: 0 } : { platz: 84, eine: [10.5, -8], zwei: [[9.5, -3.75], [8.5, -17.6]], dx: 0, dy: 5.35 };
+    const zwei = o.variante !== 'M21E', S = zwei ? { platz: 102, eine: [12, -13], zwei: [[11, -9.8], [9, -27]], dx: 1.65, dy: 0 } : { platz: 80, eine: [10.5, -8], zwei: [[9.5, -3.75], [8.5, -17.6]], dx: 0, dy: 5.35 };
     const text = f.text || 'SKAT', zeile = f.zeile || '', z = [];
     const setze = (t, cap, y, kmax = 1) => { const s = cap * (t.toUpperCase() === t && [...t].length < 9 ? 0.22 : 0.09), k = Math.min(kmax, S.platz / breite(mass(t, 'block', cap, s))); return versalmitte(t, 'block', cap, s, k, S.dx, y + S.dy); };
     if (zeile) z.push(setze(text, ...S.zwei[0]), setze(zeile, ...S.zwei[1]));
