@@ -4,7 +4,7 @@ export default async function pruefe({ ok, seite }) {
   const p = await seite(1366, 900); await p.geh('sortiment.html', 500);
   ok('gleicher Preis, also kein „ab“', glatt(await p.textContent('.ware:has(a[href*="mondphasen"]) .preis')), '22,90 €');
   const stand = async () => [await p.textContent('[data-variante]'), await p.textContent('[data-nummer]'), glatt(await p.textContent('[data-preis]')), await p.evaluate(() => document.querySelector('.galerie-bild .tafel-bild:not(.aus)').dataset.datei)];
-  await p.geh(T, 700); ok('beginnt in Nachtblau', await stand(), ['Nachtblau', 'U03', '22,90 €', 'u03_1']);
+  await p.geh(T, 700); ok('beginnt in Dunkelblau', await stand(), ['Dunkelblau', 'U03', '22,90 €', 'u03_1']);
   await p.click('input[value=U03S]', { force: true }); await p.waitForTimeout(400); ok('Schwarz: Bild, Name und Nummer wechseln mit', await stand(), ['Schwarz', 'U03S', '22,90 €', 'u03_3']); await p.bild('schwarz');
   await p.click('#kaufform button[type=submit]'); await p.waitForTimeout(500);
   ok('im Warenkorb steht die Farbe', await p.$$eval('dialog dl div', (l) => l.map((x) => `${x.firstChild.textContent}: ${x.lastChild.textContent}`.replace(/\u00a0/g, ' '))), ['Farbe: Schwarz']);

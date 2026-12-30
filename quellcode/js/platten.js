@@ -49,12 +49,15 @@ export function wandschrift(text, breit, gross_, klein) {
   const g = grenzen(t);
   return { ringe: lege(t, 1, 0, -(g.x0 + g.x1) / 2, -cap / 2) };
 }
-/** Geprägte Schrift: dunkler Grund, unten eine helle Kante. Auf Schwarz wäre das nicht zu lesen, dort ist sie heller als die Wand. */
-export const praegung = (d, dunkel) => (d ? `<path d="${d}" fill="#fff" opacity="${dunkel ? '.16' : '.45'}" transform="translate(.12 .42)"/><path d="${d}" fill="${dunkel ? '#fff' : '#000'}" opacity="${dunkel ? '.34' : '.3'}"/>` : '');
+/** Geprägte Schrift: dunkler Grund, unten eine helle Kante. Auf Schwarz und Dunkelblau wäre das nicht zu lesen, dort ist sie heller als die Wand. */
+export const praegung = (d, farbe) => {
+  const dunkel = farbe === 'Schwarz' || farbe === 'Dunkelblau';
+  return d ? `<path d="${d}" fill="#fff" opacity="${dunkel ? '.16' : '.45'}" transform="translate(.12 .42)"/>${dunkel ? '' : `<path d="${d}" fill="${anzeige(farbe)}"/>`}<path d="${d}" fill="${dunkel ? '#fff' : '#000'}" opacity=".36"/>` : '';
+};
 
 const RILLEN = [34, 38, 42, 45.5].map((r) => `<circle r="${r}" fill="none" stroke="#fff" stroke-width=".5" opacity=".07"/>`).join('');
 const platte = (nr, t, farbe) => { const m = mitte(nr); return `<circle r="48" fill="${SCHWARZ}"/>${RILLEN}<circle r="${P.etikett}" fill="${anzeige(farbe)}"/><path d="${pfad([...m.ringe, ...(t ? t.ringe : [])])}${m.loch}" fill="${SCHWARZ}" fill-rule="evenodd"/>`; };
-const kiste = (d, farbe) => { const K = P.kiste, x = K.breite / 2; return `<rect x="${-K.fuss / 2}" y="${zahl(K.vorn / 2)}" width="${K.fuss}" height="${K.boden}" fill="${SCHWARZ}"/><rect x="${-x}" y="${zahl(K.vorn / 2 - K.hinten)}" width="${K.breite}" height="${K.hinten}" fill="${anzeige(farbe)}"/>${praegung(d, farbe === 'Schwarz')}`; };
+const kiste = (d, farbe) => { const K = P.kiste, x = K.breite / 2; return `<rect x="${-K.fuss / 2}" y="${zahl(K.vorn / 2)}" width="${K.fuss}" height="${K.boden}" fill="${SCHWARZ}"/><rect x="${-x}" y="${zahl(K.vorn / 2 - K.hinten)}" width="${K.breite}" height="${K.hinten}" fill="${anzeige(farbe)}"/>${praegung(d, farbe)}`; };
 
 H.vorschau.modell.schallplatten = (f, o) => {
   const fehler = {}, hoehen = {}, toene = {}, l = [];

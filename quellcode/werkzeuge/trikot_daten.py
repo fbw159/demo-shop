@@ -26,9 +26,8 @@ H = 46.0                                        # Höhe der Ziffern in den Daten
 # Zeichen, die sich in dieser Größe sauber drucken lassen – gemessen mit mindest.messen_flaeche() in 8,5 bis 10 mm. Bei : ? * @ # % „ " verschwindet
 # etwas oder läuft zu, Ð Đ Ķ Ņ Ŗ ebenso.
 ZEICHEN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ÄÖÜÀÁÂÃÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕØŒÙÚÛÝŸĂĄĆČĎĖĘĚĞĢĮİŁĹĽĻŃŇŔŘŚŠŞŤŢŮŲŹŻŽ&’'.,-–!+/()"
-# Farben zur Wahl: Name im Shop -> Name in lib/palette.py. Der Auftrag nennt sie genauso (trikots.FILAMENTNAMEN, FARBNAMEN)
-FARBEN = {"Weiß": "Weiss", "Grau": "Grau", "Schwarz": "Schwarz", "Rot": "RotBasic", "Magenta": "Magenta", "Rosa": "Rosa", "Sonnenblumen-Gelb": "Sonnengelb",
-          "Bambusgrün": "Bambusgruen", "Türkis": "Tuerkis", "Eisblau": "Eisblau", "Kobaltblau": "Kobaltblau", "Nachtblau": "Nachtblau"}
+# Farben zur Wahl: Name im Shop und im Auftrag -> Name in lib/palette.py (PETG)
+FARBEN = {n: t.FARBNAMEN[n] for n in ("Weiß", "Grau", "Schwarz", "Rot", "Gelb", "Grün", "Hellblau", "Dunkelblau")}
 
 
 def zahl(v, n):
@@ -115,7 +114,7 @@ daten = dict(
     muster=muster(), ziffern=ziffern(), hoch=H, schrift=schrift, klein=KLEIN, gross=GROSS, breit=BREIT, luecke=t.LUECKE, lesbar=t.LESBAR, kabine=halter(),
     farben={name: palfil(f).color for name, f in FARBEN.items()})
 for name in FARBEN:                                   # Der Auftrag muss jede Farbe unter ihrem Namen im Shop verstehen
-    t.lesen(f"1; Uni; {name}, {name}, {'Schwarz' if name in ('Weiß', 'Grau', 'Rosa', 'Sonnenblumen-Gelb', 'Eisblau', 'Bambusgrün', 'Türkis') else 'Weiß'}")
+    t.lesen(f"1; Uni; {name}, {name}, {'Schwarz' if name in ('Weiß', 'Grau', 'Gelb', 'Grün', 'Hellblau') else 'Weiß'}")
 ziel = os.path.join(HIER, "..", "daten", "trikots.json")
 with open(ziel, "w", encoding="utf-8", newline="\n") as f:
     json.dump(daten, f, ensure_ascii=False, separators=(",", ":"))

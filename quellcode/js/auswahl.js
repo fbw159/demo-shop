@@ -11,7 +11,7 @@ const H = window.HS, A = AUSLAGE.auswahl, { h, $, $$ } = H, B = 104, NAMEN = A.n
 const bild = (k, klein) => `${H.W}bilder/motive/${k}${klein ? '-klein' : ''}.webp`;
 const frei = '<rect x="-46" y="-46" width="92" height="92" rx="7" fill="none" stroke="#8796a2" stroke-width="1.1" stroke-dasharray="5 4"/>';
 /** Schale von vorn: nur die Wand mit der Aufschrift. */
-const schale = (n, farbe, s, klein) => { const S = A.schale, b = S.breite, t = S.boden + n * S.dicke + S.luft; return `<rect x="${-b / 2}" y="${zahl(-t / 2)}" width="${b}" height="${zahl(t)}" rx="1" fill="${anzeige(farbe)}"/>${s.ringe ? praegung(pfad(s.ringe), farbe === 'Schwarz' || farbe === 'Nachtblau') : ''}<g transform="scale(1 ${zahl(t / S.licht)})">${licht('u20k', klein)}</g>`; };
+const schale = (n, farbe, s, klein) => { const S = A.schale, b = S.breite, t = S.boden + n * S.dicke + S.luft; return `<rect x="${-b / 2}" y="${zahl(-t / 2)}" width="${b}" height="${zahl(t)}" rx="1" fill="${anzeige(farbe)}"/>${s.ringe ? praegung(pfad(s.ringe), farbe) : ''}<g transform="scale(1 ${zahl(t / S.licht)})">${licht('u20k', klein)}</g>`; };
 
 H.vorschau.modell.auswahl = (f, o) => {
   const n = anzahl(o.variante), l = motive(f, o.variante, NAMEN), S = A.schale, s = f.schild ? wandschrift(gross(f.schild), S.breit, S.cap, S.klein) : {}, fehler = {};

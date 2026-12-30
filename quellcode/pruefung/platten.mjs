@@ -17,20 +17,20 @@ export default async function pruefe({ ok, seite }) {
 
   await fuellen(p, { o1: 'Jörn', u1: 'seit 1986', o2: 'Donaudampfsch', u2: 'fahrtsverein', o3: 'Mia ♥', schild: 'Donaudampfschiffahrt' });
   ok('Meldungen: zu lang, fremdes Zeichen, Kiste zu lang', [(await fehler(p)).map((t) => t.replace(/rund \d+/, 'rund n')), (await kaufen(p)).length], [['Der Titel passt nicht auf das Etikett. Bitte kürzen.', 'Dieses Zeichen gibt es in unserer Schrift nicht: ♥', 'Zu lang. Bitte um rund n Zeichen kürzen.'], 0]);
-  await fuellen(p, { o2: 'Limo', u2: 'Straße', o3: 'Geburtstag', u3: 'Mia wird 40', schild: 'Jörns Platten' }); await klick(p, 'a', 'Sonnenblumen-Gelb'); await klick(p, 'k', 'Schwarz'); await p.waitForTimeout(300);
+  await fuellen(p, { o2: 'Limo', u2: 'Straße', o3: 'Geburtstag', u3: 'Mia wird 40', schild: 'Jörns Platten' }); await klick(p, 'a', 'Gelb'); await klick(p, 'k', 'Schwarz'); await p.waitForTimeout(300);
   ok('danach sind die Meldungen weg', await fehler(p), []);
-  ok('Felder tragen die Farbe des Etiketts', await p.$$eval('.diskette', (l) => l.map((e) => e.style.getPropertyValue('--c'))), ['#FEC600', '#FFFFFF', '#00B1B7', '#FEC600', '#FFFFFF', '#00B1B7']); await p.bild('gestaltet');
-  const soll = ['Platte 1: JÖRN / SEIT 1986', 'Platte 2: LIMO / STRASSE', 'Platte 3: GEBURTSTAG / MIA WIRD 40', 'Platte 4: ohne Titel', 'Platte 5: ohne Titel', 'Platte 6: ohne Titel', 'Etiketten: 1 und 4 Sonnenblumen-Gelb, 2 und 5 Weiß, 3 und 6 Türkis', 'Kiste: Schwarz', 'Aufschrift der Kiste: JÖRNS PLATTEN'];
+  ok('Felder tragen die Farbe des Etiketts', await p.$$eval('.diskette', (l) => l.map((e) => e.style.getPropertyValue('--c'))), ['#FFB81C', '#FFFFFF', '#0086D6', '#FFB81C', '#FFFFFF', '#0086D6']); await p.bild('gestaltet');
+  const soll = ['Platte 1: JÖRN / SEIT 1986', 'Platte 2: LIMO / STRASSE', 'Platte 3: GEBURTSTAG / MIA WIRD 40', 'Platte 4: ohne Titel', 'Platte 5: ohne Titel', 'Platte 6: ohne Titel', 'Etiketten: 1 und 4 Gelb, 2 und 5 Weiß, 3 und 6 Hellblau', 'Kiste: Schwarz', 'Aufschrift der Kiste: JÖRNS PLATTEN'];
   ok('so steht es im Warenkorb', await kaufen(p), soll);
 
   await p.geh('warenkorb.html', 1200); ok('Warenkorb zeigt die Vorschau', await p.locator('#posten .vorschau svg g[data-platte]').count(), 6);
   await p.locator('text=Ändern').first().click(); await p.waitForTimeout(900);
-  ok('Ändern füllt alles wieder aus', await p.evaluate(() => { const w = (id) => document.querySelector(`[data-feld=${id}]:checked`).value, t = (id) => document.querySelector(`[data-feld=${id}]`).value; return [t('o1'), t('u2'), t('o4'), t('schild'), w('a'), w('b'), w('k')]; }), ['JÖRN', 'STRASSE', '', 'JÖRNS PLATTEN', 'Sonnenblumen-Gelb', 'Weiß', 'Schwarz']);
+  ok('Ändern füllt alles wieder aus', await p.evaluate(() => { const w = (id) => document.querySelector(`[data-feld=${id}]:checked`).value, t = (id) => document.querySelector(`[data-feld=${id}]`).value; return [t('o1'), t('u2'), t('o4'), t('schild'), w('a'), w('b'), w('k')]; }), ['JÖRN', 'STRASSE', '', 'JÖRNS PLATTEN', 'Gelb', 'Weiß', 'Schwarz']);
   await p.geh('kasse.html', 500); for (const [k, v] of Object.entries({ name: 'Anna Beispiel', strasse: 'Musterweg 1', plz: '18055', ort: 'Rostock', email: 'anna@example.org' })) await p.fill(`#${k}`, v);
   await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
   await p.click('#bestellen'); await p.waitForTimeout(700); const z = unzipSync(new Uint8Array(fs.readFileSync(await p.bestellZip())));
   const auftrag = strFromU8(z[Object.keys(z).find((k) => /_Artikel_1_Platten\.txt$/.test(k))]).replace(/\r/g, ''), zettel = strFromU8(z['arbeitszettel.txt']);
-  ok('Auftrag für platten.py liegt im ZIP, ohne Kundennamen', [auftrag.split('\n').slice(1), /Anna|Beispiel/.test(auftrag)], [['Kiste | JÖRNS PLATTEN | Schwarz', '1 | JÖRN | SEIT 1986 | Sonnenblumen-Gelb', '2 | LIMO | STRASSE | Weiß', '3 | GEBURTSTAG | MIA WIRD 40 | Türkis', '4 |  |  | Sonnenblumen-Gelb', '5 |  |  | Weiß', '6 |  |  | Türkis', ''], false]);
+  ok('Auftrag für platten.py liegt im ZIP, ohne Kundennamen', [auftrag.split('\n').slice(1), /Anna|Beispiel/.test(auftrag)], [['Kiste | JÖRNS PLATTEN | Schwarz', '1 | JÖRN | SEIT 1986 | Gelb', '2 | LIMO | STRASSE | Weiß', '3 | GEBURTSTAG | MIA WIRD 40 | Hellblau', '4 |  |  | Gelb', '5 |  |  | Weiß', '6 |  |  | Hellblau', ''], false]);
   ok('Arbeitszettel nennt das Skript', /Quellcode\\platten\.py[\s\S]*python platten\.py WB-/.test(zettel));
   await p.fertig();
 

@@ -59,7 +59,7 @@ def laden(modul, text):
 
 def setze(teile, M, farbe=None, name="untersetzer"):
     for V, F, f in teile:
-        netz(V, F, filament(farbe or f), M, name)
+        netz(V, F, filament(farbe or "PETG " + f), M, name)
 
 
 def kiste(satz, M, reihe):
@@ -98,18 +98,18 @@ HITS = """
 Kiste | UNSERE HITS | Rot
 1 | OPA | WIRD 70 | Rot
 2 | KÜCHEN | PARTY | Weiß
-3 | JULE & TOM | 12.6.2027 | Türkis
+3 | JULE & TOM | 12.6.2027 | Hellblau
 4 | FREITAG | FEIERABEND | Rot
 5 | OMA ERNA | LIVE | Weiß
-6 | WG NORD | BEST OF | Türkis
+6 | WG NORD | BEST OF | Hellblau
 """
 BUNT = """
-Kiste | KELLERPARTY | Magenta
-1 | KALLE | LEGT AUF | Magenta
-2 | SOMMER | 2027 | Sonnenblumen-Gelb
+Kiste | KELLERPARTY | Grün
+1 | KALLE | LEGT AUF | Grün
+2 | SOMMER | 2027 | Gelb
 3 | TANZ | IN DEN MAI | Weiß
-4 | MÄDELS | ABEND | Magenta
-5 | LETZTE | RUNDE | Sonnenblumen-Gelb
+4 | MÄDELS | ABEND | Grün
+5 | LETZTE | RUNDE | Gelb
 6 | NOCH | EINE | Weiß
 """
 

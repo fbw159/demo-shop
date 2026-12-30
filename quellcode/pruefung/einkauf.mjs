@@ -19,7 +19,7 @@ export default async function pruefe({ ok, seite }) {
     await p.fill('#telefon', '0381 123'); await p.fill('#nachricht', 'Bitte bis Freitag'); await p.check('#andere'); for (const [k, v] of Object.entries({ r_name: 'Beispiel GmbH', r_strasse: 'Hafen 1', r_plz: '1010', r_ort: 'Wien', r_land: 'Österreich' })) await p.fill(`#${k}`, v);
     await p.bild('4_kasse', { fullPage: true }); await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); await p.bild('5_pruefen', { fullPage: true });
     const summe = (await p.textContent('#ueb-inhalt .gesamt td')).replace(/\u00a0/g, ' '); ok(n('Gesamtpreis: 16,90 + 12,90 + 2 × 14,90 + 9,90 + Versand 4,90'), summe, '74,40 €');
-    await p.click('#bestellen'); await p.waitForTimeout(250); ok(n('ohne Häkchen keine Bestellung'), await p.locator('.fehler').count(), 2);
+    await p.click('#bestellen'); await p.waitForTimeout(250); ok(n('ohne Häkchen keine Bestellung (Türschild nur für innen, die Untersetzer brauchen keins)'), await p.locator('.fehler').count(), 1);
     for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
     ok(n('mit Häkchen ist die Meldung weg'), await p.locator('.fehler, .haken.falsch').count(), 0);
     await p.click('#bestellen'); await p.waitForTimeout(600); ok(n('Bestätigung'), await p.textContent('#kassentitel'), 'Vielen Dank für Ihre Bestellung'); await p.bild('6_fertig', { fullPage: true });

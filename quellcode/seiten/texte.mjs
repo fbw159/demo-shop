@@ -2,7 +2,7 @@ import { marked } from 'marked';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SHOP, HIER, IKON, esc, euro, trenn, fuellen, bild, hatFotos, STEUER } from '../vorlage.mjs';
-import { FARBEN, GESTALTEN, PRODUKTE } from '../daten/produkte.mjs';
+import { FARBEN, FARBEN_PETG, GESTALTEN, PRODUKTE } from '../daten/produkte.mjs';
 
 const SEITE = (id) => `${PRODUKTE.find((p) => p.id === id).slug}.html`;
 
@@ -75,7 +75,7 @@ ${SHOP.nameErklaerung ? `<div><h2 style="margin-bottom:16px">Woher kommt ${esc(k
 </div>
 <section class="abschnitt"><div class="schmal"><h2>Was uns wichtig ist</h2><ul class="punkte" style="margin-top:16px">${wichtig.map(([t, a]) => `<li><strong>${t}:</strong> ${a(w)}</li>`).join('')}</ul></div></section>
 <section class="abschnitt"><div class="schmal"><h2 style="margin-bottom:16px">Wie funktioniert 3D-Druck eigentlich?</h2><p>Beim 3D-Druck entsteht ein Bauteil Schicht für Schicht. Dafür wird ein dünner Kunststofffaden erhitzt und vom Drucker in vielen feinen Bahnen abgelegt. Eine einzelne Schicht ist dabei meist nur 0,2&nbsp;mm hoch.</p><p>Wie viele Schichten dafür nötig sind, hängt vom jeweiligen Modell ab: Unser Leuchtturm auf der Startseite besteht beispielsweise aus 865 Schichten.</p><p>Auch mehrfarbige Drucke sind möglich. Dafür wechselt der Drucker während des Druckvorgangs automatisch zwischen verschiedenen Filamenten. Bei unseren eigenen Modellen können wir außerdem Maße, Farben und Beschriftungen gezielt anpassen. So wird beispielsweise aus einem einfachen Schriftzug ein individuelles Produkt mit Ihrem Wunschnamen.</p></div></section>
-<section class="abschnitt"><div class="schmal"><h2>Ehrlich gesagt</h2><ul class="punkte" style="margin-top:16px"><li>Wir drucken aktuell mit PLA. Das Material lässt sich vielseitig einsetzen und bietet eine große Farbauswahl, verträgt aber weder Hitze noch Wetter (<a href="${w}material-pflege.html">Material und Pflege</a>).</li><li>Die typischen Schichten des 3D-Drucks bleiben sichtbar und teilweise auch fühlbar. Das gehört für uns einfach zum Verfahren dazu.</li><li>${hatFotos ? 'Einige unserer Produktbilder entstehen am Computer auf Grundlage der tatsächlichen Druckdaten, das steht dann jeweils darunter. Echte Fotos unserer Drucke werden nach und nach ergänzt.' : 'Unsere Produktbilder entstehen am Computer auf Grundlage der tatsächlichen Druckdaten. Echte Fotos unserer Drucke werden nach und nach ergänzt.'}</li></ul>
+<section class="abschnitt"><div class="schmal"><h2>Ehrlich gesagt</h2><ul class="punkte" style="margin-top:16px"><li>Wir drucken fast alles aus PLA. Das Material lässt sich vielseitig einsetzen und bietet eine große Farbauswahl, verträgt aber weder Hitze noch Wetter. Nur die Untersetzer sind aus PETG, damit auch eine heiße Tasse darauf stehen darf (<a href="${w}material-pflege.html">Material und Pflege</a>).</li><li>Die typischen Schichten des 3D-Drucks bleiben sichtbar und teilweise auch fühlbar. Das gehört für uns einfach zum Verfahren dazu.</li><li>${hatFotos ? 'Einige unserer Produktbilder entstehen am Computer auf Grundlage der tatsächlichen Druckdaten, das steht dann jeweils darunter. Echte Fotos unserer Drucke werden nach und nach ergänzt.' : 'Unsere Produktbilder entstehen am Computer auf Grundlage der tatsächlichen Druckdaten. Echte Fotos unserer Drucke werden nach und nach ergänzt.'}</li></ul>
 <div class="knopfreihe" style="margin-top:26px"><a class="knopf voll" href="${w}sortiment.html">Sortiment ansehen</a><a class="knopf" href="${w}kontakt.html">Kontakt</a></div></div></section></div>`,
   };
 };
@@ -90,16 +90,19 @@ export const kontakt = () => ({
 });
 
 export const material = () => ({
-  pfad: 'material-pflege.html', titel: 'Material und Pflege', text: 'Was PLA kann und was nicht, wie Sie Ihre Drucke reinigen und warum man Schichten sieht.',
-  inhalt: (w) => `<div class="huelle"><div class="seitenkopf"><h1>Material und Pflege</h1><p class="vorspann">Alles bei uns ist aus PLA gedruckt, einem Kunststoff, der sich sauber drucken lässt. Er ist fest, leicht und farbstark. Hitze verträgt er nicht.</p></div>
+  pfad: 'material-pflege.html', titel: 'Material und Pflege', text: 'Was PLA und PETG können und was nicht, wie Sie Ihre Drucke reinigen und warum man Schichten sieht.',
+  inhalt: (w) => `<div class="huelle"><div class="seitenkopf"><h1>Material und Pflege</h1><p class="vorspann">Fast alles bei uns ist aus PLA gedruckt, einem Kunststoff, der sich sauber drucken lässt. Er ist fest, leicht und farbstark. Hitze verträgt er nicht. Deshalb sind unsere Untersetzer aus PETG, das hält mehr aus.</p></div>
 <div class="lesen">
-<h2>Vor Hitze schützen</h2><p>PLA wird ab etwa 55 °C weich und ist brennbar. Stellen Sie Ihre Stücke nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung, und nicht neben offenes Feuer. Untersetzer sind nur für kalte Getränke, Laterne${SHOP.zeige.lampe ? ', Leuchtbild und Fotolampe' : ' und Leuchtbild'} nur für LED-Licht.</p>
+<h2>Vor Hitze schützen</h2><p>PLA wird ab etwa 55 °C weich und ist brennbar. Stellen Sie Ihre Stücke nicht in die pralle Sonne, ins heiße Auto oder auf die Heizung, und nicht neben offenes Feuer. Laterne${SHOP.zeige.lampe ? ', Leuchtbild und Fotolampe' : ' und Leuchtbild'} sind nur für LED-Licht.</p>
+<h2>Untersetzer: heiße Tasse ja, Topf nein</h2><p>Untersetzer und ihre Halter sind aus PETG, das erst ab etwa 70 °C weich wird. Eine Tasse mit frisch aufgebrühtem Kaffee oder Tee darf darauf stehen. Für Töpfe, Pfannen, Kerzen und Teelichter sind sie nicht gemacht.</p>
 <h2>Reinigen</h2><p>Mit einem feuchten Tuch und etwas Spülmittel abwischen. Nicht in die Spülmaschine, keine Lösungsmittel. Auf Untersetzern bleibt Kondenswasser stehen, wischen Sie es ab und zu ab. ${SHOP.zeige.reliefkarte ? 'Stadt- und Reliefkarte' : 'Stadtkarte'}, Leuchtbild und den Leuchtturm Warnemünde bitte nur mit einem weichen, trockenen Pinsel abstauben.</p>
 <h2>Was zum 3D-Druck gehört</h2><p>Feine Linien sind die einzelnen Schichten. Irgendwo läuft eine senkrechte Naht, dort setzt die Düse in jeder Schicht neu an. Zwei Rollen derselben Farbe können sich leicht unterscheiden. Das alles ist bei diesem Verfahren üblich.</p>
-<h2>Nur für innen</h2><p>In Sonne und Wetter verformt sich PLA und bleicht aus. Für Lebensmittel und als Spielzeug sind unsere Drucke nicht gedacht. Kleine Teile gehören nicht in die Hände von Kindern unter 3 Jahren.</p>
+<h2>Nur für innen</h2><p>In Sonne und Wetter verformen sich unsere Drucke und bleichen aus. Für Lebensmittel und als Spielzeug sind unsere Drucke nicht gedacht. Kleine Teile gehören nicht in die Hände von Kindern unter 3 Jahren.</p>
 <h2>Entsorgen</h2><p>In den Restmüll, nicht in die Biotonne.</p>
 <h2>Farben</h2><p>„Matte“ wirkt samtig, „Basic“ glänzt leicht. Bildschirme zeigen Farben unterschiedlich.</p></div>
-<ul class="palette" style="margin-top:8px">${FARBEN.map(([n, c, a]) => `<li><i style="--c:${c}"></i><span>${n}<small>PLA ${a}</small></span></li>`).join('')}</ul></div>`,
+<ul class="palette" style="margin-top:8px">${FARBEN.map(([n, c, a]) => `<li><i style="--c:${c}"></i><span>${n}<small>PLA ${a}</small></span></li>`).join('')}</ul>
+<div class="lesen"><h2>Farben der Untersetzer</h2></div>
+<ul class="palette" style="margin-top:8px">${FARBEN_PETG.map(([n, c]) => `<li><i style="--c:${c}"></i><span>${n}<small>PETG</small></span></li>`).join('')}</ul></div>`,
 });
 
 const F = [
@@ -107,7 +110,7 @@ const F = [
     ['Wann ist meine Bestellung verbindlich?', () => 'Mit dem Klick auf „zahlungspflichtig bestellen“ geben Sie uns ein Angebot. Innerhalb von drei Werktagen sagen wir Ihnen per E-Mail, ob wir es annehmen. Tun wir das, ist der Vertrag geschlossen, und erst dann buchen wir den Betrag ab.'],
     ['Kann ich ohne Kundenkonto bestellen?', () => 'Ja. Konten gibt es bei uns nicht.'],
     ['Ich habe mich beim Namen vertippt. Was jetzt?', (w) => `Antworten Sie gleich auf die Bestätigungs-E-Mail. Solange wir noch nicht gedruckt haben, lässt sich das ändern. Fällt uns selbst etwas auf, fragen wir nach.`],
-    ['Gibt es das auch in einer anderen Farbe?', (w) => `Bei der <a href="${w}produkt/${SEITE('M24')}">Schraubdose mit Ihrem Deckel</a>, den <a href="${w}produkt/${SEITE('U18')}">Untersetzern „Trikots“</a> und den <a href="${w}produkt/${SEITE('U19')}">„Schallplatten“ mit Ihren Titeln</a> suchen Sie die Farben selbst aus, die <a href="${w}produkt/${SEITE('U03')}">„Mondphasen“</a> gibt es in Nachtblau und in Schwarz. Bei den anderen Modellen kommt es darauf an: <a href="${w}kontakt.html">Schreiben Sie uns</a>, was Sie sich vorstellen, dann sagen wir Ihnen, ob es geht und was es kostet.`],
+    ['Gibt es das auch in einer anderen Farbe?', (w) => `Bei der <a href="${w}produkt/${SEITE('M24')}">Schraubdose mit Ihrem Deckel</a>, den <a href="${w}produkt/${SEITE('U18')}">Untersetzern „Trikots“</a> und den <a href="${w}produkt/${SEITE('U19')}">„Schallplatten“ mit Ihren Titeln</a> suchen Sie die Farben selbst aus, die <a href="${w}produkt/${SEITE('U03')}">„Mondphasen“</a> gibt es in Dunkelblau und in Schwarz. Bei den anderen Modellen kommt es darauf an: <a href="${w}kontakt.html">Schreiben Sie uns</a>, was Sie sich vorstellen, dann sagen wir Ihnen, ob es geht und was es kostet.`],
     ['Kann ich Motive aus verschiedenen Untersetzer-Sets mischen?', (w) => `Ja, unter <a href="${w}produkt/${SEITE('U20')}">„Ihre Auswahl“</a> suchen Sie sich vier, sechs oder acht Motive zusammen, dazu eine Schale in Ihrer Farbe. Disketten, Moleküle und die Mathematik-Untersetzer haben eine eigene Form und bleiben unter sich.`],
     ['Bekomme ich mehr als 20 Stück?', (w) => `Größere Mengen bieten wir Ihnen gern an. <a href="${w}kontakt.html">Schreiben Sie uns</a> Artikel, Stückzahl und Wunschtermin.`]]],
   ['Lieferung', [
@@ -117,7 +120,7 @@ const F = [
     ['Liefern Sie ins Ausland?', () => 'Nein, nur an Adressen in Deutschland. Aus einem anderen Land der EU können Sie bestellen, wenn Sie eine Lieferadresse in Deutschland angeben.'],
     ['Kann ich abholen?', () => 'Ja, in Rostock, kostenlos und nach Absprache. Wählen Sie an der Kasse „Abholung in Rostock“.']]],
   ['Ware', [
-    ['Warum dürfen auf die Untersetzer nur kalte Getränke?', () => 'Sie sind aus PLA, und das wird ab etwa 55 °C weich. Eine frisch gefüllte Tasse ist heißer. Der Untersetzer kann sich verformen und am Boden kleben bleiben.'],
+    ['Darf eine heiße Tasse auf die Untersetzer?', () => 'Ja. Die Untersetzer sind aus PETG. Wir haben mehrmals hintereinander eine Tasse mit kochendem Wasser daraufgestellt, verzogen hat sich nichts. Töpfe und Pfannen sind zu heiß, sie gehören nicht darauf, Kerzen und Teelichter auch nicht.'],
     [SHOP.zeige.lampe ? 'Welches Licht passt in Laterne, Leuchtbild und Fotolampe?' : 'Welches Licht passt in Laterne und Leuchtbild?', () => `Gewöhnliche LED-Teelichter mit verschraubtem Batteriefach: in die Laterne bis Ø 39 mm, ins Leuchtbild${SHOP.zeige.lampe ? ' und in die Fotolampe' : ''} bis Ø 40 mm. Echte Kerzen sind tabu, das Material kann brennen. Die LED-Teelichter liegen nicht bei.`],
     ['Sind das Fotos?', () => 'Nein. Die Bilder haben wir am Computer aus unseren Druckdaten berechnet. Form und Maße entsprechen den Druckdaten. Farben können am Bildschirm anders wirken als in der Hand.'],
     ['Kann ich zurückgeben, was mir nicht gefällt?', (w) => `Katalogware können Sie als Verbraucher innerhalb von 14 Tagen widerrufen, auch wenn wir sie erst für Sie gedruckt haben. Stücke mit Ihrem Namen, Ihrer Karte oder Ihrem Foto nicht. <a href="${w}widerrufsbelehrung.html">Zur Widerrufsbelehrung</a>`]]],

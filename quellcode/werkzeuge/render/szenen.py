@@ -38,14 +38,14 @@ def farbe_aus(datei):
     return re.search(r"__F\d+-(\w+)\.stl$", datei).group(1)
 
 
-def teile(ordner, objekt, matrix=None, farbe=None, ohne=(), **mat):
-    """Alle Farbteile eines Objekts laden: <objekt>__<Teil>__F#-Farbe.stl"""
+def teile(ordner, objekt, matrix=None, farbe=None, ohne=(), stoff="", **mat):
+    """Alle Farbteile eines Objekts laden: <objekt>__<Teil>__F#-Farbe.stl; stoff="PETG " nimmt die Farben der Untersetzer (studio.FARBEN)."""
     obs = []
     for f in sorted(glob.glob(os.path.join(STL, ordner, objekt + "__*__F*.stl"))):
         teil = os.path.basename(f).split("__")[1]
         if teil in ohne:
             continue
-        n = farbe or farbe_aus(f)
+        n = farbe or stoff + farbe_aus(f)
         kw = dict(mat)
         if n == "Jadeweiss":
             kw.setdefault("schein", 0.0)
@@ -807,12 +807,12 @@ def us_masse(ordner, name):
 def us_teile(ordner, name, M):
     lo, hi = us_masse(ordner, name)
     c = T(-(lo[0] + hi[0]) / 2 * -1, -(lo[1] + hi[1]) / 2, 0)      # nach dem Wenden mittig
-    teile("Untersetzer/" + ordner, name, M @ c @ FLIP)
+    teile("Untersetzer/" + ordner, name, M @ c @ FLIP, stoff="PETG ")
 
 
 def us_halter(ordner, art, namen, M, boden=2.4):
     """Halter mit Untersetzern: Schale liegend, Kiste hochkant (Sichtseite nach vorn). namen[0] ist oben bzw. vorn."""
-    teile("Untersetzer/" + ordner, "Halter", M)
+    teile("Untersetzer/" + ordner, "Halter", M, stoff="PETG ")
     lo, hi = us_masse(ordner, namen[0])
     if art == "schale":
         for i, o in enumerate(reversed(namen)):

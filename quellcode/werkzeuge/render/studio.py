@@ -23,6 +23,9 @@ FARBEN = {                                     # Farbwerte der Filamente (lib/pa
     "Terrakotta": ("#B15533", "matt"), "Jadeweiss": ("#FFFFFF", "basic"), "RotBasic": ("#C12E1F", "basic"),
     "Kobaltblau": ("#0056B8", "basic"), "Nachtblau": ("#0A2989", "basic"), "Tuerkis": ("#00B1B7", "basic"),
     "Magenta": ("#EC008C", "basic"), "Sonnengelb": ("#FEC600", "basic"), "Bambusgruen": ("#00AE42", "basic"),
+    # Untersetzer und ihre Halter: PETG Basic. Die Szenen setzen PETG davor, weil manche Namen auch bei PLA vorkommen
+    "PETG Weiss": ("#FFFFFF", "petg"), "PETG Schwarz": ("#000000", "petg"), "PETG Grau": ("#7F7E83", "petg"), "PETG Rot": ("#D6001C", "petg"),
+    "PETG Dunkelblau": ("#001489", "petg"), "PETG Hellblau": ("#0086D6", "petg"), "PETG Gelb": ("#FFB81C", "petg"), "PETG Gruen": ("#009639", "petg"),
 }
 
 
@@ -208,8 +211,8 @@ def filament(name, schicht=0.2, struktur=1.0, leuchtet=None, hell=None, flach=Tr
     if hell:
         farbe = [min(0.9, x * hell) for x in farbe]
     b.inputs["Base Color"].default_value = (*farbe, 1)
-    b.inputs["Roughness"].default_value = 0.62 if art == "matt" else 0.42
-    b.inputs["Specular IOR Level"].default_value = 0.32 if art == "matt" else 0.45
+    b.inputs["Roughness"].default_value = {"matt": 0.62, "petg": 0.5}.get(art, 0.42)
+    b.inputs["Specular IOR Level"].default_value = {"matt": 0.32, "petg": 0.4}.get(art, 0.45)
     if schein:
         b.inputs["Subsurface Weight"].default_value = schein
         b.inputs["Subsurface Radius"].default_value = (0.05, 0.045, 0.04)

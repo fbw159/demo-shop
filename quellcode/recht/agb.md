@@ -112,7 +112,7 @@ Stand: {{DATUM}}
 
 11.1 Unsere Drucke entstehen Schicht für Schicht aus Kunststoff. Feine Linien, eine senkrechte Naht und kleine Farbunterschiede zwischen zwei Filamentrollen sind dabei üblich.
 
-11.2 Wenn beim Artikel nichts anderes steht, ist die Ware für Innenräume gedacht. Grenzen wie „nur für kalte Getränke“ oder „nur für LED-Teelichter“ stehen beim Artikel. Weicht ein Artikel damit von dem ab, was Sie bei Ware dieser Art erwarten dürfen, sagen wir Ihnen das vor der Bestellung eigens und vereinbaren es ausdrücklich und gesondert mit Ihnen.
+11.2 Wenn beim Artikel nichts anderes steht, ist die Ware für Innenräume gedacht. Grenzen wie „nur für LED-Teelichter“ stehen beim Artikel. Weicht ein Artikel damit von dem ab, was Sie bei Ware dieser Art erwarten dürfen, sagen wir Ihnen das vor der Bestellung eigens und vereinbaren es ausdrücklich und gesondert mit Ihnen.
 
 # 12. Ihre Rechte bei Mängeln
 

@@ -26,8 +26,8 @@ TRIKOTS = os.environ.get("TRIKOTS") or sys.exit("Bitte TRIKOTS setzen: Ordner mi
 # Die Mannschaft auf den Bildern, in den Farben, mit denen die Auswahl im Shop beginnt
 KREISLIGA = """
 Schild: Kreisliga
-Alle: Streifen; Bambusgrün, Weiß, Schwarz
-1 Kalle; Ärmel; Sonnenblumen-Gelb, Schwarz, Schwarz
+Alle: Streifen; Grün, Weiß, Schwarz
+1 Kalle; Ärmel; Gelb, Schwarz, Schwarz
 4 Mehmet
 7 Jule
 8 Jörg
@@ -37,15 +37,15 @@ Alle: Streifen; Bambusgrün, Weiß, Schwarz
 # Jeder in seinem Trikot
 BUNT = """
 Schild: Kabine
-1 Kalle; Ärmel; Sonnenblumen-Gelb, Kobaltblau, Kobaltblau
-4 Mehmet; Ringe; Rot, Weiß, Kobaltblau
-7 Jule; Schärpe; Weiß, Rot, Kobaltblau
-8 Jörg; Streifen; Kobaltblau, Weiß, Sonnenblumen-Gelb, Sonnenblumen-Gelb
-10 Opa; Hälften; Kobaltblau, Rot, Weiß, Weiß
-23 Svea; Seiten; Rot, Sonnenblumen-Gelb, Weiß
+1 Kalle; Ärmel; Gelb, Dunkelblau, Dunkelblau
+4 Mehmet; Ringe; Rot, Weiß, Dunkelblau
+7 Jule; Schärpe; Weiß, Rot, Dunkelblau
+8 Jörg; Streifen; Dunkelblau, Weiß, Gelb, Gelb
+10 Opa; Hälften; Dunkelblau, Rot, Weiß, Weiß
+23 Svea; Seiten; Rot, Gelb, Weiß
 """
-STAMMTISCH = "Schild: Stammtisch\nAlle: Ringe; Schwarz, Türkis, Weiß\n5 Uwe\n9 Ayşe\n11 Kalle\n17 Bernd\n20 Tom\n23 Ole\n"
-AUSWAHL = "Schild: Mädelsteam\nAlle: Hälften; Magenta, Nachtblau, Weiß\n9 Kim\n7 Lena\n3 Zoe\n6 Nele\n11 Ina\n21 Mia\n"
+STAMMTISCH = "Schild: Stammtisch\nAlle: Ringe; Schwarz, Hellblau, Weiß\n5 Uwe\n9 Ayşe\n11 Kalle\n17 Bernd\n20 Tom\n23 Ole\n"
+AUSWAHL = "Schild: Mädelsteam\nAlle: Hälften; Rot, Dunkelblau, Weiß\n9 Kim\n7 Lena\n3 Zoe\n6 Nele\n11 Ina\n21 Mia\n"
 
 CODE = """
 import json, sys
@@ -90,7 +90,7 @@ def laden(text):
 
 def setze(teile, M, farbe=None, name="trikot"):
     for V, F, f in teile:
-        netz(V, F, filament(farbe or f), M, name)
+        netz(V, F, filament(farbe or "PETG " + f), M, name)
 
 
 STEHT = R("X", 90)                                   # aus der Drucklage auf dem Rücken in die Gebrauchslage

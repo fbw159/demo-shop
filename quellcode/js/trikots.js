@@ -251,7 +251,7 @@ function auswahl(form, ruf) {
     return zu;
   }
   const muster = (name, wert, t) => h('div.muster-reihe', null, MUSTER.map((m) => { const s = h('span'), k = h('span', { html: mini({ ...t, muster: m, nr: '', name: '' }) }); s.append(k, h('small', { html: silben(m) })); return h('label', null, h('input', { type: 'radio', name, value: m, checked: m === wert }), s); }));
-  const farbe = (name, titel, wert) => h('fieldset.farbwahl', null, h('legend', null, `${titel}: `, h('span', { 'data-gewaehlt': true }, wert)), h('div.farben.zwoelf', null, FARBEN.map((x) => h('label', { title: x }, h('input', { type: 'radio', name, value: x, 'aria-label': x, checked: x === wert }), h('span', { style: `--c:${tupfer(x)}` })))));
+  const farbe = (name, titel, wert) => h('fieldset.farbwahl', null, h('legend', null, `${titel}: `, h('span', { 'data-gewaehlt': true }, wert)), h(`div.farben${FARBEN.length > 10 ? '.zwoelf' : FARBEN.length > 8 ? '.neun' : ''}`, null, FARBEN.map((x) => h('label', { title: x }, h('input', { type: 'radio', name, value: x, 'aria-label': x, checked: x === wert }), h('span', { style: `--c:${tupfer(x)}` })))));
   /** Eigenes Muster und eigene Farben für ein Trikot: klappt unter seiner Zeile auf. */
   function klappe(i, auf) {
     const o = ort(i), k = $('.eigen', o), knopf = $('[data-anders]', o);
@@ -299,8 +299,8 @@ function auswahl(form, ruf) {
     offen: () => offen,
   };
 }
-/** Muster, die man kaum sieht: Dunkelblau auf Schwarz und Ähnliches. */
-function blass(l) { const t = l.find((x) => D.muster[x.muster].art !== 'uni' && x.a !== x.b && kontrast(x.a, x.b) < 1.35); return t ? ` <strong>${t.b} hebt sich von ${t.a} kaum ab.</strong>` : ''; }
+/** Muster, die man kaum sieht: Dunkelblau auf Schwarz. Andere Farben unterscheiden sich im Ton, auch wenn sie ähnlich hell sind. */
+function blass(l) { const t = l.find((x) => D.muster[x.muster].art !== 'uni' && x.a !== x.b && kontrast(x.a, x.b) < 1.6 && Math.max(hell(D.farben[x.a]), hell(D.farben[x.b])) < 0.1); return t ? ` <strong>${t.b} hebt sich von ${t.a} kaum ab.</strong>` : ''; }
 const silben = (m) => ({ Nadelstreifen: 'Nadel&shy;streifen', Brustring: 'Brust&shy;ring' })[m] || m;
 
 H.wunsch = { ...H.wunsch, gross };
