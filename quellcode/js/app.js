@@ -4,6 +4,7 @@
 import { gilt } from './gilt.js';
 import { angaben as trikotAngaben } from './trikot-text.js';
 import { angaben as auswahlAngaben } from './auswahl-text.js';
+import { druckerei } from './druckdatei.js';
 
 const K = KATALOG, S = LADEN;
 const W = document.body.dataset.wurzel || '';
@@ -108,9 +109,11 @@ const korb = {
   },
   aendern(k, neu) { const l = korb.liste(), p = l.find((x) => x.k === k); if (!p) return null; Object.assign(p, neu, { t: Date.now() }); if (p.f) p.f = sauber(p.f); korb.sichern(l); return p; },
   menge(k, n) { return korb.aendern(k, { n: anzahl(n) }); },
-  weg(k) { const l = korb.liste(), p = l.find((x) => x.k === k); if (p && p.s && p.s.datei) dateien.weg(p.s.datei); korb.sichern(l.filter((x) => x.k !== k)); return p; },
+  weg(k) { const l = korb.liste(), p = l.find((x) => x.k === k); if (p && p.s) for (const d of [p.s.datei, `druck:${p.s.auftrag}`]) if (d) dateien.weg(d); korb.sichern(l.filter((x) => x.k !== k)); return p; },
   leeren() { for (const p of korb.liste()) if (p.s && p.s.datei) dateien.weg(p.s.datei); dauer.weg(KORB); zeigeZahl(); },
   zahl: () => korb.liste().reduce((a, p) => a + p.n, 0),
+  /** Schlüssel aller Dateien, die zu Artikeln im Warenkorb gehören. */
+  dateien: (l = korb.liste()) => new Set([...l.map((p) => p.s && p.s.datei).filter(Boolean), ...(druck ? druck.gemerkt(l) : [])]),
 };
 
 /** Preis eines selbst gestalteten Stücks: Größe g (0, 1, 2), bei Reliefkarten mal Zahl der Karten, dazu, was Farbe, Halterung und Strecke mehr oder weniger kosten (aufpreis). */
@@ -201,7 +204,8 @@ function zeigeSchublade(p, text = 'Im Warenkorb') {
     korb.voll ? h('p.leise', { style: 'margin:14px 0 0' }, `Höchstens ${HOECHSTENS} Stück je Artikel, mehr liegen deshalb nicht im Warenkorb. `, h('a', { href: `${W}kontakt.html` }, 'Größere Mengen bieten wir Ihnen gern an.')) : null,
     h('p', { style: 'margin:16px 0 4px' }, `Im Warenkorb ${s.stueck === 1 ? 'liegt 1 Artikel' : `liegen ${s.stueck} Artikel`}, zusammen ${euro(s.ware)} zuzüglich Versand.`),
     h('a.knopf.voll', { href: `${W}warenkorb.html` }, 'Zum Warenkorb'),
-    h('button.knopf.still', { type: 'button', onclick: () => schublade.close() }, 'Weiter einkaufen')));
+    h('button.knopf.still', { type: 'button', onclick: () => schublade.close() }, 'Weiter einkaufen'),
+    druck && druck.zu(p)));
   schublade.addEventListener('click', (e) => { if (e.target === schublade) schublade.close(); });
   schublade.addEventListener('close', () => { schublade.remove(); schublade = null; });
   document.body.append(schublade);
@@ -237,6 +241,9 @@ function herunterladen(blob, name) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 30000);
 }
+
+/** Fertige Projektdateien, nur in der Demo; sonst null. */
+const druck = S.druck ? druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) : null;
 
 /** Einfaches ZIP ohne Kompression: teile = [[name, Uint8Array|string]]. */
 function zip(teile) {
@@ -298,7 +305,7 @@ const mailOk = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
 // Aufräumen: Abgelaufenes aus dem Warenkorb und gemerkte Einstellungen der Gestaltungsseiten nach 30 Tagen löschen
 {
   const roh = dauer.lesen(KORB);
-  if (Array.isArray(roh) && roh.length) { const l = korb.liste(); if (l.length < roh.length) { if (l.length) dauer.schreiben(KORB, l); else dauer.weg(KORB); dateien.aufraeumen(new Set(l.map((p) => p.s && p.s.datei).filter(Boolean))); } }
+  if (Array.isArray(roh) && roh.length) { const l = korb.liste(); if (l.length < roh.length) { if (l.length) dauer.schreiben(KORB, l); else dauer.weg(KORB); dateien.aufraeumen(korb.dateien(l)); } }
   const z = dauer.lesen('kunde.zeit');
   if (z && Date.now() - z > TAGE * 864e5) for (const k of ['kunde.stadtkarte.v1', 'kunde.topografie.v1', 'kunde.lithophanie.v1', 'kunde.zeit']) dauer.weg(k);
 }
@@ -306,7 +313,7 @@ const mailOk = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
 /** Kann der Browser AVIF mit Transparenz? (Safari erst ab 16.4) */
 const avif = new Promise((ja) => { const i = new Image(); i.onload = () => ja(i.naturalWidth === 1); i.onerror = () => ja(false); i.src = 'data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAAXBtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAADRpbG9jAAAAAERAAAIAAQAAAAABlAABAAAAAAAAACEAAgAAAAABtQABAAAAAAAAABAAAAA4aWluZgAAAAAAAgAAABVpbmZlAgAAAAABAABhdjAxAAAAABVpbmZlAgAAAAACAABhdjAxAAAAAA5waXRtAAAAAAABAAAAr2lwcnAAAACKaXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQAcAAAAAA5waXhpAAAAAAEIAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAdaXBtYQAAAAAAAAACAAEDgQIDAAIEhAIFhgAAABppcmVmAAAAAAAAAA5hdXhsAAIAAQABAAAAOW1kYXQSAAoHOAAG0BDQaTIUH/JihOAAFgAAAJA1jjxQuAxCAJASAAoEGAAOVTIGH5AAARAP'; });
 
-window.HS = { avif, K, S, W, euro, h, fuelle, $, $$, IKON, dauer, tab, dateien, korb, info, stueckpreis, summe, postenBild, bildElement, angabenListe, titelZeile, mitFehlt, zeigeSchublade, menge, herunterladen, zip, nummer, pruefen, mailOk, sauber, rein, gilt, bereit, HOECHSTENS, vorschau: null };
+window.HS = { avif, K, S, W, druck, euro, h, fuelle, $, $$, IKON, dauer, tab, dateien, korb, info, stueckpreis, summe, postenBild, bildElement, angabenListe, titelZeile, mitFehlt, zeigeSchublade, menge, herunterladen, zip, nummer, pruefen, mailOk, sauber, rein, gilt, bereit, HOECHSTENS, vorschau: null };
 zeigeZahl();
 // In einem anderen Tab geändert: Warenkorb und Kasse zeigen dann den neuen Stand
 window.addEventListener('storage', (e) => { if (e.key === KORB || e.key === null) { zeigeZahl(); window.dispatchEvent(new CustomEvent('korb-fremd')); } });

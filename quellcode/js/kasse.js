@@ -5,7 +5,7 @@ import { auftrag as trikotAuftrag } from './trikot-text.js';
 import { auftrag as plattenAuftrag } from './platten-text.js';
 import { auftrag as auswahlAuftrag } from './auswahl-text.js';
 
-const { $, $$, h, W, S, K, euro, korb, info, summe, tab, postenBild, angabenListe, titelZeile, mitFehlt, dateien, zip, herunterladen, nummer, pruefen, mailOk, fuelle } = window.HS;
+const { $, $$, h, W, S, K, euro, korb, info, summe, tab, postenBild, angabenListe, titelZeile, mitFehlt, dateien, druck, zip, herunterladen, nummer, pruefen, mailOk, fuelle } = window.HS;
 const MERK = 'shop.kasse.v1', FERTIG = 'shop.fertig.v1', schritte = ['adresse', 'pruefen', 'fertig'];
 const LESEN = ['name', 'zusatz', 'strasse', 'plz', 'ort', 'email', 'telefon', 'r_name', 'r_strasse', 'r_plz', 'r_ort', 'r_land'];
 const form = $('#adressform');
@@ -106,14 +106,16 @@ function werkstatt(p, nr, kunde, n) {
   const e = { Auftragsnummer: nr, Nachname: kunde.split(/\s+/).pop(), ...felder(p.f || {}, p.v) };
   return { programm: `B_Modelle\\${ordner}\\${name} erstellen.exe`, eintragen: Object.fromEntries(Object.entries(e).map(([k, x]) => [k, x || ''])) };
 }
-/** Arbeitszettel: für jedes Stück mit Namen und jede Schraubdose mit eigenem Deckel das Programm und die Eingaben. */
+/** Wo die fertige Projektdatei eines festen Artikels liegt (daten/ablage.mjs). */
+const ablage = (i) => (i.a.ablage || {})[i.nummer];
+/** Arbeitszettel: wo die Druckdatei liegt, für jedes Stück mit Namen und jede Schraubdose mit eigenem Deckel dazu das Programm und die Eingaben. */
 const arbeitszettel = (b) => `Arbeitszettel für ${b.nummer}
-Schreibweise auf dem Bild des Programms mit diesem Zettel vergleichen, Buchstabe für Buchstabe.
-${b.posten.filter((p) => p.werkstatt).map((p) => `
-Artikel ${p.nr}: ${p.titel}, ${p.menge} Stück
-${p.werkstatt.programm}
+Schreibweise vor dem Druck mit diesem Zettel vergleichen, Buchstabe für Buchstabe.
+${b.posten.some((p) => p.druckdateien) ? 'Was im Ordner „Druckdateien“ liegt, ist fertig für Bambu Studio: öffnen, slicen, drucken.\n' : ''}${b.posten.filter((p) => p.werkstatt || p.druckdateien || p.ablage).map((p) => `
+Artikel ${p.nr}: ${p.titel}, ${p.menge} Stück${p.druckdateien ? `\n  Fertig zum Drucken: Druckdateien\\${p.druckdateien}…` : ''}${p.ablage ? p.ablage.map((d) => `\n  Fertig zum Drucken: ${d}`).join('') : ''}${p.werkstatt ? `
+${p.druckdateien ? 'Selbst bauen geht so: ' : ''}${p.werkstatt.programm}
 ${p.werkstatt.auftrag ? `  Auftrag: ${p.werkstatt.datei} (liegt bei)\n  Aufruf:  python ${p.werkstatt.skript} ${p.werkstatt.datei}\n\n${p.werkstatt.auftrag.trim().split('\n').map((t) => `  ${t}`).join('\n')}`
-    : Object.entries(p.werkstatt.eintragen).map(([k, x]) => `  ${`${k}:`.padEnd(26)}${x || '(leer lassen)'}`).join('\n')}
+    : Object.entries(p.werkstatt.eintragen).map(([k, x]) => `  ${`${k}:`.padEnd(26)}${x || '(leer lassen)'}`).join('\n')}` : ''}
 `).join('')}`;
 function bestellung() {
   const d = daten(), l = korb.liste(), s = summe(l, abholen()), nr = nummer(S.kuerzel);
@@ -122,7 +124,7 @@ function bestellung() {
     kunde: { name: d.name, zusatz: d.zusatz, strasse: d.strasse, plz: d.plz, ort: d.ort, land: 'Deutschland', email: d.email, telefon: d.telefon },
     rechnungsadresse: rechnung(d) ? { name: d.r_name, strasse: d.r_strasse, plz: d.r_plz, ort: d.r_ort, land: d.r_land } : null,
     lieferart: d.lieferart, zahlung: d.zahlung, nachricht: d.nachricht,
-    posten: l.map((p, n) => { const i = info(p); return { nr: n + 1, modell: i.nummer, titel: i.ganz, menge: p.n, einzelpreis: i.cent / 100, summe: (i.cent * p.n) / 100, angaben: Object.fromEntries(i.zeilen), nichtDabei: i.fehlt || undefined, nachKundenangaben: i.persoenlich, auftrag: p.s ? p.s.auftrag : undefined, datei: p.s && p.s.datei ? `${p.s.auftrag}.zip` : undefined, werkstatt: (i.persoenlich || i.a.programm) && !p.s ? werkstatt(p, nr, d.name, n + 1) : undefined }; }),
+    posten: l.map((p, n) => { const i = info(p); return { nr: n + 1, modell: i.nummer, titel: i.ganz, menge: p.n, einzelpreis: i.cent / 100, summe: (i.cent * p.n) / 100, angaben: Object.fromEntries(i.zeilen), nichtDabei: i.fehlt || undefined, nachKundenangaben: i.persoenlich, auftrag: p.s ? p.s.auftrag : undefined, datei: p.s && p.s.datei ? `${p.s.auftrag}.zip` : undefined, werkstatt: (i.persoenlich || i.a.programm) && !p.s ? werkstatt(p, nr, d.name, n + 1) : undefined, druckdateien: druck && druck.kann(p) ? `Artikel_${n + 1}_` : undefined, ablage: !p.s && !(i.persoenlich || i.a.programm) ? ablage(i) : undefined }; }),
     versand: { art: abholen() ? 'Abholung in Rostock' : s.versandName, preis: s.versand / 100 }, gesamt: s.gesamt / 100, steuer: S.steuer, lieferzeit: s.zeit,
     vereinbart: hakenTexte().map((x) => x[1]), dhlDarfAnkuendigen: Boolean(($('input[name=dhl]') || {}).checked),
   };
@@ -151,11 +153,17 @@ ${S.anbieter}
 }
 /** Hier geht die Bestellung später an den Server und zu PayPal. Im Entwurf bleibt sie im Browser. */
 async function absenden(b) {
-  const teile = [['bestellung.json', JSON.stringify(b, null, 1).replace(/\u00a0/g, ' ')], ['eingangsbestaetigung.txt', brief(b).replace(/\n/g, '\r\n')]];
-  if (b.posten.some((p) => p.werkstatt)) teile.push(['arbeitszettel.txt', arbeitszettel(b).replace(/\n/g, '\r\n')]);
-  for (const p of b.posten) if (p.werkstatt && p.werkstatt.auftrag) teile.push([p.werkstatt.datei, p.werkstatt.auftrag.replace(/\n/g, '\r\n')]);
-  for (const p of korb.liste()) if (p.s && p.s.datei) { const d = await dateien.holen(p.s.datei); if (d) teile.push([`${p.s.auftrag}.zip`, new Uint8Array(d instanceof Blob ? await d.arrayBuffer() : d)]); }
-  return zip(teile);
+  const auftraege = [];
+  for (const p of korb.liste()) if (p.s && p.s.datei) { const d = await dateien.holen(p.s.datei); if (d) auftraege.push([`${p.s.auftrag}.zip`, new Uint8Array(d instanceof Blob ? await d.arrayBuffer() : d)]); }
+  return { b, auftraege };
+}
+/** Alles, was im ZIP der Bestellung liegt. Ohne den Ordner „Druckdateien“ steht er auch nicht auf dem Arbeitszettel. */
+function teile({ b, auftraege }, mitDruck = false) {
+  if (!mitDruck) b = { ...b, posten: b.posten.map(({ druckdateien, ...p }) => p) };
+  const l = [['bestellung.json', JSON.stringify(b, null, 1).replace(/\u00a0/g, ' ')], ['eingangsbestaetigung.txt', brief(b).replace(/\n/g, '\r\n')]];
+  if (b.posten.some((p) => p.werkstatt || p.druckdateien || p.ablage)) l.push(['arbeitszettel.txt', arbeitszettel(b).replace(/\n/g, '\r\n')]);
+  for (const p of b.posten) if (p.werkstatt && p.werkstatt.auftrag) l.push([p.werkstatt.datei, p.werkstatt.auftrag.replace(/\n/g, '\r\n')]);
+  return [...l, ...auftraege];
 }
 /** Meldung über der Übersicht. Zwischen Übersicht und Knopf darf nichts stehen, deshalb steht sie ganz oben. */
 function hinweis(...t) {
@@ -176,9 +184,9 @@ $('#bestellform').addEventListener('submit', async (e) => {
     for (const p of korb.liste()) if (p.s && p.s.datei && !(await dateien.holen(p.s.datei))) {
       const i = info(p); hinweis(h('strong', null, `Zu „${i.titel}“ fehlen die Druckdaten. `), 'Ihr Browser hat sie gelöscht. Bitte ', h('a', { href: i.link }, 'öffnen Sie das Stück noch einmal'), ' und legen Sie es neu in den Warenkorb.'); return;
     }
-    const b = bestellung(), datei = await absenden(b);
-    bestellt = { nummer: b.nummer, cent: Math.round(b.gesamt * 100), email: b.kunde.email, brief: brief(b), datei };
-    tab.schreiben(FERTIG, { ...bestellt, datei: null });                   // damit Neuladen die Bestellnummer nicht verschluckt
+    const b = bestellung(), inhalt = await absenden(b);
+    bestellt = { nummer: b.nummer, cent: Math.round(b.gesamt * 100), email: b.kunde.email, brief: brief(b), inhalt, posten: druck ? korb.liste() : [] };
+    tab.schreiben(FERTIG, { ...bestellt, inhalt: null, posten: [] });                   // damit Neuladen die Bestellnummer nicht verschluckt
     korb.leeren(); tab.weg(MERK);
     gehe('fertig');
   } catch (f) {
@@ -187,14 +195,29 @@ $('#bestellform').addEventListener('submit', async (e) => {
   } finally { laeuft = false; k.disabled = false; }
 });
 
+/** Die ganze Bestellung als ZIP. In der Demo kommen die fertigen Projektdateien hinein, was noch fehlt, wird dabei gerechnet. */
+async function paket(sag) {
+  const drin = teile(bestellt.inhalt, true), l = (bestellt.posten || []).map((p, n) => [p, n + 1]).filter(([p]) => druck && druck.kann(p)), offen = [];
+  for (const [i, [p, nr]] of l.entries()) {
+    const vor = l.length > 1 ? `Datei ${i + 1} von ${l.length}: ` : '';
+    sag(`${vor}${info(p).titel}`);
+    try { for (const { name, blob } of await druck.hole(p, (t) => sag(vor + t))) drin.push([`Druckdateien/Artikel_${nr}_${name}`, new Uint8Array(await blob.arrayBuffer())]); } catch (e) { if (e.zugang) throw e; console.error(e); offen.push(`Artikel ${nr}, ${info(p).titel}: ${e.message}`); }
+  }
+  if (offen.length) drin.push(['Druckdateien/FEHLT.txt', `Zu diesen Artikeln ließ sich keine Projektdatei rechnen. Was zu tun ist, steht in arbeitszettel.txt.\r\n\r\n${offen.join('\r\n')}\r\n`]);
+  const aus = [{ name: `${bestellt.nummer}.zip`, blob: zip(drin) }];
+  if (offen.length) aus.hinweise = offen;
+  return aus;
+}
 function zeigeFertig() {
-  const { datei } = bestellt, ort = $('#schritt-fertig');
+  const ort = $('#schritt-fertig'), da = bestellt.inhalt, speichern = () => herunterladen(zip(teile(da)), `${bestellt.nummer}.zip`);
   fuelle(ort, 
     S.entwurf ? h('div.meldung.warnung', null, h('p', null, h('strong', null, 'Das war ein Probelauf. '), 'Diese Seite ist noch ein Entwurf: Ihre Bestellung hat das Gerät nicht verlassen, und PayPal ist noch nicht angeschlossen.')) : null,
     h('p.vorspann', null, `Ihre Bestellung ${bestellt.nummer} über ${euro(bestellt.cent)} ist aufgenommen. Innerhalb von drei Werktagen bekommen Sie unsere Auftragsbestätigung an ${bestellt.email}. Erst damit ist der Vertrag geschlossen, und erst dann buchen wir den Betrag ab.`),
     S.entwurf ? [
-      h('p', null, 'So sähe die Bestellung bei uns aus: die Angaben, die Eingangsbestätigung für den Kunden, dazu die Druckaufträge der Karten und Leuchtbilder und ein Arbeitszettel für alles mit Namen.'),
-      h('div.knopfreihe', { style: 'margin-bottom:28px' }, datei ? h('button.knopf.voll', { type: 'button', onclick: () => herunterladen(datei, `${bestellt.nummer}.zip`) }, 'Bestellung als ZIP speichern') : null, h('a.knopf.still', { href: `${W}index.html` }, 'Zur Startseite')),
+      h('p', null, `So sähe die Bestellung bei uns aus: die Angaben, die Eingangsbestätigung für den Kunden, dazu die Druckaufträge der Karten und Leuchtbilder und ein Arbeitszettel für alles mit Namen.${druck ? ' Im Ordner „Druckdateien“ liegt alles Selbstgestaltete fertig für Bambu Studio.' : ''}`),
+      da && druck ? h('div', { style: 'margin-bottom:28px' }, druck.kasten(paket, { knopf: 'Bestellung als ZIP speichern', voll: true, hinweis: bestellt.posten.some(druck.kann) ? 'Mit den fertigen Projektdateien für Bambu Studio. Das Rechnen dauert je Artikel bis zu einer Minute.' : '' }),
+        bestellt.posten.some(druck.kann) ? h('button.textknopf', { type: 'button', onclick: speichern }, 'Ohne Druckdateien speichern') : null) : null,
+      h('div.knopfreihe', { style: 'margin-bottom:28px' }, da && !druck ? h('button.knopf.voll', { type: 'button', onclick: speichern }, 'Bestellung als ZIP speichern') : null, h('a.knopf.still', { href: `${W}index.html` }, 'Zur Startseite')),
       h('h2', null, 'Diese E-Mail ginge sofort an den Kunden'),
       h('pre.brief', { tabindex: 0 }, bestellt.brief),
     ] : h('div.knopfreihe', null, h('button.knopf', { type: 'button', onclick: () => window.print() }, 'Drucken'), h('a.knopf.still', { href: `${W}index.html` }, 'Zur Startseite')));

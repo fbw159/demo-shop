@@ -56,7 +56,7 @@ export default async function pruefe({ ok, seite }) {
   await p.geh('kasse.html', 500); for (const [k, v] of Object.entries({ name: 'Anna Beispiel', strasse: 'Musterweg 1', plz: '18055', ort: 'Rostock', email: 'anna@example.org' })) await p.fill(`#${k}`, v);
   await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); ok('Gesamtpreis: 15,90 + 12,90 + 24,90 + 19,90 + Versand 5,90', (await p.textContent('#ueb-inhalt .gesamt td')).replace(/\u00a0/g, ' '), '79,50 €');
   for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
-  await p.click('#bestellen'); await p.waitForTimeout(700); const [dl] = await Promise.all([p.waitForEvent('download'), p.click('text=Bestellung als ZIP speichern')]), z = unzipSync(new Uint8Array(fs.readFileSync(await dl.path())));
+  await p.click('#bestellen'); await p.waitForTimeout(700); const z = unzipSync(new Uint8Array(fs.readFileSync(await p.bestellZip())));
   const o = JSON.parse(strFromU8(z['bestellung.json'])), zettel = strFromU8(z['arbeitszettel.txt']).replace(/\r/g, '');
   ok('Bestellung: Artikel, Preise, nach Kundenangaben', o.posten.map((x) => [x.modell, x.einzelpreis, x.nachKundenangaben, Boolean(x.werkstatt)]), [['M24M', 15.9, true, true], ['M24K', 12.9, false, true], ['U17T', 24.9, true, true], ['U17L', 19.9, false, false]]);
   const block = (n) => zettel.split(/\nArtikel /).find((t) => t.startsWith(`${n}:`)).split('\n').slice(1).map((t) => t.trim().replace(/:\s+/, ': ')).filter(Boolean);

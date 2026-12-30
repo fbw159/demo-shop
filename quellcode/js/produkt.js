@@ -1,7 +1,7 @@
 /* Produktseite: Galerie, Größe, eigene Angaben mit Vorschau, in den Warenkorb. */
 import { galerie } from './galerie-kern.js';
 
-const { K, S, $, $$, h, euro, korb, info, zeigeSchublade, pruefen, sauber, rein, gilt, vorschau, fremdeZeichen, fremdText, artVon, passend, wunsch, trikots, auswahl, HOECHSTENS } = window.HS;
+const { K, S, $, $$, h, euro, korb, info, zeigeSchublade, pruefen, sauber, rein, gilt, vorschau, fremdeZeichen, fremdText, artVon, passend, wunsch, trikots, auswahl, druck, HOECHSTENS } = window.HS;
 const seite = $('[data-produkt]'), P = K[seite.dataset.produkt], form = $('#kaufform'), url = new URLSearchParams(location.search);
 
 const { zeige: zeigeBild, tafeln, nr: bildNr } = galerie(P.vergleich);
@@ -151,13 +151,24 @@ if (felder.length && benannt()) zeigeLive();
 // Nach „Zurück“ füllt der Browser die Felder erst jetzt wieder aus
 window.addEventListener('pageshow', () => { if (P.varianten) zeigeVariante(false); else zeigeVorschau(); });
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
+/** Was bestellt würde; null, wenn noch eine Angabe fehlt, dann steht die Meldung am Feld. */
+function position() {
   if (wunsch) lage = vorschau.modell[P.vorschau](putzen(lies()), { variante: (variante() || {}).id });          // nicht auf das Bild warten
-  if (!pruefen(regeln())) return;
+  if (!pruefen(regeln())) return null;
   setzeMenge(Number(me.value));
   if (wahl && wahl.fertig) wahl.fertig();
-  const neu = { id: P.id, v: (variante() || {}).id, n: Number(me.value), f: druckreif(putzen(lies())) };
+  return { id: P.id, v: (variante() || {}).id, n: Number(me.value), f: druckreif(putzen(lies())) };
+}
+// Demo: die fertige Projektdatei gleich hier laden, ohne zu bestellen
+if (druck && P.vorschau) {
+  const box = druck.kasten((sag) => { const p = position(); return p && druck.hole({ ...p, f: sauber(p.f) }, sag); });
+  $('.kaufreihe', form).after(box);
+  for (const t of ['input', 'change']) form.addEventListener(t, box.neu);
+}
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const neu = position();
+  if (!neu) return;
   if (aendert && korb.finde(aendert.k)) { korb.aendern(aendert.k, { v: neu.v, n: neu.n, f: neu.f }); location.href = `${window.HS.W}warenkorb.html`; return; }
   zeigeSchublade(korb.dazu(neu));
 });

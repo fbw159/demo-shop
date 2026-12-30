@@ -4,7 +4,9 @@ Die Shop-Website als Demo zum Ausprobieren: Sortiment, Warenkorb, Kasse und die 
 
 **Online:** `https://fbw159.github.io/demo-shop/?code=…` (GitHub Pages, Branch `main`, Ordner `/ (root)`). Ohne Code landet man auf einer Eingangsseite. Der Code steht nicht hier, weil das Repo öffentlich ist. Er ist auch kein echter Schutz: Er sorgt nur dafür, dass niemand zufällig in der Demo landet.
 
-**Stand 29.12.2026**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.19.
+**Neu am 30.12.2026:** Zu allem, was sich selbst gestalten lässt, gibt es in der Demo die fertige Projektdatei für Bambu Studio, siehe „Projektdateien zum Drucken“.
+
+**Stand 30.12.2026**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.20.
 
 ---
 
@@ -12,7 +14,7 @@ Die Shop-Website als Demo zum Ausprobieren: Sortiment, Warenkorb, Kasse und die 
 
 | Wo | Was |
 |---|---|
-| Hauptordner, `produkt/`, `gestalten/`, `css/`, `js/`, `bilder/`, `schriften/`, `dokumente/` | die fertige Seite. **Hier nichts von Hand ändern**, der nächste Bau überschreibt es |
+| Hauptordner, `produkt/`, `gestalten/`, `druck/`, `css/`, `js/`, `bilder/`, `schriften/`, `dokumente/` | die fertige Seite. **Hier nichts von Hand ändern**, der nächste Bau überschreibt es |
 | `quellcode/` | woraus sie gebaut wird |
 
 Im `quellcode/`:
@@ -25,10 +27,11 @@ Im `quellcode/`:
 | `recht/` | Rechtstexte. Vorlage sind die Word-Dateien in der OneDrive |
 | `js/`, `css/shop.css` | Warenkorb, Kasse, Vorschau mit Namen, Aussehen |
 | `gestalten/` | macht aus den Kundenseiten des Generators die Gestaltungsseiten des Shops |
+| `druck/` | rechnet im Browser die Projektdateien zum Drucken, siehe unten |
 | `werkzeuge/` | Bilder umrechnen, Vorschaudaten aus den Modellordnern lesen, Zugangscode ändern |
 | `pruefung/` | klickt sich im echten Browser durch den ganzen Shop |
 
-**Nicht hier, sondern weiter in der OneDrive:** Modelle und Druckdateien, Preisliste, Produktliste, Rechtstexte als Word-Dateien.
+**Nicht hier, sondern weiter in der OneDrive:** Modelle und Druckdateien, Preisliste, Produktliste, Rechtstexte als Word-Dateien. Die Programme der Modelle mit Wunschtext liegen nur verschlüsselt hier (`druck/programme.bin`).
 
 ## Etwas ändern
 
@@ -52,9 +55,26 @@ node pruefung/alles.mjs                                         # danach prüfen
 
 **Gelb und gepunktet:** Gelbe Felder wie `[TELEFON]` fehlen noch in `shop.json` unter `angaben`. Gepunktet unterstrichen sind Werte, die in den Rechtstexten als Vorschlag stehen. Stimmen sie, `vorschlaegeBestaetigt` auf `true` setzen.
 
+## Projektdateien zum Drucken
+
+Nur in der Demo: Neben „In den Warenkorb“ steht **Projektdatei zum Drucken laden**. Heraus kommt die fertige `.3mf` für Bambu Studio, mit Platten, Farben und Druckeinstellungen wie aus der Werkstatt. Denselben Knopf gibt es im Warenkorb, und in der Bestell-ZIP liegt alles Selbstgestaltete im Ordner `Druckdateien`.
+
+| Artikel | Wer rechnet | Dauer |
+|---|---|---|
+| Stadtkarte, Reliefkarte, Leuchtbild, runde Lampe | die Gestaltungsseite selbst, mit dem Rechenkern des Generators | wenige Sekunden |
+| WLAN-Aufsteller, Organizer, Namensschild, Türschild, Herzschale, Lesezeichen, Spielkartenbox, Schraubdose, Disketten, Trikots, Schallplatten, Ihre Auswahl | `druck/`: die Python-Skripte aus der OneDrive, unverändert im Browser | 5 bis 45 Sekunden, beim ersten Mal lädt der Browser dazu rund 10 MB |
+| fertige Artikel ohne eigene Angaben | niemand, ihre Datei liegt in der OneDrive. Der Arbeitszettel der Bestellung nennt den Ort (`daten/ablage.mjs`) | |
+
+- **Werkstatt-Code:** Die Skripte sind unsere eigenen und liegen deshalb nur verschlüsselt im Repo. Jeder Browser braucht dafür einmal den Werkstatt-Code, am einfachsten über den Link `https://fbw159.github.io/demo-shop/?code=…#werkstatt=…`, sonst fragt der Knopf danach. Er ist lang und zufällig und **nicht** der Zugangscode der Demo: Der ist kurz, seine Prüfsumme steht in jeder Seite, damit wären die Skripte sofort offen. Den Werkstatt-Code nicht ins Repo und nicht in eine Commit-Nachricht schreiben. Stadtkarte, Reliefkarte, Leuchtbild und Lampe brauchen ihn nicht.
+- **Aus- und einschalten:** in `shop.json` unter `demo` `druckdateien` auf `false`, dann mit `--generator` bauen. Ohne `demo` ist der Teil immer weg.
+- **Modell geändert?** `node druck/packen.mjs <Ordner mit B_Modelle und „F_Modelle zur Prüfung“> <Werkstatt-Code>`, dann bauen und prüfen. Ohne Code denkt sich das Programm einen neuen aus, dann fragt jeder Browser einmal danach. Wer nur `druck/druck.py` oder `druck/ersatz/` ändert, muss auch neu packen, sonst warnt der Bau. Es braucht Python mit den Paketen des Modellgenerators (`B_Modelle/_generator/requirements.txt`).
+- **Wie das geht:** `druck/arbeiter.js` startet Python im Browser (Pyodide) in einem eigenen Faden. `druck/ersatz/` ersetzt die großen Pakete, die es dort nicht gibt oder die zu schwer wären (manifold3d, matplotlib, scipy, Pillow), durch kleine Bausteine mit denselben Aufrufen. `druck/druck.py` ruft das Skript des Modells so auf wie „… erstellen.exe“. Kommt ein neues Modell dazu: Skript in `packen.py`, Aufruf in `druck.py` (`ARTEN`).
+- **`druck/numpy.zip`** ist NumPy 2.6.0 für Pyodide (`numpy-2.6.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl` von PyPI), ohne Tests, `random`, `fft`, `polynomial`, `f2py` und Typangaben, sonst unverändert. Zusammen mit einer neuen Pyodide-Fassung erneuern.
+- **Prüfen:** `WERKSTATT_CODE=<Code> node pruefung/alles.mjs druckdateien`. Ohne Code prüft es nur Knöpfe und Meldungen. Am 30.12.2026 mit dem Python der Werkstatt verglichen, 15 Aufträge aus allen zwölf Artikeln: gleiche Teile, Platten, Farben und Einstellungen, Volumen auf 0,02 mm³ gleich.
+
 ## Noch nicht angeschlossen
 
-Bestellungen, Druckanfragen und Widerrufe verlassen den Browser nicht. Am Ende gibt es sie als ZIP-Datei zum Ansehen: mit allen Angaben, der Eingangsbestätigung für den Kunden, einem Arbeitszettel für alles mit Namen und den Auftragsdateien für den Generator. Der öffnet auch die ganze Bestell-ZIP: **Auftrag öffnen** wählen, bei mehreren selbst gestalteten Stücken fragt er, welches.
+Bestellungen, Druckanfragen und Widerrufe verlassen den Browser nicht. Am Ende gibt es sie als ZIP-Datei zum Ansehen: mit allen Angaben, der Eingangsbestätigung für den Kunden, einem Arbeitszettel, den fertigen Projektdateien und den Auftragsdateien für den Generator. Der öffnet auch die ganze Bestell-ZIP: **Auftrag öffnen** wählen, bei mehreren selbst gestalteten Stücken fragt er, welches.
 
 PayPal fehlt ebenfalls. Angeschlossen wird beides in `js/kasse.js`, Funktion `absenden`, dazu `js/druckauftrag.js` und `js/widerruf.js`. Vorher muss feststehen, auf welchem Webspace der Shop läuft. GitHub Pages ist nur für die Demo gedacht und erlaubt keinen echten Shop.
 
@@ -62,7 +82,7 @@ PayPal fehlt ebenfalls. Angeschlossen wird beides in `js/kasse.js`, Funktion `ab
 
 1. Was noch nicht fertig ist, in `shop.json` unter `zeige` ausschalten, zum Beispiel Reliefkarte und Lampe.
 2. Angaben in `shop.json` eintragen, Vorschläge in den Rechtstexten bestätigen.
-3. Bestellungen anschließen, dann `bestellungenGehenRaus` auf `true`, `entwurf` auf `false` und `demo` auf `null` setzen. Damit verschwinden Demo-Hinweis, Zugangscode und die Sperre für Suchmaschinen. Der Bau bricht ab, solange das nicht zusammenpasst.
+3. Bestellungen anschließen, dann `bestellungenGehenRaus` auf `true`, `entwurf` auf `false` und `demo` auf `null` setzen. Damit verschwinden Demo-Hinweis, Zugangscode, die Sperre für Suchmaschinen und die Projektdateien zum Drucken. Vorher entscheiden, wo sie bei echten Bestellungen entstehen: Im Browser der Kunden geht es nur ohne die Skripte aus `druck/`, also bei uns nach dem Eingang. Der Bau bricht ab, solange das nicht zusammenpasst.
 4. Mit `--generator` bauen, prüfen und den Hauptordner ohne `quellcode/` auf den eigenen Webspace legen.
 5. Fotos der echten Drucke. Alle Bilder sind bisher am Computer entstanden und so beschriftet.
 6. Den Gewährleistungshinweis der EU (`bilder/eu-gewaehrleistung.png` und das PDF in `dokumente/`) einmal frisch von der Seite der EU-Kommission laden.

@@ -44,7 +44,7 @@ export default async function pruefe({ ok, seite }) {
   await p.geh('kasse.html', 500); for (const [k, v] of Object.entries({ name: 'Anna Beispiel', strasse: 'Musterweg 1', plz: '18055', ort: 'Rostock', email: 'anna@example.org' })) await p.fill(`#${k}`, v);
   await p.click('#adressform button[type=submit]'); await p.waitForTimeout(500); ok('Gesamtpreis: 16,90 + 22,90 + Versand 4,90', glatt(await p.textContent('#ueb-inhalt .gesamt td')), '44,70 €');
   for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
-  await p.click('#bestellen'); await p.waitForTimeout(700); const [dl] = await Promise.all([p.waitForEvent('download'), p.click('text=Bestellung als ZIP speichern')]), z = unzipSync(new Uint8Array(fs.readFileSync(await dl.path())));
+  await p.click('#bestellen'); await p.waitForTimeout(700); const z = unzipSync(new Uint8Array(fs.readFileSync(await p.bestellZip())));
   const o = JSON.parse(strFromU8(z['bestellung.json'])), auftrag = strFromU8(z[Object.keys(z).find((k) => /_Artikel_2_Auswahl\.txt$/.test(k))]).replace(/\r/g, '');
   ok('Bestellung: ohne Aufschrift widerrufbar, mit nicht', o.posten.map((x) => [x.modell, x.einzelpreis, x.nachKundenangaben, Boolean(x.werkstatt)]), [['U20-4', 16.9, false, true], ['U20-6', 22.9, true, true]]);
   ok('Auftrag für auswahl.py liegt im ZIP', auftrag.split('\n').slice(1), ['Schale | WG KÜCHE | Rot', ...l.slice(0, 6).map((k) => `${k} | ${N(k)}`), '']);

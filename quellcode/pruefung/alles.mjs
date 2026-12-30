@@ -6,7 +6,7 @@
 // Braucht einmalig: npm install --no-save playwright-core axe-core sharp   und ein installiertes Chrome oder Edge.
 import { umgebung } from './browser.mjs';
 
-const TEILE = ['seiten', 'funktion', 'vorschau', 'wunsch', 'trikots', 'platten', 'auswahl', 'mondphasen', 'einkauf', 'druckauftrag', 'leuchtbild', 'fotolampe', 'stadtkarte', 'reliefkarte', 'zugang'];
+const TEILE = ['seiten', 'funktion', 'vorschau', 'wunsch', 'trikots', 'platten', 'auswahl', 'mondphasen', 'einkauf', 'druckauftrag', 'leuchtbild', 'fotolampe', 'stadtkarte', 'reliefkarte', 'druckdateien', 'zugang'];
 const wahl = process.argv.slice(2).filter((a) => !a.startsWith('--')), arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').split('=').slice(1).join('=');
 const falsch = wahl.filter((t) => !TEILE.includes(t));
 if (falsch.length) { console.error(`Unbekannt: ${falsch.join(', ')}. Es gibt: ${TEILE.join(', ')}`); process.exit(2); }

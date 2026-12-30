@@ -75,3 +75,15 @@ dialog.fertig { border-radius: 0; }
 @media (max-width: 980px) and (orientation: portrait) { [data-artikel="LI"] .buehne { height: 38vh; height: 38svh; min-height: 250px; } }
 @media (max-width: 600px) { .fertig .knoepfe { margin: 18px -18px -20px; padding: 12px 18px; } }
 @media (max-width: 460px) { .kopf nav { display: none; } .phase-pruefen #btn-zurueck { padding: 0 12px; } }
+/* Demo: fertige Projektdatei unter „In den Warenkorb“ (js/druckdatei.js) */
+.leiste-fuss { flex-wrap: wrap; }
+.druck { flex: 1 0 100%; min-width: 0; }
+.druck[hidden] { display: none; }
+.druck > .knopf { display: block; width: 100%; min-height: 44px; padding: 8px 16px; border: 1.5px dashed var(--ink-3); border-radius: 4px; background: var(--sheet); color: var(--ink); font: 600 1rem/1.2 var(--font); cursor: pointer; }
+.druck > .knopf:hover { background: var(--paper); }
+.druck [aria-busy] { opacity: .55; cursor: progress; }
+.druck-stand { margin: 6px 0 0; color: var(--ink-3); font-size: .875rem; line-height: 1.3; }
+.druck-stand:empty { display: none; }
+.druck-stand.schlecht { color: #b92a1c; font-weight: 500; }
+.druck-dateien { margin: 4px 0 0; padding: 0; list-style: none; font-size: .875rem; overflow-wrap: anywhere; }
+@media (max-width: 980px) { [data-demo] .phase-pruefen .leiste-inhalt { padding-bottom: 230px; } }

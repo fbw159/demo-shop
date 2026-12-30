@@ -4,6 +4,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { unzipSync, strFromU8 } from 'fflate';
 import { DATEIEN, paket, mitZugang } from './browser.mjs';
+import { projektdatei } from './druckdateien.mjs';
 
 const ort = (name, lat, lon, mehr = {}) => ({ lat, lon, display_name: `${name}, Deutschland`, name, type: 'city', address: { city: name }, ...mehr });
 const ROSTOCK = {
@@ -59,6 +60,7 @@ export default async function pruefe({ U, browser, ok, seite }) {
     await p.evaluate(() => { window.schritte = new Set(); new MutationObserver(() => window.schritte.add(document.querySelector('#busy-text').textContent)).observe(document.querySelector('#busy'), { subtree: true, childList: true, characterData: true }); });
     await p.click('#formen .opt[data-v="circle"]'); await p.click('#groessen .opt[data-v="S"]'); await p.click('#halt .opt[data-v="stehen"]'); await p.waitForTimeout(400); await p.bild('1_gestalten'); const buntPreis = await betrag(); ok(n('Preis steht da'), buntPreis > 0);
     await p.click('#btn-weiter'); await p.waitForFunction(() => window.__kunde.S.phase === 'ansehen' && !window.__kunde.S.busy); await p.waitForTimeout(1500); await p.bild('2_ansehen');
+    await projektdatei(p, ok, n, /^Stadtkarte_.*\.3mf$/);
     ok(n('Fortschritt in Alltagswörtern'), await p.evaluate(() => [window.schritte.size > 5, [...window.schritte].filter((x) => /Rechenkern|Körper|Platten|Netze/.test(x))]), [true, []]);
     // In der 3D-Ansicht auf Weiß umschalten: Preis und Übersicht folgen, das Modell wird nicht neu gebaut
     const netz = () => p.evaluate(() => window.__kunde.S.built.meshes.reduce(([n, summe], m) => [n + m.indices.length, summe + m.positions.reduce((a, x) => a + x, 0)], [0, 0])), vorDemTausch = await netz(); await p.click('#farben-3d [data-v="weiss"]'); await p.waitForTimeout(300); const weissPreis = await betrag(); ok(n('Weiß in der 3D-Ansicht: gleich der kleinere Preis'), Math.round((buntPreis - weissPreis) * 100), Math.round((tabelle[0][0] - tabelle[0][1]) * 100));

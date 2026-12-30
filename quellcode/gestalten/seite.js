@@ -46,11 +46,24 @@ document.addEventListener('DOMContentLoaded', () => {
   zurueckTaste();
   tastatur();
   freigeben();
+  if (H.druck) druckKnopf();
   if (!alt) return;
   const w = document.querySelector('#wunsch');
   if (alt.wunsch) { w.value = alt.wunsch; w.dispatchEvent(new Event('input')); }
   if (ID === 'LI') fotoZurueck(); else if (ID === 'TO') streckeZurueck();
 });
+
+/** Demo: die fertige Projektdatei gleich neben „In den Warenkorb“, zu sehen in der letzten Ansicht. */
+function druckKnopf() {
+  const box = H.druck.kasten(async () => {
+    const r = await window.__kunde.onlyFile('Projektdatei wird gerechnet');
+    return r && [{ name: r.mfName, blob: new Blob([r.mf], { type: 'model/3mf' }) }];
+  }, { hinweis: 'Nur in der Demo: die fertige Datei für Bambu Studio (.3mf).' });
+  document.querySelector('.leiste-fuss').append(box);
+  const zeige = () => { box.hidden = !document.body.classList.contains('phase-pruefen'); if (box.hidden) box.neu(); };
+  new MutationObserver(zeige).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  zeige();
+}
 
 /** Die Zurück-Taste führt aus der 3D-Ansicht zurück ins Gestalten und nicht gleich aus der Seite. */
 function zurueckTaste() {

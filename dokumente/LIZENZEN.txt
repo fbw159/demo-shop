@@ -5,6 +5,7 @@ Die Gestaltungsseiten (gestalten/*.html) enthalten, verkleinert, die Bibliotheke
 Der Shop selbst nutzt dazu: qrcode-generator (MIT, Kazuhiko Arase; Vorschau des WLAN-Aufstellers) und die Schriften Archivo,
 Fira Sans und Pacifico (SIL Open Font License 1.1, Texte im Ordner schriften/). „QR Code“ ist eine eingetragene Marke der
 DENSO WAVE INCORPORATED.
+In der Demo kommt die Software dazu, die Projektdateien zum Drucken rechnet. Ihre Lizenzen stehen in druck/LIZENZEN.txt.
 
   Bibliothek / Schrift      wofür                                   Lizenz          in
   manifold-3d 3.5.5, 4.0.0  Geometriekern (WebAssembly)             Apache-2.0      Stadtkarte und Topografie (3.5.5), Lithophanie (4.0.0)

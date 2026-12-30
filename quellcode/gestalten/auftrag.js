@@ -6,15 +6,16 @@ import { zipSync, strToU8 } from 'fflate';
 
 const H = window.HS, ID = document.body.dataset.artikel;
 export const SHOP = H.S.name;
-let paket = null, pos = new URLSearchParams(location.search).get('pos') || '';
+let paket = null, projekt = null, pos = new URLSearchParams(location.search).get('pos') || '';
 
 export function orderInfo(nummer, produkt, kommentar, rows) {
   const i = infoAlt(nummer, produkt, kommentar, rows);
   return { ...i, quelle: i.quelle.replace(' (Testbetrieb)', ', Shop') };
 }
 
-/** Auftragsdatei ohne 3MF: Die Druckdatei entsteht bei uns im Generator aus denselben Daten. */
-export function packOrder(info, { json, png, credits, hinweise }) {
+/** Auftragsdatei ohne 3MF: Die Druckdatei entsteht bei uns im Generator aus denselben Daten. In der Demo rechnet sie die Seite gleich mit aus, sie liegt dann daneben (showDone). */
+export function packOrder(info, { mf, mfName, json, png, credits, hinweise }) {
+  projekt = mf && H.druck ? { name: mfName, blob: new Blob([mf], { type: 'model/3mf' }) } : null;
   const z = [`Auftrag ${info.nummer}: ${info.produkt}`, `Aus dem Shop ${SHOP}, ${new Date(info.eingang).toLocaleString('de-DE')}`, '', ...info.zusammenfassung.map(([k, v]) => `${k}: ${v}`), '', `Wunsch: ${info.kommentar || 'keiner'}`, '',
     'Zum Drucken diese ZIP-Datei im Generator 3D-Shop mit „Auftrag öffnen“ laden, dort ansehen und die Projektdatei speichern.',
     ...(hinweise && hinweise.length ? ['', 'Vor dem Druck beachten:', ...hinweise.map((h) => `- ${h}`)] : []),
@@ -60,10 +61,11 @@ export async function showDone(info, png, zipName, onAgain, groesse) {
   const filament = !wahl.includes('weiss') ? 'Weiß, Marineblau, Grün und Schwarz' : ['Weiß', /Schrift/.test(farben) && 'Schwarz', /Markierung/.test(farben) && 'Rot'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' und ');
   const teile = art === 'TO' ? relief(zeilen, S.params) : ID === 'LI' ? { dabei: `${art === 'LI-L' ? 'Bildzylinder' : 'Bildplatte'}${hf ? `, ${hf[1]}${art === 'LI-L' ? ', weißer Deckel' : ''}` : ''}`, material: `PLA Basic in Jadeweiß${hf ? `, ${hf[1]} aus PLA Matte in ${hf[2]}` : ''}` } : { dabei: hk ? `Karte, ${hk[1].replace('füßen', 'füße')}` : 'Karte', material: `PLA Matte in ${filament}${hk ? `, ${hk[1].replace('füßen', 'füße')} in ${/schwarz/.test(halter) ? 'Schwarz' : 'Weiß'}` : ''}` };
   // Zeigt der Browser kein 3D, gibt es kein Vorschaubild. Im Warenkorb steht dann das Bild des Artikels (js/app.js)
-  const { bild, rand } = png ? await klein(png) : {}, s = { g, wahl, karten: H.karten(), ...teile, ...foto, auftrag: info.nummer, datei, zeilen, bild, stand, wunsch: info.kommentar || '' };
+  const { bild, rand } = png ? await klein(png) : {}, s = { g, wahl, karten: H.karten(), ...teile, ...foto, auftrag: info.nummer, datei, druck: Boolean(projekt), zeilen, bild, stand, wunsch: info.kommentar || '' };
+  if (projekt) await H.dateien.legen(`druck:${info.nummer}`, [projekt]);
   const da = H.korb.finde(pos), alt = H.vonHier(da) ? da : null;
   let p;
-  if (alt) { if (alt.s && alt.s.datei) H.dateien.weg(alt.s.datei); p = H.korb.aendern(alt.k, { id: art, s }); } else p = H.korb.dazu({ id: art, s });
+  if (alt) { if (alt.s && alt.s.datei) for (const d of [alt.s.datei, `druck:${alt.s.auftrag}`]) H.dateien.weg(d); p = H.korb.aendern(alt.k, { id: art, s }); } else p = H.korb.dazu({ id: art, s });
   if (!H.korb.haelt) { H.korb.weg(p.k); throw new Error(OHNE); }
   // „Weiter gestalten“ und noch einmal in den Korb legen soll ein zweites Stück ergeben, keine Änderung
   pos = ''; document.body.dataset.posFertig = '1';          // seite.js nimmt ?pos= auch aus dem Verlaufseintrag davor
@@ -74,6 +76,7 @@ export async function showDone(info, png, zipName, onAgain, groesse) {
     <dl>${H.mitFehlt(zeilen, i).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Preis</dt><dd><b>${H.euro(i.cent)}</b> zuzüglich Versand</dd></dl>
     <div class="knoepfe"><a class="btn primary" href="../warenkorb.html">Zum Warenkorb</a><button type="button" class="btn" id="fertig-ok">Weiter gestalten</button></div></div>`;
   dlg.querySelector('#fertig-ok').addEventListener('click', () => dlg.close());
+  if (H.druck && projekt) dlg.querySelector('.knoepfe').append(H.druck.zu(p, { hinweis: '' }));
   dlg.addEventListener('close', () => { if (onAgain) onAgain(); }, { once: true });
   dlg.showModal();
 }

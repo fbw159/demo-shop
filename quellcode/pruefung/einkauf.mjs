@@ -23,7 +23,7 @@ export default async function pruefe({ ok, seite }) {
     for (const e of await p.locator('#haken-liste input[data-pflicht]').all()) await e.check();
     ok(n('mit Häkchen ist die Meldung weg'), await p.locator('.fehler, .haken.falsch').count(), 0);
     await p.click('#bestellen'); await p.waitForTimeout(600); ok(n('Bestätigung'), await p.textContent('#kassentitel'), 'Vielen Dank für Ihre Bestellung'); await p.bild('6_fertig', { fullPage: true });
-    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('text=Bestellung als ZIP speichern')]), z = unzipSync(new Uint8Array(fs.readFileSync(await dl.path())));
+    const z = unzipSync(new Uint8Array(fs.readFileSync(await p.bestellZip())));
     ok(n('Dateien im ZIP'), Object.keys(z), ['bestellung.json', 'eingangsbestaetigung.txt', 'arbeitszettel.txt']);
     const o = JSON.parse(strFromU8(z['bestellung.json'])), zettel = strFromU8(z['arbeitszettel.txt']), brief = strFromU8(z['eingangsbestaetigung.txt']);
     ok(n('Bestellung: Artikel und Preise'), o.posten.map((x) => [x.modell, x.menge, x.einzelpreis, x.nachKundenangaben]), [['M13', 1, 16.9, true], ['M18', 1, 12.9, true], ['U16', 2, 14.9, false], ['M08K', 1, 9.9, false]]);

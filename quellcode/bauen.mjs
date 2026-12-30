@@ -9,6 +9,8 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { SHOP, DEMO, SELBST, HIER, ZIEL, LOGO, STEUER, seite, fest, offeneFelder, esc } from './vorlage.mjs';
 import { PRODUKTE, GESTALTEN, HAKEN, FARBEN } from './daten/produkte.mjs';
+import { ABLAGE } from './daten/ablage.mjs';
+import { baueDruck } from './druck/bauen.mjs';
 import start from './seiten/start.mjs';
 import sortiment from './seiten/sortiment.mjs';
 import produkt from './seiten/produkt.mjs';
@@ -31,14 +33,15 @@ const gen = (process.argv.find((a) => a.startsWith('--generator=')) || '').split
 
 // ------------------------------------------------------------------ Daten für die Skripte im Browser
 const kurz = (b) => ({ datei: b.datei, ton: b.ton });
-const katalog = {};
+const katalog = {}, ohneAblage = PRODUKTE.filter((p) => !p.vorschau).flatMap((p) => (p.varianten ? p.varianten.liste : [p]).map((v) => v.id)).filter((id) => !ABLAGE[id]);
+if (ohneAblage.length) console.error(`Achtung: In daten/ablage.mjs fehlt der Ort der Projektdatei zu ${ohneAblage.join(', ')}`);
 for (const p of PRODUKTE) {
   katalog[p.id] = {
     id: p.id, slug: p.slug, titel: p.titel, untertitel: p.untertitel, art: p.art, cent: p.cent, v: p.v, bild: kurz(p.bilder[0]), masse: fest(p.masse), material: p.material, dabei: p.dabei, fehlt: p.fehlt && fest(p.fehlt),
     haken: p.haken, vorschau: p.vorschau, vergleich: p.bilder.filter((b) => b.vergleich).map((b) => b.datei),
     ohne: p.ohne, felder: p.felder && p.felder.map(({ id, name, max, muster, pflicht, wahl, vor, wert, leer, roh, wenn, zu, zahl, kurz: k }) => ({ id, name, max, muster, pflicht, wahl: wahl && wahl.map((w) => w.slice(0, 2)), vor, wert, leer, roh, wenn, zu, zahl, kurz: k })),
     beispiel: p.beispiel, programm: p.programm, motive: p.vorschau === 'auswahl' ? JSON.parse(lies('daten/auslage.json')).auswahl.namen : undefined,
-    variante: p.varianten && p.varianten.name,
+    variante: p.varianten && p.varianten.name, ablage: p.vorschau ? undefined : Object.fromEntries((p.varianten ? p.varianten.liste : [p]).filter((v) => ABLAGE[v.id]).map((v) => [v.id, ABLAGE[v.id]])),
     varianten: p.varianten && p.varianten.liste.map((v) => ({ id: v.id, name: v.name, sub: v.sub && fest(v.sub), cent: v.cent, v: v.v, masse: fest(v.masse), dabei: v.dabei, titel: v.titel, bild: kurz(p.bilder.find((b) => b.datei === v.bild) || p.bilder[0]) })),
   };
 }
@@ -46,12 +49,14 @@ for (const k of SELBST) {
   const p = GESTALTEN[k];
   katalog[k] = { id: p.id, slug: p.slug, seite: p.gestaltung || p.slug, titel: p.titel, art: p.art, v: p.v, bild: kurz(p.bilder[0]), masse: p.masse, material: p.material, dabei: p.dabei, fehlt: p.fehlt && fest(p.fehlt), haken: p.haken, vergleich: [], aufpreis: p.aufpreis, groessen: p.groessen.map(([name, sub, cent], i) => ({ name, sub, cent, v: k === 'LI' && i === 2 ? 'P' : p.v })) };
 }
+const druck = DEMO && DEMO.druckdateien ? await baueDruck() : null;          // Fassung der Druckprogramme oder null
+if (!druck) fs.rmSync(path.join(ZIEL, 'druck'), { recursive: true, force: true });
 const angabe = (k) => SHOP.angaben[k] || `[${k}]`;
 const laden = {
   // Fußzeile aller E-Mails (07_E-Mail-Vorlagen) und Anschrift für Rücksendungen
   anbieter: `${SHOP.name} · ${angabe('VORNAME NACHNAME 1')} und ${angabe('VORNAME NACHNAME 2')} GbR\n${angabe('STRASSE HAUSNUMMER')}, ${angabe('PLZ ORT')} · Telefon ${angabe('TELEFON')} · ${angabe('E-MAIL')} · ${angabe('DOMAIN')}${SHOP.angaben['UST-IDNR.'] ? `\nUSt-IdNr. ${SHOP.angaben['UST-IDNR.']}` : ''}`,
   anschrift: `${SHOP.name}, ${angabe('STRASSE HAUSNUMMER')}, ${angabe('PLZ ORT')}`,
-  name: SHOP.name, entwurf: SHOP.entwurf, kuerzel: SHOP.kuerzel, versand: Object.fromEntries(Object.entries(SHOP.versand).map(([k, v]) => [k, { ...v, name: v.name.replace(/Päckchen (?=[SM]$)/, 'Päckchen\u00a0'), kurz: v.kurz.replace(/Päckchen (?=[SM]$)/, 'Päckchen\u00a0') }])), lieferzeit: SHOP.lieferzeit, lohndruck: SHOP.lohndruck, haken: HAKEN,
+  name: SHOP.name, entwurf: SHOP.entwurf, druck, kuerzel: SHOP.kuerzel, versand: Object.fromEntries(Object.entries(SHOP.versand).map(([k, v]) => [k, { ...v, name: v.name.replace(/Päckchen (?=[SM]$)/, 'Päckchen\u00a0'), kurz: v.kurz.replace(/Päckchen (?=[SM]$)/, 'Päckchen\u00a0') }])), lieferzeit: SHOP.lieferzeit, lohndruck: SHOP.lohndruck, haken: HAKEN,
   steuer: SHOP.kleinunternehmer ? 'keine Umsatzsteuer nach §\u00a019\u00a0UStG' : 'inklusive Umsatzsteuer',
   dhlText: 'DHL darf mir den Liefertermin per E-Mail ankündigen. Dafür geben Sie meine E-Mail-Adresse an die DHL Paket GmbH weiter. Das kann ich jederzeit widerrufen.',
 };

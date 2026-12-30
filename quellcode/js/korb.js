@@ -1,7 +1,7 @@
 /* Warenkorb: Artikel mit Vorschau, Menge ändern, entfernen, Summe. */
 import { summenTabelle } from './korb-summe.js';
 
-const { $, h, euro, korb, info, summe, postenBild, angabenListe, titelZeile, mitFehlt, menge, dateien, fuelle, HOECHSTENS } = window.HS;
+const { $, h, euro, korb, info, summe, postenBild, angabenListe, titelZeile, mitFehlt, menge, dateien, druck, fuelle, HOECHSTENS } = window.HS;
 const liste = $('#posten'), meld = $('#korb-meldung');
 
 /** Die Übersicht vor dem Kauf (Kasse) zeigt alles. Hier steht, woran man sein Stück erkennt und was den Preis bestimmt. */
@@ -18,7 +18,7 @@ function zeile(p) {
       h('span', null,
         i.aenderbar ? [h('a', { href: i.link, class: 'textknopf' }, 'Ändern'), '\u2002'] : null,
         h('button.textknopf', { type: 'button', 'aria-label': `${i.ganz} entfernen`, onclick: () => { korb.weg(p.k); meld.textContent = `${i.ganz} wurde entfernt.`; zeige(); $('h1').tabIndex = -1; $('h1').focus({ preventScroll: true }); } }, 'Entfernen')),
-    ), zuviel));
+    ), zuviel, druck && druck.zu(p, { klein: true, knopf: 'Projektdatei zum Drucken', hinweis: '' })));
   const preis = h('span.posten-preis', null, euro(i.cent * p.n));
   li.querySelector('.posten-ende').append(preis);
   return li;
@@ -36,5 +36,5 @@ function zeige() {
 }
 zeige();
 window.addEventListener('korb-fremd', zeige);
-dateien.aufraeumen(new Set(korb.liste().map((p) => p.s && p.s.datei).filter(Boolean)));
+dateien.aufraeumen(korb.dateien());
 window.addEventListener('pageshow', (e) => { if (e.persisted) zeige(); });

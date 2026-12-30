@@ -6,7 +6,7 @@ import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { SHOP, SELBST, HIER, ZIEL, LOGO, IKON, demoTor, demoStreifen, esc, euro } from '../vorlage.mjs';
+import { SHOP, DEMO, SELBST, HIER, ZIEL, LOGO, IKON, demoTor, demoStreifen, esc, euro } from '../vorlage.mjs';
 import { GESTALTEN } from '../daten/produkte.mjs';
 
 const HERE = path.join(HIER, 'gestalten');
@@ -36,12 +36,13 @@ export async function baueGestaltung(Q, { katalog }) {
   const eigen = fs.readFileSync(path.join(HERE, 'gestalten.css'), 'utf8');
 
   // ---------------------------------------------------------------- Eingriffe in die Skripte
+  // Die fertige Projektdatei rechnet nur die Demo gleich mit aus (shop.json, demo.druckdateien). Sonst fällt der ganze Teil weg: Sie entsteht dann bei uns im Generator
+  const ohneDatei = (a, b) => (DEMO && DEMO.druckdateien ? [] : [[a, b], ['submit, onlyFile,', 'submit,']]);
   const texte = {
     'stadtkarte.js': [
       ["ansehen ? 'Auftrag abschicken' : 'Weiter zur 3D-Ansicht'", "ansehen ? 'In den Warenkorb' : 'Weiter zur 3D-Ansicht'"],
       ["const title = 'Auftrag wird abgeschickt';", "const title = 'Ihre Karte kommt in den Warenkorb';"],
-      ["const mf = await make3mfBytes(S, preview, (t, f) => busy(title, t, f));", 'const mf = null;'],
-      ["busy(title, 'Druckdatei wird erstellt …', 0.1, null);", "busy(title, 'Einen Moment …', 0.2, null);"],
+      ...ohneDatei("const { mf, mfName } = await projectFile(title, nummer);", "const mf = null, mfName = '';"),
       ['drucken: printLines(S.built.report, p),', 'drucken: [],'],
       ['showDone(info, png, pkg.name, toDesign);', 'await showDone(info, png, pkg.name, toDesign, S.size);'],
       ["'persp', 0xe7edf1)", "'persp', 0xdfe7eb)"],
@@ -61,8 +62,7 @@ export async function baueGestaltung(Q, { katalog }) {
     'topografie.js': [
       ["ansehen ? 'Auftrag abschicken' : 'Weiter zur 3D-Ansicht'", "ansehen ? 'In den Warenkorb' : 'Weiter zur 3D-Ansicht'"],
       ["const title = 'Auftrag wird abgeschickt';", "const title = 'Ihre Karte kommt in den Warenkorb';"],
-      ["const mf = await make3mfBytes(S, preview, (t, f) => busy(title, t, f));", 'const mf = null;'],
-      ["busy(title, 'Druckdatei wird erstellt …', 0.1, null);", "busy(title, 'Einen Moment …', 0.2, null);"],
+      ...ohneDatei("const { mf, mfName } = await projectFile(title, nummer);", "const mf = null, mfName = '';"),
       ['const drucken = printLines(S.built.report, p);', 'const drucken = [];'],
       ['showDone(info, png, pkg.name, toDesign);', 'await showDone(info, png, pkg.name, toDesign, S.size);'],
       ["'persp', 0xe7edf1)", "'persp', 0xdfe7eb)"],
@@ -90,9 +90,8 @@ export async function baueGestaltung(Q, { katalog }) {
       ...[1, 2].map(() => ["'mit LED-Teelichtern bis Ø 40 mm']", "'mit Platz für LED-Teelichter bis Ø 40 mm (nicht dabei)']"]),
       ["'mit LED-Teelichtern bis Ø 40 mm, Deckel in Weiß'", "'mit Platz für LED-Teelichter bis Ø 40 mm (nicht dabei), Deckel in Weiß'"],
       ["const title = 'Auftrag wird abgeschickt';", "const title = 'Ihr Leuchtbild kommt in den Warenkorb';"],
-      ["busy(title, 'Lithophanie in Druckauflösung berechnen …', 0.15, null);", "busy(title, 'Einen Moment …', 0.2, null);"],
-      ['const model = buildModel(p, finalPhoto(S), S.MF, { res: p.res, maxCells: 500000, holderCache: S.holderCache });', 'const model = S.model;'],
-      ['const mf = await makeProject(model, S.viewer, (t) => busy(title, t, 0.6));', 'const mf = null;'],
+      ...ohneDatei("const { p, model, mf, mfName } = await projectFile(title, nummer);", "const p = normalize({ ...S.p, name: nummer }), model = S.model, mf = null, mfName = '';"),
+      ["busy(title, 'Lithophanie in Druckauflösung berechnen …', 0.15, null);", "busy(title, 'Leuchtbild in Druckauflösung berechnen …', 0.15, null);"],
       ['drucken: druckZeilen(model),', 'drucken: [],'],
       ['showDone(info, png, pkg.name, toDesign);', 'await showDone(info, png, pkg.name, toDesign, S.size);'],
       ['Der Auftrag ließ sich nicht abschicken (${e.message || e}).', 'Das hat nicht geklappt (${e.message || e}). Bitte versuchen Sie es noch einmal.'],
@@ -244,7 +243,7 @@ export async function baueGestaltung(Q, { katalog }) {
   if (fs.existsSync(lic)) {
     const t = fs.readFileSync(lic, 'utf8'), i = t.indexOf('  Bibliothek / Schrift');
     if (i < 0) throw new Error('LIZENZEN.txt: Tabelle nicht gefunden');
-    fs.writeFileSync(path.join(ZIEL, 'dokumente/LIZENZEN.txt'), `${SHOP.name}: Lizenzen der eingebetteten Bibliotheken und Schriften\n${'='.repeat(78)}\n\nDie Gestaltungsseiten (gestalten/*.html) enthalten, verkleinert, die Bibliotheken und Schriften der folgenden Tabelle.\nDer Shop selbst nutzt dazu: qrcode-generator (MIT, Kazuhiko Arase; Vorschau des WLAN-Aufstellers) und die Schriften Archivo,\nFira Sans und Pacifico (SIL Open Font License 1.1, Texte im Ordner schriften/). „QR Code“ ist eine eingetragene Marke der\nDENSO WAVE INCORPORATED.\n\n${t.slice(i)}\n\n${'-'.repeat(78)}\nqrcode-generator\n${'-'.repeat(78)}\n${fs.existsSync(path.join(HIER, 'node_modules/qrcode-generator/LICENSE')) ? fs.readFileSync(path.join(HIER, 'node_modules/qrcode-generator/LICENSE'), 'utf8') : MIT_QR}\n`);
+    fs.writeFileSync(path.join(ZIEL, 'dokumente/LIZENZEN.txt'), `${SHOP.name}: Lizenzen der eingebetteten Bibliotheken und Schriften\n${'='.repeat(78)}\n\nDie Gestaltungsseiten (gestalten/*.html) enthalten, verkleinert, die Bibliotheken und Schriften der folgenden Tabelle.\nDer Shop selbst nutzt dazu: qrcode-generator (MIT, Kazuhiko Arase; Vorschau des WLAN-Aufstellers) und die Schriften Archivo,\nFira Sans und Pacifico (SIL Open Font License 1.1, Texte im Ordner schriften/). „QR Code“ ist eine eingetragene Marke der\nDENSO WAVE INCORPORATED.\n${DEMO && DEMO.druckdateien ? 'In der Demo kommt die Software dazu, die Projektdateien zum Drucken rechnet. Ihre Lizenzen stehen in druck/LIZENZEN.txt.\n' : ''}\n${t.slice(i)}\n\n${'-'.repeat(78)}\nqrcode-generator\n${'-'.repeat(78)}\n${fs.existsSync(path.join(HIER, 'node_modules/qrcode-generator/LICENSE')) ? fs.readFileSync(path.join(HIER, 'node_modules/qrcode-generator/LICENSE'), 'utf8') : MIT_QR}\n`);
   } else console.log(`LIZENZEN.txt nicht erneuert: ${lic} fehlt`);
 }
 const MIT_QR = `MIT License

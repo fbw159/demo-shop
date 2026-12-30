@@ -1,6 +1,7 @@
 // Runde Lampe: eigener Artikel, entsteht aber auf der Gestaltungsseite des Leuchtbilds. Vorwahl, Preise, Warenkorb, ändern, Wechsel zum flachen Bild und zurück
 import path from 'node:path';
 import { DATEIEN } from './browser.mjs';
+import { projektdatei } from './druckdateien.mjs';
 
 export default async function pruefe({ ok, seite }) {
   const foto = path.join(DATEIEN, 'foto.jpg');
@@ -13,7 +14,7 @@ export default async function pruefe({ ok, seite }) {
     ok(n('Sockel mit Platz für LED-Teelichter, sie sind nicht dabei'), /nicht dabei/.test(await p.textContent('#halter .opt[data-v="lampensockel"]')));
     const liste = []; for (const g of ['S', 'M', 'L']) { await p.click(`#groessen .opt[data-v="${g}"]`); await p.waitForTimeout(700); liste.push(await betrag()); } ok(n('Preise wie auf der Produktseite'), [liste, liste.length], [preise, 3]);
     await p.setInputFiles('#datei', foto); await p.waitForTimeout(3500); await p.click('#groessen .opt[data-v="M"]'); await p.waitForTimeout(2500);
-    await p.click('#btn-weiter'); await p.waitForTimeout(3000); await p.bild('2_ansehen'); ok(n('Übersicht nennt Lampe, Sockel, Deckel und was fehlt'), await p.evaluate(() => { const t = document.querySelector('#zusammenfassung').textContent; return [/FormLampe/.test(t), /Lampensockel in Schwarz, Deckel in Weiß/.test(t), /Nicht dabeiLED-Teelichter/.test(t)]; }), [true, true, true]);
+    await p.click('#btn-weiter'); await p.waitForTimeout(3000); await p.bild('2_ansehen'); await projektdatei(p, ok, n, /^Lithophanie\.3mf$/); ok(n('Übersicht nennt Lampe, Sockel, Deckel und was fehlt'), await p.evaluate(() => { const t = document.querySelector('#zusammenfassung').textContent; return [/FormLampe/.test(t), /Lampensockel in Schwarz, Deckel in Weiß/.test(t), /Nicht dabeiLED-Teelichter/.test(t)]; }), [true, true, true]);
     await p.check('#rechte'); await p.click('#btn-weiter'); await p.waitForSelector('#fertig[open]'); await p.waitForTimeout(400); await p.bild('3_fertig'); await p.click('text=Zum Warenkorb'); await p.waitForTimeout(700); await p.bild('4_korb');
     const posten = () => p.evaluate(() => window.HS.korb.liste().map((x) => { const i = window.HS.info(x); return [x.id, i.titel, i.cent, i.versand, i.dabei, i.material, i.fehlt.replace(/\u00a0/g, ' ')]; }));
     const lampe = ['LI-L', 'Runde Lampe aus Ihrem Foto', 3990, 'P', 'Bildzylinder, Lampensockel, weißer Deckel', 'PLA Basic in Jadeweiß, Lampensockel aus PLA Matte in Schwarz', 'LED-Teelichter (bis Ø 40 mm)'];

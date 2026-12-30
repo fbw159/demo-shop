@@ -780,3 +780,16 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
   .lesen { max-width: none; }
   .lesen h2, .lesen h3 { break-after: avoid; }
 }
+
+/* ------------------------------------------------------------------ Demo: fertige Projektdatei neben „In den Warenkorb“ (js/druckdatei.js) */
+.druck { margin: 16px 0 18px; padding: 14px; border: 1px dashed var(--tinte-3); border-radius: 4px; }
+.druck-stand { margin: 10px 0 0; color: var(--tinte-3); font-size: .94rem; line-height: 1.35; }
+.druck-stand:empty { display: none; }
+.druck-stand.schlecht { color: var(--rot); font-weight: 500; }
+.druck-dateien { margin: 6px 0 0; padding: 0; list-style: none; font-size: .94rem; }
+.druck-dateien li { padding: 4px 0; overflow-wrap: anywhere; }
+.druck-code { display: flex; gap: 10px; margin-top: 10px; }
+.druck-code .eingabe { min-width: 0; min-height: 42px; }
+.druck [aria-busy] { opacity: .55; cursor: progress; }
+.druck.klein { margin: 4px 0 0; padding: 0; border: 0; }
+.druck.klein .druck-stand { margin-top: 0; }

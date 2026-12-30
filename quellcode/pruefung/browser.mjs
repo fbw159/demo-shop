@@ -17,7 +17,7 @@ export function paket(...namen) {
   for (const n of namen) for (const o of [import.meta.url, '/opt/npm-tools/node_modules/x.js']) { try { return createRequire(o)(n); } catch { /* weiter suchen */ } }
   throw new Error(`Es fehlt ${namen[0]}. Einmalig: npm install --no-save playwright-core axe-core sharp`);
 }
-const ART = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8' };
+const ART = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', wasm: 'application/wasm', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8' };
 function server() {
   return new Promise((ja) => {
     const s = http.createServer((q, a) => {
@@ -53,6 +53,8 @@ export async function umgebung({ adresse, bilder } = {}) {
         p.geh = async (s, warte = 200) => { await p.goto(U + s); await p.waitForTimeout(warte); };
         p.bild = async (n, o = {}) => { if (bilder) await p.screenshot({ path: path.join(bilder, `${teil}_${n}_${b}.png`), ...o }); };
         p.fertig = () => c.close();
+        /** „Bestellung als ZIP speichern“, Rückgabe: Pfad der Datei. In der Demo ohne die fertigen Projektdateien, die prüft druckdateien.mjs. */
+        p.bestellZip = async () => { const o = p.locator('text=Ohne Druckdateien speichern'), [dl] = await Promise.all([p.waitForEvent('download'), (await o.count()) ? o.click() : p.click('text=Bestellung als ZIP speichern')]); return dl.path(); };
         return p;
       };
       return { ok, melde, seite, stand: () => ({ gut, fehler }) };

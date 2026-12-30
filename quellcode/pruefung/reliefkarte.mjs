@@ -1,6 +1,7 @@
 // Gestaltungsseite Reliefkarte: Gebiet suchen, Preise, mehrere Karten, eigene Strecke, 3D-Ansicht, Warenkorb, ändern. Höhen, Gewässer und Suche sind nachgebildet (stadtkarte.mjs, dienste).
 import { strFromU8, unzipSync } from 'fflate';
 import { dienste } from './stadtkarte.mjs';
+import { projektdatei, bestellung } from './druckdateien.mjs';
 
 const weg = (id, tags, pts) => ({ type: 'way', id, tags, nodes: pts.map((_, i) => id * 100 + i), geometry: pts.map(([lat, lon]) => ({ lat, lon })) });
 const see = Array.from({ length: 25 }, (_, i) => [47.458 + 0.006 * Math.sin((i % 24) * (Math.PI / 12)), 10.972 + 0.012 * Math.cos((i % 24) * (Math.PI / 12))]);
@@ -33,6 +34,7 @@ export default async function pruefe({ U, ok, seite }) {
     ok(n('eigene Strecke 5 € mehr, und so steht es an der Überschrift'), [Math.round((await betrag() - ohneStrecke) * 100), /\+.5,00.€/.test(await p.textContent('#s-strecke h2'))], [500, true]); const preis = await betrag();
     if (b < 700) ok(n('Knöpfe und Quellenangabe liegen nicht aufeinander'), await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), s = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom; return s(r('.leaflet-control-zoom'), r('.leaflet-control-attribution')); }), false);
     await p.click('#btn-weiter'); await p.waitForFunction(() => window.__kunde.S.phase === 'ansehen' && !window.__kunde.S.busy); await p.waitForTimeout(1500); await p.bild('3_ansehen');
+    await projektdatei(p, ok, n, /^Topografie_.*\.3mf$/);
     const blick = await p.evaluate(() => ({ knopf: document.querySelector('#btn-weiter').textContent, text: document.querySelector('#zusammenfassung').textContent, test: document.body.innerText.includes('Testbetrieb') || document.body.innerText.includes('abschicken'), regler: ['#s-relief', '#s-fels', '#s-wasser'].map((q) => !document.querySelector(q).hidden) }));
     ok(n('Übersicht: Strecke, Fels, Regler, kein Testbetrieb'), [blick.knopf, /Strecke.*Unsere Tour/.test(blick.text), /Grau \(Fels/.test(blick.text), blick.test, blick.regler], ['In den Warenkorb', true, true, false, [true, true, true]]);
     await p.fill('#wunsch', 'Bitte bis Mai'); await p.click('#btn-weiter'); await p.waitForSelector('#fertig[open]'); await p.waitForTimeout(400); await p.bild('4_fertig'); ok(n('liegt im Warenkorb'), await p.textContent('#fertig h2'), 'Im Warenkorb');
@@ -48,6 +50,6 @@ export default async function pruefe({ U, ok, seite }) {
     await p.click('#btn-gpx-weg'); await waehle({ halt: 'wand' }); await p.click('#btn-weiter'); await p.waitForFunction(() => window.__kunde.S.phase === 'ansehen' && !window.__kunde.S.busy); await p.waitForTimeout(600); await p.click('#btn-weiter'); await p.waitForSelector('#fertig[open]');
     ok(n('Änderung ersetzt das Stück'), [await p.textContent('#fertig h2'), await p.evaluate(() => window.HS.korb.liste().map((x) => [x.id, window.HS.info(x).cent, window.HS.info(x).dabei]))], ['Änderung übernommen', [['TO', Math.round(grund * 100), 'Karte']]]);
     ok(n('Karte, Suche und Höhen wurden geladen'), [zahl.karte > 0, zahl.suche > 0, zahl.kacheln > 0, zahl.gelaende > 0], [true, true, true, true]); ok(n('keine Verbindung zu anderen Servern'), zahl.andere, []);
-    await p.fertig();
+    await bestellung(p, ok, n, /^Druckdateien\/Artikel_1_TO-\d{6}-\w{4}_Topografie_.*\.3mf$/); await p.fertig();
   }
 }

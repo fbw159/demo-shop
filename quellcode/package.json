@@ -11,7 +11,10 @@
   "dependencies": {
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
+    "harfbuzzjs": "^1.6.4",
+    "manifold-3d": "^4.0.0",
     "marked": "18.4.4",
+    "pyodide": "^314.0.8",
     "qrcode-generator": "2.0.4"
   },
   "optionalDependencies": {

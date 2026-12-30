@@ -11,7 +11,7 @@ export default async function pruefe({ U, browser, ok }) {
   ok('alle Seiten sind für Suchmaschinen gesperrt', alle.filter((f) => !/<meta name="robots" content="noindex">/.test(lies(f))), []);
   const CODE = 'probe-1234', neu = async (mehr = {}) => {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-DE', ...mehr }), fehler = [];
-    await c.route('**/*', async (r) => { if (!r.request().url().startsWith(U)) return r.abort(); const a = await r.fetch(), t = a.headers()['content-type'] || ''; return /html/.test(t) ? r.fulfill({ response: a, body: (await a.text()).replaceAll(DEMO.zugang, pruefsumme(CODE)) }) : r.fulfill({ response: a }); });
+    await c.route('**/*', async (r) => { if (!r.request().url().startsWith(U)) return r.abort(); const a = await r.fetch().catch(() => null); if (!a) return undefined; /* Seite ist schon zu */ const t = a.headers()['content-type'] || ''; return /html/.test(t) ? r.fulfill({ response: a, body: (await a.text()).replaceAll(DEMO.zugang, pruefsumme(CODE)) }) : r.fulfill({ response: a }); });
     const p = await c.newPage(); p.on('pageerror', (e) => fehler.push(e.message)); p.setDefaultTimeout(20000);
     return { c, p, fehler, wo: () => { const u = new URL(p.url()); return u.pathname.slice(PFAD.length) + u.search + u.hash; } };
   };
