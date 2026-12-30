@@ -19,7 +19,7 @@ S = 0.01                                       # mm -> Blender-Einheiten
 FARBEN = {                                     # Farbwerte der Filamente (lib/palette.py)
     "Weiss": ("#FFFFFF", "matt"), "Marineblau": ("#0078BF", "matt"), "Schwarz": ("#000000", "matt"),
     "Gruen": ("#61C680", "matt"), "Rot": ("#DE4343", "matt"), "Grau": ("#9B9EA0", "matt"), "Beige": ("#E8DBB7", "matt"),
-    "Braun": ("#AE835B", "matt"), "Eisblau": ("#A3D8E1", "matt"), "Dunkelgruen": ("#68724D", "matt"),
+    "Dunkelbraun": ("#7D6556", "matt"), "Eisblau": ("#A3D8E1", "matt"), "Dunkelgruen": ("#68724D", "matt"),
     "Terrakotta": ("#B15533", "matt"), "Jadeweiss": ("#FFFFFF", "basic"), "RotBasic": ("#C12E1F", "basic"),
     "Kobaltblau": ("#0056B8", "basic"), "Nachtblau": ("#0A2989", "basic"), "Tuerkis": ("#00B1B7", "basic"),
     "Magenta": ("#EC008C", "basic"), "Sonnengelb": ("#FEC600", "basic"), "Bambusgruen": ("#00AE42", "basic"),

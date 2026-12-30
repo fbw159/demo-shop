@@ -308,7 +308,7 @@ def ld_1():
 
 
 # ---------------------------------------------------------------- Farbkarten der Filamente
-CHIPS = ["Weiss", "Jadeweiss", "Grau", "Schwarz", "Beige", "Braun", "Terrakotta", "Rot", "RotBasic", "Magenta", "Sonnengelb", "Gruen", "Bambusgruen",
+CHIPS = ["Weiss", "Jadeweiss", "Grau", "Schwarz", "Beige", "Dunkelbraun", "Terrakotta", "Rot", "RotBasic", "Magenta", "Sonnengelb", "Gruen", "Bambusgruen",
          "Dunkelgruen", "Eisblau", "Tuerkis", "Marineblau", "Kobaltblau", "Nachtblau"]
 
 

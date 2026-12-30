@@ -100,9 +100,9 @@ export const PRODUKTE = [
     id: 'M06', slug: 'handyhalter-liegestuhl', titel: 'Handyhalter „Liegestuhl“', kurz: 'Hochkant oder quer', gruppen: ['kueste', 'zuhause'], art: 'katalog', cent: 1490, v: 'M',
     text: ['Das Handy macht Pause, hochkant oder quer. Es liegt auf dem gestreiften Tuch und steht unten auf einer Leiste.', 'Rahmen und Tuch halten mit vier gedruckten Dübeln zusammen, ohne Kleber. Der Liegestuhl kommt fertig zusammengesteckt.'],
     punkte: ['Für Geräte bis 12 mm Dicke, mit Hülle', 'Laden: quer bleibt der Anschluss frei, hochkant geht es nur mit seitlichem Stecker', 'Fertig zusammengesteckt', 'Auflage 62 Grad geneigt'],
-    masse: '119 × 97 × 126 mm (Tiefe × Breite × Höhe)', material: 'PLA Matte in Marineblau, Weiß und Braun', dabei: 'Tuch, zwei Rahmen, vier Dübel, fertig zusammengesteckt', nichtDabei: 'Handy, Ladekabel',
+    masse: '119 × 97 × 126 mm (Tiefe × Breite × Höhe)', material: 'PLA Matte in Marineblau, Weiß und Dunkelbraun', dabei: 'Tuch, zwei Rahmen, vier Dübel, fertig zusammengesteckt', nichtDabei: 'Handy, Ladekabel',
     sicherheit: `Für Geräte bis 12 mm Dicke. Nicht im Auto verwenden. ${STANDARD}`, ersatz: 'Dübel', suche: 'handyhalter liegestuhl strand handy ständer smartphone handyhalterung handyständer halterung strandstuhl',
-    bilder: [{ datei: 'm06_3', ton: 's', alt: 'Liegestuhl in Blau und Weiß, darauf ein Handy im Querformat' }, { datei: 'm06_2', ton: 'n', alt: 'Der leere Liegestuhl mit gestreiftem Tuch und braunem Rahmen' }, { datei: 'm06_1', ton: 'e', alt: 'Liegestuhl mit einem Handy im Hochformat' }],
+    bilder: [{ datei: 'm06_3', ton: 's', alt: 'Liegestuhl in Blau und Weiß, darauf ein Handy im Querformat' }, { datei: 'm06_2', ton: 'n', alt: 'Der leere Liegestuhl mit gestreiftem Tuch und dunkelbraunem Rahmen' }, { datei: 'm06_1', ton: 'e', alt: 'Liegestuhl mit einem Handy im Hochformat' }],
   },
   {
     id: 'M08', slug: 'schraubdose-kompassrose', titel: 'Schraubdose mit Kompassrose', kurz: 'Drei Größen, passen ineinander', auch: ['M24', 'Mit anderem Motiv, eigenem Text und Farben nach Wahl'], gruppen: ['kueste', 'zuhause'], art: 'katalog', cent: 990, v: 'W',
@@ -399,7 +399,7 @@ export const NICHT_WIDERRUFBAR = 'Dieses Produkt wird nach Ihren persönlichen V
 
 // Filamente für den Lohndruck (A_Allgemein/Filamente_Standardpalette.xlsx)
 export const FARBEN = [
-  ['Weiß', '#FFFFFF', 'Matte'], ['Jadeweiß', '#F7F8F5', 'Basic'], ['Grau', '#9B9EA0', 'Matte'], ['Schwarz', '#1E1F21', 'Matte'], ['Beige', '#E8DBB7', 'Matte'], ['Braun', '#AE835B', 'Matte'],
+  ['Weiß', '#FFFFFF', 'Matte'], ['Jadeweiß', '#F7F8F5', 'Basic'], ['Grau', '#9B9EA0', 'Matte'], ['Schwarz', '#1E1F21', 'Matte'], ['Beige', '#E8DBB7', 'Matte'], ['Dunkelbraun', '#7D6556', 'Matte'],
   ['Rot', '#DE4343', 'Matte'], ['Rot, kräftig', '#C12E1F', 'Basic'], ['Magenta', '#EC008C', 'Basic'], ['Sonnenblumen-Gelb', '#FEC600', 'Basic'], ['Grün', '#61C680', 'Matte'], ['Bambusgrün', '#00AE42', 'Basic'],
   ['Eisblau', '#A3D8E1', 'Matte'], ['Türkis', '#00B1B7', 'Basic'], ['Marineblau', '#0078BF', 'Matte'], ['Kobaltblau', '#0056B8', 'Basic'], ['Nachtblau', '#0A2989', 'Basic'],
 ];
