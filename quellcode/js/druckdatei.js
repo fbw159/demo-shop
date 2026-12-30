@@ -1,27 +1,19 @@
 /* Fertige Projektdateien für Bambu Studio zu allem, was sich selbst gestalten lässt. Nur in der Demo (shop.json, demo.druckdateien): So lässt sich jedes
    Stück gleich drucken, und in der Bestellung liegt es fertig dabei. Karten und Leuchtbilder rechnen ihre Datei auf der Gestaltungsseite aus
-   (gestalten/auftrag.js), alles mit Wunschtext oder eigener Auswahl baut druck/arbeiter.js aus denselben Skripten wie in der Werkstatt.
-   Diese Skripte liegen verschlüsselt auf der Seite. Der Werkstatt-Code dazu kommt einmal je Browser, aus dem Link (…#werkstatt=<Code>) oder von Hand. */
+   (gestalten/auftrag.js), alles mit Wunschtext oder eigener Auswahl baut druck/arbeiter.js aus denselben Skripten wie in der Werkstatt. */
 import { auftrag as trikotAuftrag } from './trikot-text.js';
 import { auftrag as plattenAuftrag } from './platten-text.js';
 import { auftrag as auswahlAuftrag } from './auswahl-text.js';
 
-const TEXTE = { trikots: trikotAuftrag, schallplatten: plattenAuftrag, auswahl: auswahlAuftrag }, CODE = 'shop.werkstatt.v1';
+const TEXTE = { trikots: trikotAuftrag, schallplatten: plattenAuftrag, auswahl: auswahlAuftrag };
 
-export function druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) {
+export function druckerei({ S, W, K, h, dateien, herunterladen }) {
   const V = S.druck;                                       // Fassung der Druckprogramme: Kommt eine neue, zählen gemerkte Dateien nicht mehr
   /** Prüfzahl über einen Text, 53 Bit (cyrb53). */
   const zahl = (t) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
   /** Gibt es zu dieser Position eine Projektdatei? Fertige Artikel ohne eigene Angaben liegen als Datei in der Werkstatt. */
   const kann = (p) => Boolean(p && K[p.id] && (K[p.id].groessen ? p.s && p.s.druck : K[p.id].vorschau));
   const schluessel = (p) => (p.s ? `druck:${p.s.auftrag}` : `druck:${V}:${zahl(JSON.stringify([p.id, p.v || '', Object.entries(p.f || {}).sort()]))}`);
-
-  // ---------------------------------------------------------------- Werkstatt-Code: Mit ihm sind die Druckprogramme verschlüsselt
-  let imTab = '';                                          // falls der Browser nichts speichert
-  const code = {
-    lies() { try { return localStorage.getItem(CODE) || imTab; } catch { return imTab; } },
-    merke(c) { imTab = c; try { if (c) localStorage.setItem(CODE, c); else localStorage.removeItem(CODE); } catch { /* Speicher gesperrt */ } },
-  };
 
   // ---------------------------------------------------------------- Rechnen im eigenen Faden
   let arbeiter = null, nr = 0;
@@ -34,13 +26,11 @@ export function druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) {
         if (!o) return;
         if (d.stand) { o.sag(d.stand); return; }
         offen.delete(d.nr);
-        if (d.fehler) o.nein(Object.assign(new Error(d.fehler), { zugang: d.zugang })); else o.ja(d);
+        if (d.fehler) o.nein(new Error(d.fehler)); else o.ja(d);
       };
       arbeiter.onerror = (e) => { e.preventDefault(); arbeiter.terminate(); arbeiter = null; for (const o of offen.values()) o.nein(new Error('Das Druckprogramm ließ sich nicht laden. Bitte laden Sie die Seite neu.')); offen.clear(); };
     }
-    const c = code.lies();
-    if (!c) return Promise.reject(Object.assign(new Error('Werkstatt-Code fehlt'), { zugang: true }));
-    return new Promise((ja, nein) => { const n = ++nr; offen.set(n, { ja, nein, sag }); arbeiter.postMessage({ nr: n, auftrag, code: c }); });
+    return new Promise((ja, nein) => { const n = ++nr; offen.set(n, { ja, nein, sag }); arbeiter.postMessage({ nr: n, auftrag }); });
   }
   /** Eingaben so, wie sie sonst auf dem Arbeitszettel stehen (druck/druck.py). */
   const auftrag = (p) => { const a = K[p.id], art = a.vorschau, t = TEXTE[art]; return t ? { art, v: p.v || '', text: t(p.f || {}, p.v, 'Demo', a.motive) } : { art, v: p.v || '', f: p.f || {} }; };
@@ -71,21 +61,10 @@ export function druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) {
     let links = [], laeuft = false;
     const leeren = () => { for (const u of links) URL.revokeObjectURL(u); links = []; liste.replaceChildren(); liste.hidden = true; };
     const sage = (t, schlecht = false) => { stand.textContent = t; stand.classList.toggle('schlecht', schlecht); };
-    /** Der Code ist zum Entschlüsseln nötig. Wer schon früher in der Demo war, gibt ihn hier einmal ein. */
-    function frage(falsch) {
-      const e = h('input.eingabe', { type: 'text', maxlength: 60, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-label': 'Werkstatt-Code', placeholder: 'Werkstatt-Code' });
-      const f = h('form.druck-code', null, e, h('button.knopf.klein', { type: 'submit' }, 'Weiter'));
-      f.addEventListener('submit', (x) => { x.preventDefault(); x.stopPropagation(); const c = e.value.trim(); if (!c) { e.focus(); return; } code.merke(c); f.remove(); los(); });
-      sage(falsch ? 'Der Werkstatt-Code stimmt nicht.' : 'Dafür braucht dieser Browser einmal den Werkstatt-Code. Er merkt ihn sich.', falsch);
-      const ort = box.closest('form') ? h('div.druck-code', null, ...f.childNodes) : f;          // im Kaufformular geht kein zweites Formular
-      if (ort !== f) { const w = () => { const c = e.value.trim(); if (!c) { e.focus(); return; } code.merke(c); ort.remove(); los(); }; ort.querySelector('button').type = 'button'; ort.querySelector('button').addEventListener('click', w); e.addEventListener('keydown', (x) => { if (x.key === 'Enter') { x.preventDefault(); w(); } }); }
-      stand.after(ort); e.focus();
-    }
     async function los() {
       if (laeuft) return;
       laeuft = true; b.setAttribute('aria-busy', 'true'); leeren();
-      for (const x of box.querySelectorAll('.druck-code')) x.remove();
-      const hatte = Boolean(code.lies()), t0 = Date.now(); let text = 'Einen Moment …';
+      const t0 = Date.now(); let text = 'Einen Moment …';
       const zeige = () => { const s = Math.round((Date.now() - t0) / 1000); sage(s > 2 ? `${text} (${s} s)` : text); }, uhr = setInterval(zeige, 500);
       try {
         const l = await gib((t) => { text = t; zeige(); });
@@ -98,7 +77,7 @@ export function druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) {
         for (const [i, x] of l.entries()) { if (i) await new Promise((r) => setTimeout(r, 700)); herunterladen(x.blob, x.name); }
       } catch (e) {
         clearInterval(uhr);
-        if (e.zugang) frage(hatte); else { console.error(e); sage(`Das hat nicht geklappt: ${e.message}`, true); }
+        console.error(e); sage(`Das hat nicht geklappt: ${e.message}`, true);
       } finally { clearInterval(uhr); laeuft = false; b.removeAttribute('aria-busy'); }
     }
     b.addEventListener('click', los);
@@ -106,18 +85,6 @@ export function druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) {
     box.neu = () => { if (!laeuft && !liste.hidden) { leeren(); sage(hinweis); } };
     return box;
   }
-  /** Link mit Werkstatt-Code: merken, aus der Adresse nehmen, gleich ausprobieren und sagen, ob er stimmt. */
-  function ausLink() {
-    const m = /[#&]werkstatt=([^&]+)/.exec(location.hash);
-    if (!m) return;
-    const alt = code.lies(), sag = h('p', null, 'Der Werkstatt-Code wird geprüft …'), box = h('div.huelle', null, h('div.meldung', { role: 'status', style: 'margin: 20px 0' }, sag));
-    history.replaceState(history.state, '', location.pathname + location.search);
-    code.merke(m[1]); document.querySelector('main').before(box);
-    const fertig = (art, ...text) => { box.firstChild.classList.add(art); fuelle(sag, ...text); };
-    baue(null, () => {}).then(() => fertig('gut', h('strong', null, 'Werkstatt-Code gemerkt. '), 'In diesem Browser gibt es jetzt zu allem, was sich selbst gestalten lässt, die fertige Projektdatei: neben „In den Warenkorb“, im Warenkorb und in der Bestellung.'))
-      .catch((e) => { code.merke(alt); fertig('schlecht', e.zugang ? 'Der Werkstatt-Code in diesem Link stimmt nicht.' : `Der Werkstatt-Code ließ sich nicht prüfen: ${e.message}`); });
-  }
-  ausLink();
   /** Kasten zu einer Position im Warenkorb oder in der Bestellung; null, wenn es zu ihr keine Datei gibt. */
   const zu = (p, wie) => (kann(p) ? kasten((sag) => hole(p, sag), wie) : null);
   /** Alles, was zu diesen Positionen im Browser liegen bleiben soll. */

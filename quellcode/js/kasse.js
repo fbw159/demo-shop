@@ -205,7 +205,7 @@ async function paket(sag) {
       const fertig = await druck.hole(p, (t) => sag(vor + t));
       for (const { name, blob } of fertig) drin.push([`Druckdateien/Artikel_${nr}_${name}`, new Uint8Array(await blob.arrayBuffer())]);
       for (const t of fertig.hinweise || []) ansehen.push(`Artikel ${nr}, ${info(p).titel}: ${t}`);
-    } catch (e) { if (e.zugang) throw e; console.error(e); offen.push(`Artikel ${nr}, ${info(p).titel}: ${e.message}`); }
+    } catch (e) { console.error(e); offen.push(`Artikel ${nr}, ${info(p).titel}: ${e.message}`); }
   }
   if (offen.length) drin.push(['Druckdateien/FEHLT.txt', `Zu diesen Artikeln ließ sich keine Projektdatei rechnen. Was zu tun ist, steht in arbeitszettel.txt.\r\n\r\n${offen.join('\r\n')}\r\n`]);
   if (ansehen.length) drin.push(['Druckdateien/VOR_DEM_DRUCK_ANSEHEN.txt', `${ansehen.join('\r\n')}\r\n`]);

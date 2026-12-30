@@ -788,8 +788,6 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
 .druck-stand.schlecht { color: var(--rot); font-weight: 500; }
 .druck-dateien { margin: 6px 0 0; padding: 0; list-style: none; font-size: .94rem; }
 .druck-dateien li { padding: 4px 0; overflow-wrap: anywhere; }
-.druck-code { display: flex; gap: 10px; margin-top: 10px; }
-.druck-code .eingabe { min-width: 0; min-height: 42px; }
 .druck [aria-busy] { opacity: .55; cursor: progress; }
 .druck.klein { margin: 4px 0 0; padding: 0; border: 0; }
 .druck.klein .druck-stand { margin-top: 0; }

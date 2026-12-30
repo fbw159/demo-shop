@@ -243,7 +243,7 @@ function herunterladen(blob, name) {
 }
 
 /** Fertige Projektdateien, nur in der Demo; sonst null. */
-const druck = S.druck ? druckerei({ S, W, K, h, fuelle, dateien, herunterladen }) : null;
+const druck = S.druck ? druckerei({ S, W, K, h, dateien, herunterladen }) : null;
 
 /** Einfaches ZIP ohne Kompression: teile = [[name, Uint8Array|string]]. */
 function zip(teile) {

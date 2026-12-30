@@ -1,4 +1,4 @@
-// Druckwerkstatt der Demo in die Seite legen: Ordner druck/ mit dem Arbeiter, Python (Pyodide), der Geometrie, der Schrift und den verschlüsselten Modellprogrammen.
+// Druckwerkstatt der Demo in die Seite legen: Ordner druck/ mit dem Arbeiter, Python (Pyodide), der Geometrie, der Schrift und den Modellprogrammen.
 // Geladen wird das alles erst, wenn jemand auf „Projektdatei zum Drucken laden“ klickt. Rückgabe: Kennung der Fassung, sie hängt an allen Adressen.
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
@@ -16,8 +16,8 @@ export function quellenStand() {
 
 export async function baueDruck() {
   const nm = (...p) => path.join(HIER, 'node_modules', ...p);
-  if (!fs.existsSync(hier('programme.bin'))) throw new Error('druck/programme.bin fehlt: node druck/packen.mjs <Ordner mit B_Modelle> <Werkstatt-Code>, oder in shop.json "druckdateien" auf false setzen');
-  if (!fs.existsSync(hier('programme.stand')) || fs.readFileSync(hier('programme.stand'), 'utf8').trim() !== quellenStand()) console.error('Achtung: druck/druck.py oder druck/ersatz/ hat sich geändert, programme.bin ist noch die alte Fassung. Neu packen: node druck/packen.mjs <Ordner mit B_Modelle> <Werkstatt-Code>');
+  if (!fs.existsSync(hier('programme.bin'))) throw new Error('druck/programme.bin fehlt: node druck/packen.mjs <Ordner mit B_Modelle>, oder in shop.json "druckdateien" auf false setzen');
+  if (!fs.existsSync(hier('programme.stand')) || fs.readFileSync(hier('programme.stand'), 'utf8').trim() !== quellenStand()) console.error('Achtung: druck/druck.py oder druck/ersatz/ hat sich geändert, programme.bin ist noch die alte Fassung. Neu packen: node druck/packen.mjs <Ordner mit B_Modelle>');
   const js = (await esbuild.build({ entryPoints: [hier('arbeiter.js')], bundle: true, format: 'esm', platform: 'browser', target: ['es2022', 'safari16'], minify: true, legalComments: 'none', logLevel: 'warning', write: false, external: ['node:*', 'module', 'fs', 'path', 'crypto', 'url', 'worker_threads'] })).outputFiles[0].contents;
   const dateien = {
     'LIZENZEN.txt': fs.readFileSync(hier('LIZENZEN.txt')), 'arbeiter.js': js, 'programme.bin': fs.readFileSync(hier('programme.bin')), 'numpy.zip': fs.readFileSync(hier('numpy.zip')),

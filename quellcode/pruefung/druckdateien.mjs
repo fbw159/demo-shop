@@ -1,10 +1,8 @@
 // Demo: fertige Projektdateien. Knopf neben „In den Warenkorb“, im Warenkorb und in der Bestellung.
-// Rechnen lässt sich nur mit dem Werkstatt-Code, er steht nicht im Repository: WERKSTATT_CODE=<Code> node pruefung/alles.mjs druckdateien   (ohne ihn werden nur Knöpfe und Meldungen geprüft)
 import fs from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
 import { DEMO } from '../vorlage.mjs';
 
-const CODE = process.env.WERKSTATT_CODE || '';
 // Seite, Eingaben, erwartete Dateien; Artikel mit Vorgaben brauchen keine Eingabe
 export const PROBEN = [
   ['wlan-aufsteller', { ssid: 'Strandkorb-Gast', passwort: 'Moin-Ostsee-2027', titel: 'GÄSTE-WLAN' }, ['WLAN_QR_Aufsteller_Strandkorb-Gast.3mf']],
@@ -33,7 +31,7 @@ export async function projektdatei(p, ok, n, name) {
   ok(n('Projektdatei: Name, Teile und Platten'), [name.test(d.suggestedFilename()), x.gut, x.teile > 0, x.platten > 0], [true, true, true, true]);
 }
 
-/** Bestellen, was im Warenkorb liegt: Die Projektdatei von der Gestaltungsseite ist im ZIP, ohne dass jemand nach dem Werkstatt-Code fragt. */
+/** Bestellen, was im Warenkorb liegt: Die Projektdatei von der Gestaltungsseite ist im ZIP. */
 export async function bestellung(p, ok, n, name) {
   if (!(DEMO && DEMO.druckdateien)) return;
   await p.geh('kasse.html', 500); for (const [k, t] of Object.entries({ name: 'Lena Probe', strasse: 'Beispielweg 1', plz: '18055', ort: 'Rostock', email: 'lena@example.org' })) await p.fill(`#${k}`, t);
@@ -46,23 +44,18 @@ export async function bestellung(p, ok, n, name) {
 export default async function pruefe({ ok, seite }) {
   if (!(DEMO && DEMO.druckdateien)) { const p = await seite(); await p.geh('produkt/namensschild-tisch.html', 500); ok('ausgeschaltet: kein Knopf, kein Ordner druck', [await p.locator('.druck').count(), await p.evaluate(() => window.HS.druck)], [0, null]); await p.fertig(); return; }
   const stand = (p) => p.textContent('.druck-stand'), fehler = (p) => p.$$eval('.fehler', (l) => l.map((x) => x.textContent));
-  const fertig = async (p, wo = '.druck') => { await p.waitForFunction((w) => /fertig und|sind fertig|geklappt|Bitte ansehen|einmal den Werkstatt-Code|Code stimmt/.test(document.querySelector(`${w} .druck-stand`).textContent), wo, { timeout: 240000 }); return p.textContent(`${wo} .druck-stand`); };
+  const fertig = async (p, wo = '.druck') => { await p.waitForFunction((w) => /fertig und|sind fertig|geklappt|Bitte ansehen/.test(document.querySelector(`${w} .druck-stand`).textContent), wo, { timeout: 240000 }); return p.textContent(`${wo} .druck-stand`); };
 
-  // ---------------------------------------------------------------- Knöpfe, Meldungen, Code
+  // ---------------------------------------------------------------- Knöpfe und Meldungen
   const p = await seite(1366, 900);
   await p.geh('produkt/leuchtturm-hafenlicht.html', 400); ok('fertige Artikel: kein Knopf', await p.locator('.druck').count(), 0);
   await p.geh('produkt/namensschild-tisch.html', 500); ok('mit Wunschtext: Knopf unter „In den Warenkorb“', await p.textContent('.kaufreihe + .druck button'), 'Projektdatei zum Drucken laden');
   await p.click('.druck button'); ok('fehlt eine Angabe, steht die Meldung am Feld', [await fehler(p), /^Nur in der Demo/.test(await stand(p))], [['Bitte tragen Sie einen Namen ein.'], true]);
-  await p.fill('[data-feld=name]', 'Jörg Müller'); await p.click('.druck button'); ok('ohne gemerkten Code wird einmal gefragt', [await fertig(p), await p.locator('.druck-code input').count()], ['Dafür braucht dieser Browser einmal den Werkstatt-Code. Er merkt ihn sich.', 1]);
-  await p.fill('.druck-code input', 'ganz-falsch'); await p.click('.druck-code button'); await p.waitForFunction(() => /stimmt nicht/.test(document.querySelector('.druck-stand').textContent)); ok('falscher Code', [await stand(p), await p.locator('.druck-code').count()], ['Der Werkstatt-Code stimmt nicht.', 1]);
-  await p.bild('code'); await p.fertig();
-  const meldung = (s) => s.waitForFunction(() => /gemerkt|stimmt nicht|nicht prüfen/.test((document.querySelector('main').previousElementSibling || {}).textContent || ''), null, { timeout: 60000 }).then(() => s.evaluate(() => document.querySelector('main').previousElementSibling.textContent));
-  { const s = await seite(390, 844); await s.geh('index.html#werkstatt=ganz-falsch', 300); ok('Link mit falschem Werkstatt-Code: Hinweis, nichts gemerkt, Code aus der Adresse', [await meldung(s), await s.evaluate(() => [localStorage.getItem('shop.werkstatt.v1'), location.hash])], ['Der Werkstatt-Code in diesem Link stimmt nicht.', [null, '']]); await s.fertig(); }
+  await p.fertig();
   const m = await seite(390, 844); await m.geh('produkt/herzschale-initialen.html', 500); ok('Handy: nichts läuft über den Rand', await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true); await m.locator('.druck').scrollIntoViewIfNeeded(); await m.bild('handy'); await m.fertig();
-  if (!CODE) { console.log('  Hinweis: ohne WERKSTATT_CODE wurde nicht gerechnet'); return; }
 
   // ---------------------------------------------------------------- alle Artikel rechnen
-  const q = await seite(1366, 900); await q.geh(`index.html#werkstatt=${CODE}`, 300); ok('Link mit Werkstatt-Code: gemerkt, aus der Adresse verschwunden', [/^Werkstatt-Code gemerkt\./.test(await meldung(q)), await q.evaluate(() => [localStorage.getItem('shop.werkstatt.v1') !== null, location.hash])], [true, [true, '']]); await q.bild('werkstatt');
+  const q = await seite(1366, 900);
   const geladen = []; q.on('download', async (d) => { geladen.push([d.suggestedFilename(), await d.path()]); });
   for (const [slug, felder, soll, vorher] of PROBEN.filter((x) => !process.env.NUR || process.env.NUR.split(',').some((n) => x[0].includes(n)))) {
     await q.geh(`produkt/${slug}.html`, 700); geladen.length = 0;
