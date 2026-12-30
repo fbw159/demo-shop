@@ -13,6 +13,12 @@
 /* Schriften der Produkte, nur für die Vorschau mit eigenem Namen */
 @font-face { font-family: "Pacifico"; src: url("../schriften/pacifico.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Fira Schild"; src: url("../schriften/fira-800.woff2") format("woff2"); font-weight: 800; font-display: block; }
+/* Schriften der Lesezeichen, für den Druck verändert (B_Modelle/_generator/schriften_lesezeichen.py). Der Browser lädt sie nur dort, wo sie zu sehen sind. */
+@font-face { font-family: "Lesezeichen rund"; src: url("../schriften/lesezeichen-rund.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lesezeichen klassisch"; src: url("../schriften/lesezeichen-klassisch.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lesezeichen hand"; src: url("../schriften/lesezeichen-hand.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lesezeichen schreib"; src: url("../schriften/lesezeichen-schreib.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lesezeichen comic"; src: url("../schriften/lesezeichen-comic.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --nebel: #dfe7eb;
@@ -125,6 +131,14 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
 .wahl input:checked + span { border-color: var(--blau); box-shadow: inset 0 0 0 1.5px var(--blau); background: var(--blau-t); color: var(--blau); }
 .wahl input:checked + span small { color: var(--blau); }
 .wahl input:focus-visible + span { outline: 3px solid var(--blau); outline-offset: 3px; }
+/* Schriftwahl der Lesezeichen: jeder Name steht in seiner Schrift */
+.wahl [class^="schrift-"] { align-items: center; padding-inline: 8px; font-weight: 400; font-size: 1.2rem; line-height: 1.2; white-space: nowrap; }
+.wahl .schrift-block { font: 800 1rem/1.2 "Fira Schild", var(--text); letter-spacing: .05em; text-transform: uppercase; }
+.wahl .schrift-rund { font-family: "Lesezeichen rund", var(--text); }
+.wahl .schrift-klassisch { font-family: "Lesezeichen klassisch", var(--text); }
+.wahl .schrift-hand { font-family: "Lesezeichen hand", var(--text); }
+.wahl .schrift-schreib { font-family: "Lesezeichen schreib", var(--text); }
+.wahl .schrift-comic { font-family: "Lesezeichen comic", var(--text); font-size: 1.35rem; text-transform: uppercase; }
 
 .menge { display: inline-grid; grid-template-columns: 46px 52px 46px; border: 1.5px solid #78899a; border-radius: 4px; background: #fff; }
 .menge button { height: 48px; border: 0; background: none; display: grid; place-items: center; }

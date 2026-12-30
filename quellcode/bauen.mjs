@@ -39,7 +39,7 @@ for (const p of PRODUKTE) {
   katalog[p.id] = {
     id: p.id, slug: p.slug, titel: p.titel, untertitel: p.untertitel, art: p.art, cent: p.cent, v: p.v, bild: kurz(p.bilder[0]), masse: fest(p.masse), material: p.material, dabei: p.dabei, fehlt: p.fehlt && fest(p.fehlt),
     haken: p.haken, vorschau: p.vorschau, vergleich: p.bilder.filter((b) => b.vergleich).map((b) => b.datei),
-    ohne: p.ohne, felder: p.felder && p.felder.map(({ id, name, max, muster, pflicht, wahl, vor, wert, leer, roh, wenn, zu, zahl, kurz: k }) => ({ id, name, max, muster, pflicht, wahl: wahl && wahl.map((w) => w.slice(0, 2)), vor, wert, leer, roh, wenn, zu, zahl, kurz: k })),
+    ohne: p.ohne, felder: p.felder && p.felder.map(({ id, name, max, muster, pflicht, wahl, vor, wert, leer, roh, wenn, mit, zu, zahl, kurz: k }) => ({ id, name, max, muster, pflicht, wahl: wahl && wahl.map((w) => w.slice(0, 2)), vor, wert, leer, roh, wenn, mit, zu, zahl, kurz: k })),
     beispiel: p.beispiel, programm: p.programm, motive: p.vorschau === 'auswahl' ? JSON.parse(lies('daten/auslage.json')).auswahl.namen : undefined,
     variante: p.varianten && p.varianten.name, ablage: p.vorschau ? undefined : Object.fromEntries((p.varianten ? p.varianten.liste : [p]).filter((v) => ABLAGE[v.id]).map((v) => [v.id, ABLAGE[v.id]])),
     varianten: p.varianten && p.varianten.liste.map((v) => ({ id: v.id, name: v.name, sub: v.sub && fest(v.sub), cent: v.cent, v: v.v, masse: fest(v.masse), dabei: v.dabei, nichtDabei: v.nichtDabei && fest(v.nichtDabei), fehlt: v.fehlt && fest(v.fehlt), titel: v.titel, bild: kurz(p.bilder.find((b) => b.datei === v.bild) || p.bilder[0]) })),

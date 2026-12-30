@@ -139,7 +139,7 @@ def herzschale(v, f):
 
 def lesezeichen(v, f):
     familie("modelle")
-    return lauf("m18_lesezeichen", "--namen", *[f.get(f"n{i}", "") for i in range(5)], "--ordner", ORDNER)
+    return lauf("m18_lesezeichen", "--namen", *[f.get(f"n{i}", "") for i in range(5)], "--schrift", f.get("schrift") or "block", "--ordner", ORDNER)
 
 
 def kartenbox(v, f):

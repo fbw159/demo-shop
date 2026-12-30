@@ -23,7 +23,8 @@ DATEIEN = [f"{g}/lib/{n}" for g in (G, U) for n in sorted(os.listdir(os.path.joi
     [f"{G}/modelle/{n}.py" for n in ("_pfad", "m08_schraubdose", "m10_qr_aufsteller", "m11_organizer", "m12_namensschild", "m13_tuerschild", "m17_herzschale", "m18_lesezeichen", "m21_spielkartenbox", "m24_schraubdose_wunsch", "dosenmotive", "maritim")] + \
     [f"{U}/sets/{n}.py" for n in ("_pfad", "u04_schallplatten", "u08_disketten", "u17_disketten_wunschtext")] + \
     [f"{P}/{n}.py" for n in ("malen", "trikots", "kabine", "platten", "auswahl")] + [f"{P}/schriften/Trikotschrift-Bold.ttf"]
-SCHRIFTEN = ("FiraSans-Bold", "FiraSans-ExtraBold", "Pacifico-Regular", "ArchivoBlack-Regular")      # nur einmal, druck.py legt sie für beide Generatoren bereit
+SCHRIFTEN = ("FiraSans-Bold", "FiraSans-ExtraBold", "Pacifico-Regular", "ArchivoBlack-Regular",
+             "Lesezeichen-Rund", "Lesezeichen-Klassisch", "Lesezeichen-Hand", "Lesezeichen-Schreib", "Lesezeichen-Comic")      # nur einmal, druck.py legt sie für beide Generatoren bereit
 
 
 def motive():

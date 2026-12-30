@@ -182,14 +182,15 @@ export const PRODUKTE = [
   },
   {
     id: 'M18', slug: 'lesezeichen-set', titel: 'Lesezeichen mit Namen', untertitel: 'Set mit 5 Stück', kurz: '5 Stück, Namen auf Wunsch', gruppen: ['name', 'kueste'], art: 'wahlweise', cent: 1290, v: 'W',
-    text: ['Anker, Segelboot, Kompass, Steuerrad und Welle: fünf Lesezeichen, 1 mm dünn. Die Zunge kommt hinter die Seite, das Motiv schaut oben aus dem Buch.', 'Auf jeder Zunge kann ein Name stehen. Leere Felder bleiben ohne Namen.'],
-    punkte: ['Klemmt an der Seite', 'Namen bis etwa zehn Buchstaben in voller Größe', 'Mit Loch für ein Bändchen'],
+    text: ['Anker, Segelboot, Kompass, Steuerrad und Welle: fünf Lesezeichen, 1 mm dünn. Die Zunge kommt hinter die Seite, das Motiv schaut oben aus dem Buch.', 'Auf jeder Zunge kann ein Name stehen, in einer von sechs Schriften. Leere Felder bleiben ohne Namen.'],
+    punkte: ['Klemmt an der Seite', 'Sechs Schriften zur Wahl', 'Namen bis etwa neun Buchstaben in voller Größe', 'Mit Loch für ein Bändchen'],
     masse: 'je 32 × 118 × 1 mm', material: 'PLA Basic in Jadeweiß, Kobaltblau und Rot', dabei: 'fünf Lesezeichen', nichtDabei: 'Bändchen',
-    sicherheit: `Dünne Kanten. ${KLEIN} ${HITZE}`, suche: 'lesezeichen buch name anker segelboot kompass steuerrad welle geschenk buchzeichen',
+    sicherheit: `Dünne Kanten. ${KLEIN} ${HITZE}`, suche: 'lesezeichen buch name anker segelboot kompass steuerrad welle geschenk buchzeichen schriftart schreibschrift handschrift',
     vorschau: 'lesezeichen', felder: [
       { id: 'n0', name: 'Anker', max: 12, muster: '', pflicht: false }, { id: 'n1', name: 'Segelboot', max: 12, muster: '', pflicht: false }, { id: 'n2', name: 'Kompass', max: 12, muster: '', pflicht: false },
       { id: 'n3', name: 'Steuerrad', max: 12, muster: '', pflicht: false }, { id: 'n4', name: 'Welle', max: 12, muster: '', pflicht: false },
-    ], ohne: ['Namen', 'keine'], felderTitel: 'Namen auf den Lesezeichen', felderHilfe: 'Alle Felder dürfen leer bleiben. Wir setzen die Namen in Großbuchstaben.',
+      { id: 'schrift', name: 'Schrift', schrift: true, mit: ['n0', 'n1', 'n2', 'n3', 'n4'], wahl: [['block', 'Blockschrift'], ['rund', 'Rund'], ['klassisch', 'Klassisch'], ['hand', 'Handschrift'], ['schreib', 'Schreibschrift'], ['comic', 'Comic']] },          // Maße dazu in js/vorschau.js, LESE
+    ], ohne: ['Namen', 'keine'], felderTitel: 'Namen auf den Lesezeichen', felderHilfe: 'Alle Felder dürfen leer bleiben. Die Schrift gilt für alle fünf.',
     bilder: [{ datei: 'm18_1', ton: 'e', alt: 'Fünf weiße Lesezeichen mit Anker, Segelboot, Kompass, Steuerrad und Welle' }, { datei: 'm18_2', ton: 'n', alt: 'Ein Lesezeichen mit Steuerrad schaut oben aus einem roten Buch' }],
   },
   {

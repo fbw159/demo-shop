@@ -1,7 +1,7 @@
 /* Grundlage jeder Seite: Menü, Warenkorb, Schublade, Ablage für Dateien.
    KATALOG und LADEN setzt der Bau ein (bauen.mjs). Preise kommen immer aus dem Katalog, nie aus dem Speicher des Browsers. */
 /* global KATALOG, LADEN */
-import { gilt } from './gilt.js';
+import { gilt, zaehlt } from './gilt.js';
 import { angaben as trikotAngaben } from './trikot-text.js';
 import { angaben as auswahlAngaben } from './auswahl-text.js';
 import { druckerei } from './druckdatei.js';
@@ -140,7 +140,7 @@ function info(p) {
     art = g.titel || ''; cent = stueckpreis(a, nr, p.s.wahl, p.s.karten, p.s.trupp); versand = g.v; zeilen = (p.s.zeilen || []).slice();
   }
   if (v) zeilen.push([a.variante, [v.name, v.sub].filter(Boolean).join(', ')]);
-  const felder = (a.felder || []).filter((x) => gilt(x, f, v && v.id)), mitText = felder.some((x) => !x.wahl && !x.zahl && f[x.id]);          // eine Nummer allein macht noch keine Einzelanfertigung
+  const felder = (a.felder || []).filter((x) => zaehlt(x, f, v && v.id)), mitText = felder.some((x) => !x.wahl && !x.zahl && f[x.id]);          // eine Nummer allein macht noch keine Einzelanfertigung
   if (a.vorschau === 'trikots') zeilen.push(...trikotAngaben(f, v.id));
   else if (a.vorschau === 'auswahl') zeilen.push(...auswahlAngaben(f, v.id, a.motive));
   else for (const x of felder) {
@@ -322,7 +322,7 @@ const mailOk = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
 /** Kann der Browser AVIF mit Transparenz? (Safari erst ab 16.4) */
 const avif = new Promise((ja) => { const i = new Image(); i.onload = () => ja(i.naturalWidth === 1); i.onerror = () => ja(false); i.src = 'data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAAXBtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAADRpbG9jAAAAAERAAAIAAQAAAAABlAABAAAAAAAAACEAAgAAAAABtQABAAAAAAAAABAAAAA4aWluZgAAAAAAAgAAABVpbmZlAgAAAAABAABhdjAxAAAAABVpbmZlAgAAAAACAABhdjAxAAAAAA5waXRtAAAAAAABAAAAr2lwcnAAAACKaXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQAcAAAAAA5waXhpAAAAAAEIAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAdaXBtYQAAAAAAAAACAAEDgQIDAAIEhAIFhgAAABppcmVmAAAAAAAAAA5hdXhsAAIAAQABAAAAOW1kYXQSAAoHOAAG0BDQaTIUH/JihOAAFgAAAJA1jjxQuAxCAJASAAoEGAAOVTIGH5AAARAP'; });
 
-window.HS = { avif, K, S, W, druck, euro, h, fuelle, $, $$, IKON, dauer, tab, dateien, korb, info, stueckpreis, summe, postenBild, bildElement, angabenListe, titelZeile, mitFehlt, zeigeSchublade, menge, herunterladen, zip, nummer, pruefen, mailOk, sauber, rein, gilt, bereit, HOECHSTENS, vorschau: null };
+window.HS = { avif, K, S, W, druck, euro, h, fuelle, $, $$, IKON, dauer, tab, dateien, korb, info, stueckpreis, summe, postenBild, bildElement, angabenListe, titelZeile, mitFehlt, zeigeSchublade, menge, herunterladen, zip, nummer, pruefen, mailOk, sauber, rein, gilt, zaehlt, bereit, HOECHSTENS, vorschau: null };
 zeigeZahl();
 // In einem anderen Tab geändert: Warenkorb und Kasse zeigen dann den neuen Stand
 window.addEventListener('storage', (e) => { if (e.key === KORB || e.key === null) { zeigeZahl(); window.dispatchEvent(new CustomEvent('korb-fremd')); } });

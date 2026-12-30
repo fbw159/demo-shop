@@ -91,12 +91,14 @@ const PROGRAMME = {
   namensschild: ['12_Tisch_Namensschild', 'Namensschild', (f) => ({ Name: f.name, 'Zweite Zeile': f.zeile })],
   tuerschild: ['13_Tuerschild_Bullauge', 'Türschild', (f) => ({ 'Name oder Hausnummer': f.name, 'Kleine Zeile darüber': f.oben, Schraublöcher: f.loecher === 'ohne' ? 'Haken wegnehmen' : 'Haken gesetzt lassen' })],
   herzschale: ['17_Herzschale_Initialen', 'Herzschale', (f) => ({ 'Initialen oder Name': f.text })],
-  lesezeichen: ['18_Lesezeichen_Set', 'Lesezeichen', (f) => ({ Anker: f.n0, Segelboot: f.n1, Kompass: f.n2, Steuerrad: f.n3, Welle: f.n4 })],
+  lesezeichen: ['18_Lesezeichen_Set', 'Lesezeichen', (f) => ({ Anker: f.n0, Segelboot: f.n1, Kompass: f.n2, Steuerrad: f.n3, Welle: f.n4, Schrift: gewaehlt('M18', 'schrift', f) })],
   kartenbox: ['21_Spielkartenbox_Skat', 'Spielkartenbox', (f, v) => ({ Name: f.text || 'SKAT', 'Zweite Zeile': f.zeile, 'Kleine Box für ein Deck': v === 'M21E' ? 'Haken setzen' : 'kein Haken' })],
   disketten: ['Untersetzer\\17_Disketten_Wunschtext', 'Disketten', (f) => Object.fromEntries([1, 2, 3, 4, 5, 6].flatMap((i) => [[`Diskette ${i}`, f[`o${i}`]], [`Diskette ${i}, darunter`, f[`u${i}`]]]))],
   schraubdose: ['24_Schraubdose_Wunschdeckel', 'Schraubdose', (f, v) => ({ Größe: { M24K: 'klein, Ø 58 mm', M24M: 'mittel, Ø 78 mm', M24G: 'groß, Ø 98 mm' }[v], 'Motiv auf dem Deckel': f.motiv === 'text' ? 'nur Text' : f.motiv, 'Text oben': f.oben, 'Text unten': f.unten,
     ...(f.motiv === 'text' ? { Schrift: f.schrift === 'schreib' ? 'Schreibschrift' : 'Blockschrift' } : {}), 'Farbe der Dose': f.dose, 'Farbe des Deckels': f.deckel || 'wie die Dose', 'Farbe des Motivs': f.motivfarbe, ...(f.motiv === 'text' ? {} : { Akzentfarbe: f.akzent }) })],
 };
+/** So, wie die Wahl im Shop heißt: „Schreibschrift“ statt „schreib“. */
+const gewaehlt = (id, feld, f) => { const { wahl } = K[id].felder.find((x) => x.id === feld); return (wahl.find((w) => w[0] === f[feld]) || wahl[0])[1]; };
 /** Trikots, Schallplatten und selbst zusammengestellte Sets gehen mit einem Auftragstext an die Skripte des Generators: Die Datei liegt der Bestellung bei. */
 const QUELLCODE = 'F_Modelle zur Prüfung\\Untersetzer\\Quellcode', AUFTRAEGE = { trikots: ['trikots.py', 'Trikots', trikotAuftrag], schallplatten: ['platten.py', 'Platten', plattenAuftrag], auswahl: ['auswahl.py', 'Auswahl', auswahlAuftrag] };
 function werkstatt(p, nr, kunde, n) {

@@ -1,7 +1,7 @@
 /* Produktseite: Galerie, Größe, eigene Angaben mit Vorschau, in den Warenkorb. */
 import { galerie } from './galerie-kern.js';
 
-const { K, S, $, $$, h, euro, korb, info, zeigeSchublade, pruefen, sauber, rein, gilt, vorschau, fremdeZeichen, fremdText, artVon, passend, wunsch, trikots, auswahl, druck, HOECHSTENS } = window.HS;
+const { K, S, $, $$, h, euro, korb, info, zeigeSchublade, pruefen, sauber, rein, gilt, zaehlt, vorschau, fremdeZeichen, fremdText, artVon, passend, wunsch, trikots, auswahl, druck, HOECHSTENS } = window.HS;
 const seite = $('[data-produkt]'), P = K[seite.dataset.produkt], form = $('#kaufform'), url = new URLSearchParams(location.search);
 
 const { zeige: zeigeBild, tafeln, nr: bildNr } = galerie(P.vergleich);
@@ -78,7 +78,7 @@ function zeigeVorschau() {
     if (!v) return;
     lage = beispiel ? null : v;
     const gemeldet = felder.some((x) => !x.wahl && gilt_(x, f) && sofort(x, (f[x.id] || '').trim(), f));          // dann steht schon eine Meldung am Feld
-    if (wunsch) for (const x of felder) {
+    if (wunsch || P.vorschau === 'lesezeichen') for (const x of felder) {
       const e = ein(x.id)[0], m = !gilt_(x, f) ? null : (!x.wahl && sofort(x, (f[x.id] || '').trim(), f)) || (lage && lage.fehler[x.id]) || null;
       if (x.zu && !x.wahl) { if (v.toene) e.closest('.diskette').style.setProperty('--c', v.toene[x.id]); e.style.setProperty('--versal', v.hoehen[x.id] || ''); e.placeholder = beispiel ? x.muster : ''; }          // auf dem Etikett so groß wie im Druck; das Beispiel verschwindet mit der ersten Eingabe
       if (m || e.getAttribute('aria-invalid')) pruefen([[e, m]], { still: true });          // ob ein Text passt und eine Farbe zu sehen ist, steht hier sofort fest
@@ -91,7 +91,7 @@ function zeigeVorschau() {
   if (breit.matches) vorschau(mini, P.vorschau, werte, { variante: (variante() || {}).id, klein: true });
 }
 /** „SKAT“ ist ohnehin die Aufschrift der Kartenbox und macht sie nicht zur Einzelanfertigung. Was nicht zur Auswahl gehört, kommt nicht mit. */
-function putzen(f) { const o = Object.fromEntries(felder.filter((x) => gilt_(x, f)).map((x) => [x.id, f[x.id]])); if (P.vorschau === 'kartenbox' && (o.text || '').trim().toUpperCase() === 'SKAT') o.text = ''; return sauber(o); }
+function putzen(f) { const o = Object.fromEntries(felder.filter((x) => zaehlt(x, f, (variante() || {}).id)).map((x) => [x.id, f[x.id]])); if (P.vorschau === 'kartenbox' && (o.text || '').trim().toUpperCase() === 'SKAT') o.text = ''; return sauber(o); }
 /** So, wie es gedruckt wird, in den Warenkorb: Großbuchstaben, aus ß wird SS. */
 const druckreif = (f) => (wunsch ? Object.fromEntries(Object.entries(f).map(([k, t]) => { const x = felder.find((q) => q.id === k); return [k, x.wahl || x.zahl || !['wunsch', 'trikot'].includes(artVon(P.vorschau, k, f)) ? t : wunsch.gross(t)]; })) : f);
 /** Was sich schon beim Tippen sagen lässt: zu langer Text und Zeichen, die es in der Druckschrift nicht gibt. */

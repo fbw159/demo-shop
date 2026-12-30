@@ -12,6 +12,10 @@ Lizenzen der Software im Ordner druck/ (fertige Projektdateien zum Drucken, nur 
   Schriften            Fira Sans, Pacifico, Archivo Black und    SIL OFL 1.1     programme.bin
                        Trikotschrift (veränderte Fassung von
                        „Saira“, © 2016 The Saira Project Authors)
+                       „Lesezeichen …“ (veränderte Fassungen     SIL OFL 1.1     programme.bin
+                       von M PLUS Rounded 1c, Aleo, Sriracha,
+                       Leckerli One und Bangers, Vermerke in
+                       ../schriften/)
 
 Die Texte der Apache-Lizenz 2.0 (manifold-3d) und der SIL Open Font License 1.1 (Schriften) stehen in ../dokumente/LIZENZEN.txt.
 Die Modellprogramme in programme.bin sind unsere eigenen, sie stehen unter keiner freien Lizenz.

@@ -43,7 +43,7 @@ ${SHOP.zeige.reliefkarte ? `<p id="reliefkarten"><strong>Reliefkarten auf den Bi
 <li>Copernicus GLO-30: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</li>
 <li>Rügen außerdem: Terrain Tiles (Mapzen, AWS Open Data). EU-DEM: produced using Copernicus data and information funded by the European Union; 3DEP, SRTM and GMTED2010 data courtesy of the U.S. Geological Survey; ETOPO1: U.S. National Oceanic and Atmospheric Administration</li>
 <li>Gewässer: © OpenStreetMap-Mitwirkende, <a href="https://www.openstreetmap.org/copyright">Open Database License (ODbL)</a></li></ul>
-` : ''}<p><strong>Schriften.</strong> Archivo, Fira Sans und Pacifico, alle unter der SIL Open Font License 1.1.</p>
+` : ''}<p><strong>Schriften.</strong> Archivo, Fira Sans und Pacifico, dazu für die Namen auf den Lesezeichen veränderte Fassungen von M PLUS Rounded 1c, Aleo, Sriracha, Leckerli One und Bangers. Alle stehen unter der SIL Open Font License 1.1.</p>
 <p><strong>Hinweis zur Gewährleistung.</strong> Das Zeichen auf der Seite <a href="${w}gewaehrleistung.html">„Ihre gesetzlichen Gewährleistungsrechte“</a> stammt unverändert von der Europäischen Kommission.</p>` });
 
 export const gewaehrleistung = () => ({

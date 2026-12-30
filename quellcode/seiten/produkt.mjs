@@ -34,7 +34,7 @@ const feld = (f, i, alle, sicht = () => true) => {
   const zu = sicht(f) ? '' : ' hidden';
   if (f.zu && !f.wahl) { const l = alle.filter((x) => x.zu && !x.wahl), n = l.indexOf(f); return n % 2 ? '' : `${n ? '' : '<div class="disketten">'}${etikett(f, l[n + 1], zu)}${n === l.length - 2 ? '</div>' : ''}`; }
   if (f.farbe) return farbfeld(f, zu);
-  if (f.wahl) return `<fieldset class="wahl"${zu}><legend>${f.name}</legend><div class="wahl-reihe">${f.wahl.map(([v, n], i) => `<label><input type="radio" name="p-${f.id}" value="${v}" data-feld="${f.id}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div></fieldset>`;
+  if (f.wahl) return `<fieldset class="wahl"${zu}><legend>${f.name}</legend><div class="wahl-reihe">${f.wahl.map(([v, n], i) => `<label><input type="radio" name="p-${f.id}" value="${v}" data-feld="${f.id}"${i ? '' : ' checked'}><span${f.schrift ? ` class="schrift-${v}"` : ''}>${n}</span></label>`).join('')}</div></fieldset>`;
   return `<label class="feld"${zu}><span>${esc(f.name)}${f.pflicht || alle.length === 5 ? '' : ` <span class="leise">(${f.zusatz || 'freiwillig'})</span>`}</span><input class="eingabe" type="text" data-feld="${f.id}" maxlength="${f.max * 2 + 20}"${f.muster ? ` placeholder="${esc(f.muster)}"` : ''}${f.pflicht ? ' required' : ''} autocomplete="off" autocapitalize="${f.roh ? 'none' : 'words'}" spellcheck="false">${f.hilfe ? `<small>${esc(f.hilfe)}</small>` : ''}</label>`;
 };
 
@@ -50,6 +50,7 @@ export default (p, bilder) => {
   const partner = p.auch && PRODUKTE.find((q) => q.id === p.auch[0]);          // dieselbe Ware, einmal fertig gestaltet und einmal nach Wunsch
   const passend = verwandt.map((q, i) => [q, (((i - start) % verwandt.length) + verwandt.length) % verwandt.length]).sort((a, b) => (b[0] === partner) - (a[0] === partner) || a[1] - b[1]).slice(0, 4).map((q) => q[0]);
   const gruppe = GRUPPEN.find((g) => g.id === p.gruppen[0]);
+  const fuenf = (p.felder || []).filter((x) => !x.wahl).length === 5;          // Lesezeichen: fünf Namen nebeneinander, darunter die Schrift
   return {
     pfad: `produkt/${p.slug}.html`, titel: p.untertitel ? `${p.titel}, ${p.untertitel}` : p.titel, js: p.vorschau === 'trikots' ? ['trikots', 'produkt'] : p.wunsch ? ['wunsch', 'produkt'] : ['produkt'], hier: 'sortiment.html',
     text: `${p.text[0]} ${preisText(p).replace(/^ab/, 'Ab')} zuzüglich Versand.`.slice(0, 300),
@@ -73,7 +74,7 @@ ${p.varianten ? varianten(p.varianten) : ''}
 ${p.felder ? `<fieldset class="personal"><legend>${p.felderTitel || (wahlweise ? 'Mit Namen? Hier eintragen' : 'Ihre Angaben')}</legend>
 <div class="live${p.haftet ? ' haftet' : ''}"><div class="vorschau" data-vorschau="${p.vorschau}"></div><p>${p.vorschau === 'wlan' ? 'Ihr Code entsteht hier im Browser. Name und Passwort verlassen Ihr Gerät erst mit der Bestellung.' : `Die Vorschau zeigt ungefähr, wie Ihr fertiges Produkt aussehen wird${{ schallplatten: ', unten die Kiste von vorn', auswahl: ', unten die Schale von vorn' }[p.vorschau] || ''}. Bitte kontrollieren Sie Ihre Eingaben sorgfältig. Wir übernehmen Ihren Text genau so, wie Sie ihn eingeben.`}</p>${p.vorschau === 'organizer' ? '<p class="eigen" data-eigen hidden></p>' : ''}</div>
 ${p.vorschau === 'trikots' ? trikotFelder(p, farbfeld, sicht) : p.vorschau === 'auswahl' ? auswahlFelder(p, w, farbfeld, sicht) : `<p class="leise nur-breit">${p.programm ? 'Das große Bild zeigt gleich, was Sie wählen.' : 'Beim Tippen wird Ihre Vorschau automatisch aktualisiert.'}</p>
-${p.felderHilfe ? `<p class="leise">${p.felderHilfe}</p>` : ''}<div${p.felder.length === 5 ? ' class="fuenf"' : ''}>${p.felder.map((x, i, alle) => feld(x, i, alle, sicht)).join('')}</div>`}
+${p.felderHilfe ? `<p class="leise">${p.felderHilfe}</p>` : ''}${(fuenf ? [p.felder.filter((x) => !x.wahl), p.felder.filter((x) => x.wahl)] : [p.felder]).map((l, n) => `<div${fuenf && !n ? ' class="fuenf"' : ''}>${l.map((x, i, alle) => feld(x, i, alle, sicht)).join('')}</div>`).join('')}`}
 </fieldset>` : ''}
 <div class="kaufreihe"><div class="menge"><button type="button" data-menge="-1" aria-label="Eins weniger" disabled>${IKON.minus}</button><input type="number" id="menge" value="1" min="1" max="20" inputmode="numeric" aria-label="Menge"><button type="button" data-menge="1" aria-label="Eins mehr">${IKON.plus}</button></div>
 <button class="knopf voll" type="submit" disabled data-bereit>In den Warenkorb</button></div>

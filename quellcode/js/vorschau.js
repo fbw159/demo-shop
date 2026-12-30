@@ -7,19 +7,27 @@ import qrcode from 'qrcode-generator';
 const H = window.HS, NS = 'http://www.w3.org/2000/svg', SELBST = (document.currentScript || {}).src || '';
 qrcode.stringToBytes = (t) => [...new TextEncoder().encode(t)];
 const SCHRIFT = { schreib: '400 1000px Pacifico', block: '800 1000px "Fira Schild"' };
+/** Schriften der Lesezeichen (m18_lesezeichen.py, SCHRIFTEN): größte Versalhöhe und die, ab der jeder Strich 1 mm breit ist, nur Großbuchstaben? Unter 0,8 davon lehnt das Druckprogramm ab; die Blockschrift setzt es mit etwas mehr Luft und dadurch bis 6 % kleiner als hier. */
+const LESE = { block: [7.5, 7.5, true], rund: [9.2, 8.4], klassisch: [9.6, 8.7], hand: [8.4, 8.2], schreib: [9.4, 8.6], comic: [11, 9.3, true] };
+const leseart = (f) => (f.schrift !== 'block' && LESE[f.schrift] ? `lese-${f.schrift}` : 'block');
+for (const k of Object.keys(LESE)) if (k !== 'block') SCHRIFT[`lese-${k}`] = `400 250px "Lesezeichen ${k}"`;          // bis 256 Pixel misst Chrome genau, darüber nur auf 1/64 der Schriftgröße
+const pixel = (art) => Number(SCHRIFT[art].match(/(\d+)px/)[1]);
 const ctx = document.createElement('canvas').getContext('2d');
-const versal = {};
+const versal = {}, geladen = {};
+const messe = (k) => { ctx.font = SCHRIFT[k]; versal[k] = ctx.measureText('H').actualBoundingBoxAscent / pixel(k); };
 let bereit = null;
 
 function laden() {
   // Kommt eine Schrift nicht an, geht es mit der Ersatzschrift weiter: lieber eine grobe Vorschau als keine
-  return (bereit ||= Promise.allSettled([document.fonts.load('400 40px Pacifico', 'Ag'), document.fonts.load('800 40px "Fira Schild"', 'Ag')]).then(() => { for (const k of Object.keys(SCHRIFT)) { ctx.font = SCHRIFT[k]; versal[k] = ctx.measureText('H').actualBoundingBoxAscent / 1000; } }));
+  return (bereit ||= Promise.allSettled([document.fonts.load('400 40px Pacifico', 'Ag'), document.fonts.load('800 40px "Fira Schild"', 'Ag')]).then(() => { messe('schreib'); messe('block'); }));
 }
+/** Die Schriften der Lesezeichen kommen erst, wenn sie jemand auswählt. */
+const ladeNoch = (k) => (geladen[k] ||= Promise.allSettled([document.fonts.load(SCHRIFT[k], 'Ag')]).then(() => messe(k)));
 
 /** Umriss eines Textes mit Versalhöhe cap: Lage links/rechts/oben/unten zur Grundlinie (y nach oben), in mm. */
 function mass(t, art, cap, sperren = 0) {
   ctx.font = SCHRIFT[art];
-  const m = ctx.measureText(t), k = cap / versal[art] / 1000, n = Math.max(0, [...t].length - 1);
+  const m = ctx.measureText(t), k = cap / versal[art] / pixel(art), n = Math.max(0, [...t].length - 1);
   return { x0: -m.actualBoundingBoxLeft * k, x1: m.actualBoundingBoxRight * k + n * sperren, y0: -m.actualBoundingBoxDescent * k, y1: m.actualBoundingBoxAscent * k };
 }
 const breite = (b) => b.x1 - b.x0, hoehe = (b) => b.y1 - b.y0;
@@ -89,15 +97,17 @@ const MODELL = {
     return { zeilen: [zentriert(t, 'schreib', 20, 0, k, 0, 4)], leer: 'm17', farbe: '#1a5cae' };
   },
   lesezeichen(f) {
-    const z = [];
+    const z = [], fehler = {}, art = leseart(f), [cap, ab, gross] = LESE[art.replace('lese-', '')];
     for (let i = 0; i < 5; i++) {
-      const t = (f[`n${i}`] || '').toUpperCase();
+      const t = gross ? (f[`n${i}`] || '').toUpperCase() : f[`n${i}`] || '';
       if (!t) continue;
-      const b = mass(t, 'block', 7.5), unten = -50.5 + 8.2 - Math.sqrt(6.5 ** 2 - (Math.min(hoehe(b), 12.9) / 2) ** 2), platz = 14.5 - unten;
-      const s = gesperrt(t, 7.5, platz, 0.8), q = mass(t, 'block', 7.5, s), k = Math.min(1, platz / breite(q), 12.9 / hoehe(q));
-      z.push({ ...zentriert(t, 'block', 7.5, s, k, 0, 0), ort: i, mitte: (14.5 + unten) / 2 });
+      const b = mass(t, art, cap), unten = -50.5 + 8.2 - Math.sqrt(6.5 ** 2 - (Math.min(hoehe(b), 12.9) / 2) ** 2), platz = 14.5 - unten;
+      const s = art === 'block' ? gesperrt(t, cap, platz, 0.8) : 0, q = mass(t, art, cap, s), k = Math.min(1, platz / breite(q), 12.9 / hoehe(q));
+      z.push({ ...zentriert(t, art, cap, s, k, 0, 0), ort: i, mitte: (14.5 + unten) / 2 });
+      if (cap * k < (art === 'block' ? 0.85 : 0.8) * ab) fehler[`n${i}`] = 'Dieser Name ist zu lang für die Schrift. Bitte kürzen Sie ihn, oder wählen Sie eine andere.';
     }
-    return { zeilen: z, leer: 'm18', farbe: '#1a5cae' };
+    const klein = z.filter((x) => x.cap < ab - 0.15 && !fehler[`n${x.ort}`]);
+    return { zeilen: z, leer: 'm18', farbe: '#1a5cae', fehler, hinweis: klein.length ? `„${klein[0].t}“ wird recht klein. Kürzer oder in einer anderen Schrift ist der Name besser zu lesen.` : '' };
   },
   organizer(f) {
     const t = (f.text || '').toUpperCase();
@@ -193,7 +203,8 @@ function matrix(n, ort) {
 
 const el = (n, a) => { const e = document.createElementNS(NS, n); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
 function textElement(z, farbe) {
-  const t = el('text', { x: (z.x * 10).toFixed(2), y: (-z.y * 10).toFixed(2), fill: farbe, 'font-family': z.art === 'schreib' ? 'Pacifico' : 'Fira Schild', 'font-weight': z.art === 'schreib' ? 400 : 800, 'font-size': ((z.cap / versal[z.art]) * 10).toFixed(2) });
+  const [, dicke, familie] = /^(\d+) \d+px (.+)$/.exec(SCHRIFT[z.art]);
+  const t = el('text', { x: (z.x * 10).toFixed(2), y: (-z.y * 10).toFixed(2), fill: farbe, 'font-family': familie, 'font-weight': dicke, 'font-size': ((z.cap / versal[z.art]) * 10).toFixed(2) });
   if (z.sperren) t.style.letterSpacing = `${(z.sperren * 10).toFixed(2)}px`;
   t.style.whiteSpace = 'pre';
   t.textContent = z.t;
@@ -209,6 +220,7 @@ async function vorschau(e, art, werte, o = {}) {
   let flaeche = e.querySelector('.vorschau-flaeche');
   if (!flaeche) { flaeche = document.createElement('div'); flaeche.className = 'vorschau-flaeche'; const i = document.createElement('img'); i.alt = ''; flaeche.append(i, el('svg', { 'aria-hidden': 'true' })); e.append(flaeche); }
   await laden();
+  if (art === 'lesezeichen' && leseart(f) !== 'block') await ladeNoch(leseart(f));
   const avif = await H.avif;
   if (!MODELL[art]) await nachladen(art);
   if (nr !== e.vorschauNr || !MODELL[art]) return null;
@@ -247,16 +259,17 @@ async function vorschau(e, art, werte, o = {}) {
 /** Schreibschrift, Blockschrift oder die Schrift aus wunsch.js oder trikots.js? Danach richtet sich, welche Zeichen es gibt. */
 const artVon = (art, id, f = {}) => {
   if (art === 'trikots' || art === 'trikot') return 'trikot';
+  if (art === 'lesezeichen') return leseart(f);
   if (art === 'disketten' || art === 'schraubdose' || art === 'schallplatten' || art === 'auswahl') return id === 'oben' && f.motiv === 'text' && f.schrift === 'schreib' ? 'schreib' : 'wunsch';
   return ((art === 'tuerschild' || art === 'namensschild') && id === 'name') || art === 'herzschale' ? 'schreib' : 'block';
 };
 /** Zeichen, die in den Druckschriften fehlen (zum Beispiel Emojis). */
 function fremdeZeichen(t, art) {
   const b = ZEICHEN[art], da = (c) => { const p = c.codePointAt(0); return b.some(([x, y]) => p >= x && p <= y); };
-  return [...new Set([...t])].filter((c) => !(art === 'wunsch' || art === 'trikot' ? [...c.replace('ẞ', 'SS').toUpperCase()].every(da) : da(c)));          // gedruckt werden Großbuchstaben
+  return [...new Set([...t])].filter((c) => !(art === 'wunsch' || art === 'trikot' || art === 'lese-comic' ? [...c.replace('ẞ', 'SS').toUpperCase()].every(da) : da(c)));          // gedruckt werden Großbuchstaben
 }
 vorschau.mass = mass; vorschau.umriss = umriss;
-vorschau.modell = MODELL; vorschau.laden = laden;          // für die Prüfung gegen die Druckskripte (werkzeuge/pruefe_vorschau)
+vorschau.modell = MODELL; vorschau.laden = laden; vorschau.ladeNoch = ladeNoch;          // für die Prüfung gegen die Druckskripte (werkzeuge/pruefe_vorschau)
 H.vorschau = vorschau;
 /** Zu langer Name: das erste Wort, das hineinpasst, sonst so viele Zeichen wie möglich. */
 H.passend = (t, n) => { if ([...t].length <= n) return t; const w = t.split(/[\s-]+/).filter((x) => x && [...x].length <= n); return w[0] || [...t].slice(0, n).join(''); };
