@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(() => {
-const H = "90ha8xkvdddt", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
+const H = "8trunoi6rk38", K = 'shop.demo.v1', P = function pruefsumme(t) { let a = 2166136261, b = 3339451269; for (const c of String(t).trim().toLowerCase()) { a = Math.imul(a ^ c.codePointAt(0), 16777619); b = Math.imul(b ^ c.codePointAt(0), 2246822519); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }, u = new URL(location.href), c = u.searchParams.get('code');
 let da = c !== null && P(c) === H;
 if (da) { try { localStorage.setItem(K, H); } catch { window.name = K + H; } } else { try { da = localStorage.getItem(K) === H; } catch { /* Speicher gesperrt */ } da ||= window.name === K + H; }
 if (c !== null) u.searchParams.delete('code');
