@@ -197,15 +197,20 @@ $('#bestellform').addEventListener('submit', async (e) => {
 
 /** Die ganze Bestellung als ZIP. In der Demo kommen die fertigen Projektdateien hinein, was noch fehlt, wird dabei gerechnet. */
 async function paket(sag) {
-  const drin = teile(bestellt.inhalt, true), l = (bestellt.posten || []).map((p, n) => [p, n + 1]).filter(([p]) => druck && druck.kann(p)), offen = [];
+  const drin = teile(bestellt.inhalt, true), l = (bestellt.posten || []).map((p, n) => [p, n + 1]).filter(([p]) => druck && druck.kann(p)), offen = [], ansehen = [];
   for (const [i, [p, nr]] of l.entries()) {
     const vor = l.length > 1 ? `Datei ${i + 1} von ${l.length}: ` : '';
     sag(`${vor}${info(p).titel}`);
-    try { for (const { name, blob } of await druck.hole(p, (t) => sag(vor + t))) drin.push([`Druckdateien/Artikel_${nr}_${name}`, new Uint8Array(await blob.arrayBuffer())]); } catch (e) { if (e.zugang) throw e; console.error(e); offen.push(`Artikel ${nr}, ${info(p).titel}: ${e.message}`); }
+    try {
+      const fertig = await druck.hole(p, (t) => sag(vor + t));
+      for (const { name, blob } of fertig) drin.push([`Druckdateien/Artikel_${nr}_${name}`, new Uint8Array(await blob.arrayBuffer())]);
+      for (const t of fertig.hinweise || []) ansehen.push(`Artikel ${nr}, ${info(p).titel}: ${t}`);
+    } catch (e) { if (e.zugang) throw e; console.error(e); offen.push(`Artikel ${nr}, ${info(p).titel}: ${e.message}`); }
   }
   if (offen.length) drin.push(['Druckdateien/FEHLT.txt', `Zu diesen Artikeln ließ sich keine Projektdatei rechnen. Was zu tun ist, steht in arbeitszettel.txt.\r\n\r\n${offen.join('\r\n')}\r\n`]);
+  if (ansehen.length) drin.push(['Druckdateien/VOR_DEM_DRUCK_ANSEHEN.txt', `${ansehen.join('\r\n')}\r\n`]);
   const aus = [{ name: `${bestellt.nummer}.zip`, blob: zip(drin) }];
-  if (offen.length) aus.hinweise = offen;
+  if (offen.length || ansehen.length) aus.hinweise = [...offen, ...ansehen];
   return aus;
 }
 function zeigeFertig() {

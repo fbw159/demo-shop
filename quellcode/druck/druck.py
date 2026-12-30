@@ -238,6 +238,8 @@ def auswahl(v, text):
 
 ARTEN = {k: globals()[k] for k in ("wlan", "organizer", "namensschild", "tuerschild", "herzschale", "lesezeichen", "kartenbox", "schraubdose", "disketten", "trikots", "schallplatten", "auswahl")}
 MIT_TEXT = ("trikots", "schallplatten", "auswahl")
+# Was noch nicht gedruckt werden soll, die Seite sagt es am Knopf und in der Bestellung. Ist das Modell umgebaut, Zeile herausnehmen und neu packen.
+WARTEN = {"kartenbox": "Diese Box noch nicht drucken, der Schiebedeckel hält noch nicht fest. Zuerst kommt die neue Passprobe."}
 
 
 def bauen(auftrag):
@@ -259,4 +261,4 @@ def bauen(auftrag):
     dateien = sorted(os.path.join(w, d) for w, _, l in os.walk(ziel) for d in l if d.endswith(".3mf"))
     with open(os.path.join(ziel, "pruefbericht.json"), encoding="utf-8") as h:
         bericht = json.load(h)
-    return {"dateien": dateien, "hinweise": bericht["issues"], "protokoll": text.getvalue()}
+    return {"dateien": dateien, "hinweise": bericht["issues"] + [WARTEN[a] for a in (art,) if a in WARTEN], "protokoll": text.getvalue()}

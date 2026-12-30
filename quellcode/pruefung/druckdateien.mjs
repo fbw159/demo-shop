@@ -74,18 +74,20 @@ export default async function pruefe({ ok, seite }) {
     const l = geladen.map((x) => lies3mf(fs.readFileSync(x[1]))); ok(`${slug}: Projektdateien vollständig`, l.every((x) => x.gut && x.platten && x.teile), true);
     console.log(`  ${slug}: ${Math.round((Date.now() - t0) / 1000)} s, ${l.map((x) => `${x.platten} Platten, ${x.teile} Teile`).join('; ')}`);
     if (slug === 'untersetzer-trikots-eigene-namen') { await q.bild('trikots'); await q.fill('[data-feld=t1]', 'Kai'); await q.waitForTimeout(200); ok('nach einer Änderung verschwindet die alte Datei', [await q.isVisible('.druck-dateien'), /^Nur in der Demo/.test(await stand(q))], [false, true]); await q.fill('[data-feld=t1]', 'Kalle'); }
-    if (['namensschild-tisch', 'untersetzer-trikots-eigene-namen'].includes(slug)) { await q.click('#kaufform button[type=submit]'); await q.waitForTimeout(300); ok('Schublade: auch dort', await q.locator('dialog[open] .druck').count(), 1); await q.keyboard.press('Escape'); }
+    if (slug === 'spielkartenbox') ok('Spielkartenbox: Hinweis, solange der Deckel nicht hält', /noch nicht drucken/.test(s), true);
+    if (['namensschild-tisch', 'spielkartenbox', 'untersetzer-trikots-eigene-namen'].includes(slug)) { await q.click('#kaufform button[type=submit]'); await q.waitForTimeout(300); ok('Schublade: auch dort', await q.locator('dialog[open] .druck').count(), 1); await q.keyboard.press('Escape'); }
   }
 
   // ---------------------------------------------------------------- Warenkorb und Bestellung
   await q.geh('produkt/leuchtturm-hafenlicht.html', 400); await q.click('#kaufform button[type=submit]'); await q.waitForTimeout(300); await q.geh('warenkorb.html', 600);
-  ok('Warenkorb: Knopf bei allem mit eigenen Angaben', await q.$$eval('#posten > li', (l) => l.map((x) => x.querySelectorAll('.druck').length)), [1, 1, 0]); await q.bild('warenkorb', { fullPage: true });
+  ok('Warenkorb: Knopf bei allem mit eigenen Angaben', await q.$$eval('#posten > li', (l) => l.map((x) => x.querySelectorAll('.druck').length)), [1, 1, 1, 0]); await q.bild('warenkorb', { fullPage: true });
   geladen.length = 0; await q.click('#posten .druck button'); await fertig(q, '#posten .druck'); await q.waitForTimeout(600); ok('Warenkorb: Datei liegt schon bereit', geladen.map((x) => x[0]), ['Tisch_Namensschild_Joerg_Mueller.3mf']);
   await q.geh('kasse.html', 500); for (const [k, t] of Object.entries({ name: 'Lena Probe', strasse: 'Beispielweg 1', plz: '18055', ort: 'Rostock', email: 'lena@example.org' })) await q.fill(`#${k}`, t);
   await q.click('#adressform button[type=submit]'); await q.waitForTimeout(400); for (const x of await q.$$('#haken-liste input')) await x.check({ force: true });
   await q.click('#bestellen'); await q.waitForSelector('#schritt-fertig .druck'); geladen.length = 0; await q.click('#schritt-fertig .druck button'); await fertig(q, '#schritt-fertig .druck'); await q.waitForTimeout(800); await q.bild('bestellt');
   const z = unzipSync(new Uint8Array(fs.readFileSync(geladen[0][1]))), namen = Object.keys(z).sort();
-  ok('Bestellung: fertige Projektdateien im ZIP', namen.filter((n) => n.startsWith('Druckdateien/')), ['Druckdateien/Artikel_1_Tisch_Namensschild_Joerg_Mueller.3mf', 'Druckdateien/Artikel_2_Trikots_KALLE.3mf', 'Druckdateien/Artikel_2_Trikots_KALLE_Halter.3mf']);
+  ok('Bestellung: fertige Projektdateien im ZIP', namen.filter((n) => n.startsWith('Druckdateien/')), ['Druckdateien/Artikel_1_Tisch_Namensschild_Joerg_Mueller.3mf', 'Druckdateien/Artikel_2_Spielkartenbox_Skat_zwei_Decks.3mf', 'Druckdateien/Artikel_3_Trikots_KALLE.3mf', 'Druckdateien/Artikel_3_Trikots_KALLE_Halter.3mf', 'Druckdateien/VOR_DEM_DRUCK_ANSEHEN.txt']);
+  ok('Hinweis aus dem Druckprogramm liegt dabei', strFromU8(z['Druckdateien/VOR_DEM_DRUCK_ANSEHEN.txt']), 'Artikel 2, Spielkartenbox für zwei Skatspiele: Diese Box noch nicht drucken, der Schiebedeckel hält noch nicht fest. Zuerst kommt die neue Passprobe.\r\n');
   ok('und heil', namen.filter((n) => n.endsWith('.3mf')).every((n) => lies3mf(z[n]).gut), true);
   const zettel = strFromU8(z['arbeitszettel.txt']); ok('Arbeitszettel sagt, wo alles liegt', [/Artikel 1: Namensschild[^\n]*\r\n {2}Fertig zum Drucken: Druckdateien\\Artikel_1_/.test(zettel), /Fertig zum Drucken: B_Modelle\\01_Leuchtturm_Hafenlicht\\Leuchtturm_Hafenlicht\.3mf/.test(zettel)], [true, true]);
   await q.fertig();

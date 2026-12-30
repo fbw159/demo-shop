@@ -19,8 +19,7 @@ import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL, ZIEL = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 G, U, P = "B_Modelle/_generator", "B_Modelle/Untersetzer/_generator", "F_Modelle zur Prüfung/Untersetzer/Quellcode"
-LIB = ("__init__", "b3mf", "chk", "geo", "mindest", "palette", "proj", "schriftzug", "turm", "vis", "wunschtext")
-DATEIEN = [f"{G}/lib/{n}.py" for n in LIB] + [f"{U}/lib/{n}.py" for n in (*LIB, "unt")] + \
+DATEIEN = [f"{g}/lib/{n}" for g in (G, U) for n in sorted(os.listdir(os.path.join(WURZEL, g, "lib"))) if n.endswith(".py")] + \
     [f"{G}/modelle/{n}.py" for n in ("_pfad", "m08_schraubdose", "m10_qr_aufsteller", "m11_organizer", "m12_namensschild", "m13_tuerschild", "m17_herzschale", "m18_lesezeichen", "m21_spielkartenbox", "m24_schraubdose_wunsch", "dosenmotive", "maritim")] + \
     [f"{U}/sets/{n}.py" for n in ("_pfad", "u04_schallplatten", "u08_disketten", "u17_disketten_wunschtext")] + \
     [f"{P}/{n}.py" for n in ("malen", "trikots", "kabine", "platten", "auswahl")] + [f"{P}/schriften/Trikotschrift-Bold.ttf"]
