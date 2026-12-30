@@ -2,6 +2,7 @@
 // A_Allgemein/Rechtliches/3_Produktsicherheit/02_Produktliste_und_Sicherheitshinweise.xlsx, Preise aus A_Allgemein/Preisliste.xlsx (Vorschlag).
 // ton = Farbfeld hinter dem Bild (n Nebel, e Eis, s Sand, d Nacht), v = Versandklasse, cent = Preis,
 // fehlt = was man zum Benutzen noch braucht; steht als „Nicht dabei“ auch im Warenkorb, an der Kasse und in der E-Mail.
+// Unterscheidet es sich je Fassung, stehen fehlt und nichtDabei zusätzlich bei der Fassung in varianten (Kabelhalter).
 
 import fs from 'node:fs';
 
@@ -241,11 +242,16 @@ export const PRODUKTE = [
   },
   {
     id: 'M14', slug: 'kabelhalter', titel: 'Kabelhalter', untertitel: 'Set mit 8 Stück', kurz: '8 Stück für ein bis fünf Kabel', gruppen: ['zuhause'], art: 'katalog', cent: 990, v: 'W',
-    text: ['An die Tischkante kleben, das Kabel von oben hineindrücken, und der Stecker rutscht nicht mehr hinter den Tisch.', 'Vier Halter für ein Kabel, zwei für drei und zwei für fünf Kabel.'],
-    punkte: ['Für Kabel von 3,5 bis 4,5 mm, zum Beispiel USB- und Ladekabel', 'Ebene Unterseite für doppelseitiges Klebeband', '11,5 mm hoch, 14 mm tief'],
-    masse: '16,5 / 39,5 / 62,5 mm breit, 11,5 mm hoch, 14 mm tief', material: 'PLA Basic in Kobaltblau und Jadeweiß', dabei: '4 Halter für ein Kabel, 2 für drei, 2 für fünf Kabel', nichtDabei: 'Klebeband, Kabel', fehlt: 'Klebeband',
-    sicherheit: `Kleinteile, die verschluckt werden können. Kein Spielzeug, von Kindern unter 3 Jahren fernhalten. ${HITZE} ${INNEN} ${ESSEN}`, suche: 'kabelhalter kabel clip schreibtisch usb ladekabel ordnung kabelclip kabelführung kabelhalterung',
-    bilder: [{ datei: 'm14_1', ton: 's', alt: 'Acht Kabelhalter in drei Größen, durch einen laufen vier Kabel' }, { datei: 'm14_2', ton: 'n', alt: 'Zwei Kabel liegen in einem Dreierhalter' }],
+    varianten: { name: 'Befestigung', liste: [
+      { id: 'M14', name: 'Zum Kleben', sub: 'ohne Löcher', cent: 990, v: 'W', masse: '16,5 / 39,5 / 62,5 mm breit, 11,5 mm hoch, 14 mm tief', bild: 'm14_1', dabei: '4 Halter für ein Kabel, 2 für drei, 2 für fünf Kabel', nichtDabei: 'Klebeband, Kabel', fehlt: 'Klebeband' },
+      { id: 'M14L', name: 'Zum Schrauben', sub: 'mit Löchern', cent: 990, v: 'W', masse: '16,5 / 39,5 / 62,5 mm breit, 11,5 mm hoch, 14 mm tief', bild: 'm14_3', dabei: '4 Halter für ein Kabel, 2 für drei, 2 für fünf Kabel, alle mit Schraublöchern', nichtDabei: '12 Senkkopfschrauben (3 bis 3,5 mm), Kabel', fehlt: '12 Senkkopfschrauben (3 bis 3,5 mm)' },
+      { id: 'M14G', name: 'Gemischt', sub: '4 ohne, 4 mit Löchern', cent: 990, v: 'W', masse: '16,5 / 39,5 / 62,5 mm breit, 11,5 mm hoch, 14 mm tief', bild: 'm14_4', dabei: '4 Halter für ein Kabel, 2 für drei, 2 für fünf Kabel, davon jeweils die Hälfte mit Schraublöchern', nichtDabei: 'Klebeband, 6 Senkkopfschrauben (3 bis 3,5 mm), Kabel', fehlt: 'Klebeband, 6 Senkkopfschrauben (3 bis 3,5 mm)' },
+    ] },
+    text: ['An die Tischkante kleben oder schrauben, das Kabel von oben hineindrücken, und der Stecker rutscht nicht mehr hinter den Tisch.', 'Vier Halter für ein Kabel, zwei für drei und zwei für fünf Kabel. Im gemischten Set hat von jeder Größe die Hälfte Schraublöcher.'],
+    punkte: ['Für Kabel von 3,5 bis 4,5 mm, zum Beispiel USB- und Ladekabel', 'Ebene Unterseite für doppelseitiges Klebeband', 'Mit Löchern: für Senkkopfschrauben mit 3 oder 3,5 mm, zum Beispiel 3,5 × 16 mm. Die Schraube sitzt unter dem Kabel', '11,5 mm hoch, 14 mm tief'],
+    masse: '16,5 / 39,5 / 62,5 mm breit, 11,5 mm hoch, 14 mm tief', material: 'PLA Basic in Kobaltblau und Jadeweiß', dabei: '4 Halter für ein Kabel, 2 für drei, 2 für fünf Kabel', nichtDabei: 'Klebeband, Schrauben, Kabel', fehlt: 'Klebeband, Schrauben',
+    sicherheit: `Kleinteile, die verschluckt werden können. Kein Spielzeug, von Kindern unter 3 Jahren fernhalten. Fassung mit Löchern: mit Senkkopfschrauben 3 bis 3,5 mm befestigen, höchstens so lang, wie die Platte dick ist, sonst kommt die Spitze auf der anderen Seite heraus. In einer Wand vorher nach Leitungen suchen. ${HITZE} ${INNEN} ${ESSEN}`, suche: 'kabelhalter kleben schrauben ankleben anschrauben schraublöcher kabel clip schreibtisch usb ladekabel ordnung kabelclip kabelführung kabelhalterung',
+    bilder: [{ datei: 'm14_1', ton: 's', alt: 'Acht Kabelhalter in drei Größen, durch einen laufen vier Kabel' }, { datei: 'm14_3', ton: 'e', alt: 'Acht Kabelhalter mit Löchern, auf ein Brett geschraubt; die Schrauben sitzen in den Rillen für die Kabel' }, { datei: 'm14_4', ton: 'n', alt: 'Gemischtes Set auf einem Brett: links vier Kabelhalter ohne Löcher, rechts vier festgeschraubte' }, { datei: 'm14_5', ton: 'e', alt: 'Angeschraubter Halter für drei Kabel: Links liegt ein Kabel über der Schraube, rechts sieht man den Schraubenkopf' }, { datei: 'm14_2', ton: 'n', alt: 'Zwei Kabel liegen in einem Dreierhalter' }],
   },
   {
     id: 'M16', slug: 'batteriespender', titel: 'Batteriespender für AA und AAA', kurz: 'Für 8 AA und 11 AAA', gruppen: ['zuhause'], art: 'katalog', cent: 1290, v: 'S',

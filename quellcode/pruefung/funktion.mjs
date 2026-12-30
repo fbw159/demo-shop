@@ -52,6 +52,12 @@ export default async function pruefe({ U, ok, seite }) {
   // ---------------------------------------------------------------- mehr als 20 Stück
   const zw = await seite(1360, 850); await zw.geh('produkt/kabelhalter.html'); await zw.fill('#menge', '18'); await zw.click('#kaufform button[type=submit]'); await zw.waitForTimeout(200); await zw.keyboard.press('Escape'); await zw.fill('#menge', '5'); await zw.click('#kaufform button[type=submit]'); await zw.waitForTimeout(200); ok('mehr als 20 im Warenkorb: die Schublade sagt es', [await zw.textContent('.korbzahl'), /Höchstens 20 Stück/.test(await zw.textContent('.schublade'))], ['20', true]); await zw.fertig();
 
+  // ---------------------------------------------------------------- Kabelhalter: Was man noch braucht, hängt an der Fassung
+  { const x = await seite(1360, 850); await x.geh('produkt/kabelhalter.html'); const glatt = (t) => t.replace(/\u00a0/g, ' '), stand = async () => [await x.textContent('[data-nummer]'), glatt(await x.textContent('[data-nicht-dabei]')), await x.getAttribute('.tafel-bild:not(.aus)', 'data-datei')], alle = [await stand()];
+    for (const v of ['M14L', 'M14G']) { await x.check(`input[value=${v}]`, { force: true }); await x.waitForTimeout(200); alle.push(await stand()); }
+    ok('Kabelhalter: Nummer, Fehlendes und Bild folgen der Fassung', alle, [['M14', 'Klebeband, Kabel', 'm14_1'], ['M14L', '12 Senkkopfschrauben (3 bis 3,5 mm), Kabel', 'm14_3'], ['M14G', 'Klebeband, 6 Senkkopfschrauben (3 bis 3,5 mm), Kabel', 'm14_4']]);
+    await x.click('#kaufform button[type=submit]'); await x.waitForTimeout(200); await x.geh('warenkorb.html'); ok('und im Warenkorb auch', (await x.$$eval('#posten dl', (l) => l.map((y) => y.textContent))).map(glatt), ['BefestigungGemischt, 4 ohne, 4 mit LöchernNicht dabeiKlebeband, 6 Senkkopfschrauben (3 bis 3,5 mm)']); await x.fertig(); }
+
   // ---------------------------------------------------------------- was gewählt wurde, steht auch in der Übersicht
   const c = await seite(1360, 850); await c.geh('produkt/wlan-aufsteller.html'); await c.fill('[data-feld=ssid]', 'Offen'); await c.click('#kaufform button[type=submit]'); await c.waitForTimeout(200); await c.geh('produkt/lesezeichen-set.html'); await c.click('#kaufform button[type=submit]'); await c.waitForTimeout(200); await c.geh('warenkorb.html');
   ok('leeres Passwort und leere Namen werden genannt', await c.$$eval('#posten dl', (l) => l.map((x) => x.textContent)), ['Name des WLANsOffenPasswortkeins, offenes Netz', 'Namenkeine']); await c.fertig();

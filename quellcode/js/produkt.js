@@ -16,6 +16,7 @@ function zeigeVariante(bild = true) {
   $('[data-nummer]').textContent = v.id;
   $('[data-masse]').textContent = v.masse;
   $('[data-dabei]').textContent = v.dabei || P.dabei;
+  if (v.nichtDabei) $('[data-nicht-dabei]').textContent = v.nichtDabei;
   const farbe = $('[data-variante]', form);
   if (farbe) farbe.textContent = v.name;
   const i = tafeln.findIndex((t) => t.dataset.datei === v.bild.datei);

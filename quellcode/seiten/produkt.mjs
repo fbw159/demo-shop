@@ -97,7 +97,7 @@ ${p.marke ? `<p class="leise">${p.marke}</p>` : ''}</div>
 <div><dt>Maße</dt><dd data-masse>${esc((erste || p).masse || p.masse)}</dd></div>
 <div><dt>Material</dt><dd>${esc(p.material)}</dd></div>
 <div><dt>Dabei</dt><dd data-dabei>${esc((erste && erste.dabei) || p.dabei)}</dd></div>
-${p.nichtDabei ? `<div><dt>Nicht dabei</dt><dd>${esc(p.nichtDabei)}</dd></div>` : ''}
+${p.nichtDabei ? `<div><dt>Nicht dabei</dt><dd data-nicht-dabei>${esc((erste && erste.nichtDabei) || p.nichtDabei)}</dd></div>` : ''}
 <div><dt>Hersteller</dt><dd>${hersteller(w)}</dd></div>
 </dl></div>
 <section class="sicherheit" aria-labelledby="sicher"><h2 id="sicher">Sicherheitshinweise</h2><p>${esc(p.sicherheit)}</p></section>

@@ -493,9 +493,15 @@ def schlauch(punkte, r, material):
     return ob
 
 
-def kabelhalter(art, x, y, d=0):
-    n = {1: "Kabelhalter_1er_1", 3: "Kabelhalter_3er_5", 5: "Kabelhalter_5er_7"}[art]
-    teile(O14, n, T(x, y, 0) @ R("Z", d) @ T(0, 7, 0) @ R("X", 90))
+def kabelhalter(art, x, y, d=0, loch=False, z=0.0, schrauben=()):
+    """Halter für 1, 3 oder 5 Kabel; loch = mit Schraublöchern, schrauben = Nummern der Kanäle, in denen eine Senkkopfschraube steckt."""
+    M = T(x, y, z) @ R("Z", d) @ T(0, 7, 0) @ R("X", 90)
+    teile(O14, "Kabelhalter_%der_%s%d" % (art, "Loch_" if loch else "", {1: 1, 3: 5, 5: 7}[art]), M)
+    if schrauben:
+        import m14_kabelhalter as m
+        koerper, _ = m.schraube()
+        for i in schrauben:
+            aus_manifold(koerper, glatt((0.80, 0.60, 0.26), 0.34, 0.6, 0.85, name="schraube"), M @ T(m.mitte(art, i), 0, 0), "schraube")       # gelb verzinkt
 
 
 @szene("m14_1")
@@ -517,6 +523,36 @@ def m14_2():
     schlauch([(0, -140, 2.3), (0, -46, 2.6), (0, -8, 5.7), (0, 0, 5.7), (0, 8, 5.7), (3, 54, 2.4), (16, 160, 2.4)], 2.0, hell)
     mitte(6, 0.7)
     st.kamera((0, 0, 5), azim=-26, elev=26, abstand=9.0, brennweite=480)
+
+
+def satz14(loch):
+    """Die acht Halter eines Sets auf einem Brett; loch = welche davon Schraublöcher haben und festgeschraubt sind (die ersten vier stehen links)."""
+    st.runde_box(148, 88, 14, 4.0, glatt("#D9C7AB", 0.6, 0.3, name="holz"), T(0, 0, 0), "brett", fase=0.8)
+    for i, (art, x, y) in enumerate(((5, -35, 27), (3, -23.5, 1), (1, -36, -25), (1, -12, -25), (5, 35, 27), (3, 23.5, 1), (1, 12, -25), (1, 36, -25))):
+        kabelhalter(art, x, y, 0, loch(i), 14.0, {1: (0,), 3: (0, 2), 5: (1, 3)}[art] if loch(i) else ())
+    mitte(14, 0.95)
+    st.kamera((1, 0, 14), azim=-10, elev=60, abstand=9.0, brennweite=184)
+
+
+@szene("m14_3")
+def m14_3():
+    satz14(lambda i: True)
+
+
+@szene("m14_4")
+def m14_4():
+    satz14(lambda i: i > 3)
+
+
+@szene("m14_5")
+def m14_5():
+    # aufs Brett geschraubt: links liegt schon ein Kabel über der Schraube, rechts sieht man sie noch
+    st.runde_box(84, 52, 18, 3.0, glatt("#D9C7AB", 0.6, 0.3, name="holz"), T(0, 0, 0), "brett", fase=0.8)
+    kabelhalter(3, 0, 0, 0, True, 18.0, (0, 2))
+    dunkel = glatt("#23272d", 0.5, 0.4, name="k1")
+    schlauch([(-13, -170, 2.3), (-12.6, -75, 3.2), (-12, -36, 19.6), (-11.5, -8, 23.7), (-11.5, 0, 23.7), (-11.5, 8, 23.7), (-11, 36, 19.6), (-9, 75, 3.2), (-4, 170, 2.3)], 2.2, dunkel)
+    mitte(18, 0.7)
+    st.kamera((1, 0, 22), azim=12, elev=60, abstand=9.0, brennweite=440)
 
 
 # ---------------------------------------------------------------- 15 Kopfhörerhalter

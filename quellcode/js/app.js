@@ -145,7 +145,7 @@ function info(p) {
   if (a.ohne && !mitText) zeilen.push(a.ohne);
   const persoenlich = a.art === 'persoenlich' || (a.art === 'wahlweise' && mitText), titel = (v && v.titel) || a.titel, zusatz = v && v.titel ? '' : a.untertitel || '';
   return {
-    a, v, cent, versand, zeilen, bild, persoenlich, titel, zusatz, fehlt: a.fehlt || '',
+    a, v, cent, versand, zeilen, bild, persoenlich, titel, zusatz, fehlt: (v && v.fehlt) || a.fehlt || '',
     ganz: zusatz ? `${titel}${/^[a-zäöü]/.test(zusatz) ? '' : ','} ${zusatz}` : titel, nummer: (v || a).id || p.id,
     masse: (v && v.masse) || (a.groessen ? '' : a.masse), material: (p.s && p.s.material) || a.material, dabei: (p.s && p.s.dabei) || (v && v.dabei) || a.dabei,
     link: p.s ? `${W}gestalten/${a.seite}.html?pos=${p.k}` : `${W}produkt/${a.slug}.html${a.felder || v ? `?pos=${p.k}` : ''}`,
