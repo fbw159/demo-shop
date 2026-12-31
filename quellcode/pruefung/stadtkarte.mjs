@@ -27,7 +27,7 @@ export async function dienste(ctx, U, { karte, orte, hoehe } = ROSTOCK) {
     if (u.includes('nominatim')) { zahl.suche++; return gib(treffer(u), 'application/json'); }
     if (u.includes('gdz_basemapde_3d')) return r.fulfill({ status: 404, body: '', headers: cors });
     if (m) { zahl.gelaende++; return gib(await gelaende(+m[1], +m[2], +m[3]), 'image/png'); }
-    if (/mapterhorn\.com|wcs/.test(u)) return r.fulfill({ status: 404, body: '', headers: cors });
+    if (/mapterhorn\.com|wcs|source\.coop/.test(u)) return r.fulfill({ status: 404, body: '', headers: cors });
     if (/tile\.openstreetmap|geodatenzentrum/.test(u)) { zahl.kacheln++; return gib(kachel, 'image/png'); }
     zahl.andere.push(u); return r.abort();
   });

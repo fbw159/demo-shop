@@ -40,7 +40,8 @@ async function klein(png) {
 /** Reliefkarte: was dabei ist und woraus es besteht, aus der Zusammenfassung des Generators und den Einstellungen p. */
 function relief(zeilen, p) {
   const wert = (k) => (zeilen.find((z) => z[0] === k) || ['', ''])[1], n = H.karten(), rot = /Rot \(Strecke/.test(wert('Farben')), frei = !p.frame.enabled, klammern = n > 1 && p.fields.clips !== false;
-  const farben = ['Weiß', 'Marineblau', 'Grün', /Grau \(Fels/.test(wert('Farben')) && 'Grau'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' und ');
+  // Mit Meeresboden in zwei Blautönen kommt Eisblau dazu, und ohne Rahmen ist dann nichts mehr weiß (Zeile „Farben“ aus dem Generator)
+  const farben = ['Weiß', 'Marineblau', 'Eisblau', 'Grün', 'Grau'].filter((f) => wert('Farben').includes(`${f} (`)).join(', ').replace(/, (?=[^,]*$)/, ' und ');
   const dabei = [n > 1 ? `${n} Karten` : 'Karte', p.frame.enabled && p.mount.feet && 'zwei Standfüße', klammern && 'Klammern', frei && 'Aufhänger'].filter(Boolean).join(', ');
   return { dabei, material: `PLA Matte in ${farben}${rot ? ', Strecke aus PLA Basic in Rot' : ''}${frei ? `, ${klammern ? 'Klammern und Aufhänger' : 'Aufhänger'} aus PLA Basic in Jadeweiß` : ''}` };
 }

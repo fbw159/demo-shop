@@ -1,4 +1,4 @@
-// Gestaltungsseite Reliefkarte: Gebiet suchen, Preise, mehrere Karten, eigene Strecke, 3D-Ansicht, Warenkorb, ändern. Höhen, Gewässer und Suche sind nachgebildet (stadtkarte.mjs, dienste).
+// Gestaltungsseite Reliefkarte: Gebiet suchen, Preise, mehrere Karten, eigene Strecke, 3D-Ansicht, Warenkorb, ändern, dazu Meeresboden und Rahmen als eigenes Teil an einem großen See. Höhen, Gewässer und Suche sind nachgebildet (stadtkarte.mjs, dienste).
 import { strFromU8, unzipSync } from 'fflate';
 import { dienste } from './stadtkarte.mjs';
 import { projektdatei, bestellung } from './druckdateien.mjs';
@@ -9,6 +9,13 @@ export const ZUGSPITZE = {
   karte: () => JSON.stringify({ version: 0.6, osm3s: { timestamp_osm_base: '2026-12-20T00:00:00Z' }, elements: [weg(1, { natural: 'water', name: 'See' }, [...see.slice(0, 24), see[0]]), weg(2, { waterway: 'river', name: 'Fluss' }, [[47.5, 10.9], [47.49, 11.0], [47.495, 11.08], [47.5, 11.2]])] }),
   orte: { zugspitze: { lat: '47.4211', lon: '10.9853', display_name: 'Zugspitze, Bayern, Deutschland', name: 'Zugspitze', type: 'peak', address: { state: 'Bayern' }, boundingbox: ['47.4210', '47.4212', '10.9852', '10.9854'] } },
   hoehe: (lat, lon) => { const E = (lon - 10.9853) * 75300, N = (lat - 47.4211) * 111200; return 780 + 2150 * Math.exp(-(E * E + N * N) / (2 * 2600 ** 2)) + 260 * Math.sin(E / 2100) * Math.cos(N / 1700); },
+};
+// Ein See auf einem Zehntel der Karte: Sein Grund wird nachgebildet, dafür braucht es keine Tiefendaten
+const ufer = Array.from({ length: 48 }, (_, i) => [47.45 + 0.0165 * Math.sin((i * Math.PI) / 24), 11.05 + 0.03 * Math.cos((i * Math.PI) / 24)]);
+export const SEE = {
+  karte: () => JSON.stringify({ version: 0.6, osm3s: { timestamp_osm_base: '2026-12-20T00:00:00Z' }, elements: [weg(1, { natural: 'water', name: 'Tiefsee' }, [...ufer, ufer[0]])] }),
+  orte: { tiefsee: { lat: '47.4500', lon: '11.0500', display_name: 'Tiefsee, Bayern, Deutschland', name: 'Tiefsee', type: 'water', address: { state: 'Bayern' }, boundingbox: ['47.4335', '47.4665', '11.0200', '11.0800'] } },
+  hoehe: (lat, lon) => { const E = (lon - 11.05) * 75300, N = (lat - 47.45) * 111200, r = Math.hypot(E / 2260, N / 1835); return r < 1 ? 600 : 602 + 420 * (1 - Math.exp(-(r - 1) * 1.6)) + 40 * Math.sin(E / 900) * Math.cos(N / 800) * Math.min(1, r - 1); },
 };
 const GPX = `<?xml version="1.0"?><gpx version="1.1" creator="Test" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Unsere Tour</name><trkseg>${Array.from({ length: 60 }, (_, i) => `<trkpt lat="${(47.4211 + 0.0007 * i).toFixed(5)}" lon="${(10.9853 + 0.0011 * i + 0.002 * Math.sin(i / 5)).toFixed(5)}"><ele>${2900 - 30 * i}</ele></trkpt>`).join('')}</trkseg></trk></gpx>`;
 
@@ -52,4 +59,31 @@ export default async function pruefe({ U, ok, seite }) {
     ok(n('Karte, Suche und Höhen wurden geladen'), [zahl.karte > 0, zahl.suche > 0, zahl.kacheln > 0, zahl.gelaende > 0], [true, true, true, true]); ok(n('keine Verbindung zu anderen Servern'), zahl.andere, []);
     await bestellung(p, ok, n, /^Druckdateien\/Artikel_1_TO-\d{6}-\w{4}_Topografie_.*\.3mf$/); await p.fertig();
   }
+  await meeresboden({ U, ok, seite });
+}
+
+/** Wellen, Meeresboden oder Seegrund, ein oder zwei Blautöne; Rahmen in einem Stück oder als eigenes Teil. Kostet alles gleich viel. */
+async function meeresboden({ U, ok, seite }) {
+  const p = await seite(390, 844), n = (t) => `Seegrund: ${t}`, zahl = await dienste(p.context(), U, SEE); p.setDefaultTimeout(240000);
+  const ruhig = async () => { await p.waitForFunction(() => window.__kunde.S.phase === 'ansehen' && !window.__kunde.S.busy); await p.waitForTimeout(500); }, betrag = async () => ((await p.textContent('#preis')).match(/[\d,]+\s€/) || [''])[0];
+  const lage = () => p.evaluate(() => { const m = window.__kunde.S.built.meta, f = m.floor; return [f ? f.kind : 'off', Boolean(m.ownFrame), m.waves > 0]; }), text = (q) => p.textContent(q);
+  await p.geh('gestalten/reliefkarte.html'); await p.waitForFunction(() => window.__kunde); await p.waitForTimeout(1000);
+  await p.fill('#q', 'Tiefsee'); await p.click('#btn-suche'); await p.waitForSelector('#treffer li[data-i]'); await p.locator('#treffer li[data-i]').first().click(); await p.waitForTimeout(1200);
+  await p.evaluate(() => { const k = window.__kunde; k.S.params.groundWidth = 12000; k.fieldsChanged(); }); await p.waitForTimeout(500);
+  await p.click('#halt .opt[data-v="wand"]'); await p.click('#btn-weiter'); await ruhig(); const preis = await betrag();
+  ok(n('zuerst Wellen und Rahmen in einem Stück, wie bisher'), await lage(), ['off', false, true]);
+  ok(n('die Wahl steht in der 3D-Ansicht'), await p.evaluate(() => [...document.querySelectorAll('#boden .opt')].map((b) => [b.dataset.v, b.getAttribute('aria-pressed'), b.offsetHeight >= 44])), [['off', 'true', true], ['one', 'false', true], ['two', 'false', true]]);
+  await p.click('#boden .opt[data-v="one"]'); await ruhig(); await p.locator('#s-boden').scrollIntoViewIfNeeded(); await p.bild('6_boden_eins');
+  ok(n('ein Blau, Rahmen als eigenes Teil'), await lage(), ['one', true, false]); ok(n('Hinweis: nachgebildet'), /nachgebildet/.test(await text('#boden-info')), true);
+  await p.click('#rahmen .opt[data-v="0"]'); await ruhig(); ok(n('ein Blau, Rahmen in einem Stück'), await lage(), ['one', false, false]);
+  await p.click('#boden .opt[data-v="two"]'); await ruhig(); await p.locator('#s-boden').scrollIntoViewIfNeeded(); await p.bild('7_boden_zwei');
+  ok(n('zwei Blautöne, der Rahmen ist dann immer ein eigenes Teil'), [await lage(), await p.isDisabled('#rahmen .opt[data-v="0"]')], [['two', true, false], true]); ok(n('kostet gleich viel'), await betrag(), preis);
+  const blick = await text('#zusammenfassung'); ok(n('Übersicht'), [/Seegrund statt Wellen, zwei Blautöne \(Seegrund nachgebildet\)/, /Eisblau \(/, /Rahmen als eigenes Teil/].map((x) => x.test(blick)), [true, true, true]);
+  await projektdatei(p, ok, n, /^Topografie_.*\.3mf$/);
+  await p.click('#btn-weiter'); await p.waitForSelector('#fertig[open]'); await p.click('text=Zum Warenkorb'); await p.waitForTimeout(800); await p.bild('8_boden_korb');
+  const korb = await text('#posten'), teil = await p.evaluate(() => { const i = window.HS.info(window.HS.korb.liste()[0]); return [i.dabei, i.material]; }); ok(n('Warenkorb nennt den Seegrund'), /Seegrund statt Wellen/.test(korb), true);
+  ok(n('Material mit Eisblau'), teil, ['Karte', 'PLA Matte in Weiß, Marineblau, Eisblau und Grün']);
+  await p.click('text=Ändern'); await p.waitForFunction(() => window.__kunde); await p.waitForTimeout(1000); await p.click('#btn-weiter'); await ruhig(); ok(n('Ändern holt die Wahl zurück'), await lage(), ['two', true, false]);
+  await p.click('#boden .opt[data-v="off"]'); await ruhig(); ok(n('zurück zu Wellen, Rahmen wieder in einem Stück'), await lage(), ['off', false, true]);
+  ok(n('keine Verbindung zu anderen Servern'), zahl.andere, []); await p.fertig();
 }
