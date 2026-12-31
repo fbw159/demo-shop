@@ -645,6 +645,7 @@ def m16_2():
 
 # ---------------------------------------------------------------- 17 Herzschale
 O17 = "17_Herzschale_Initialen"
+LIEGT17 = R("Z", 180)                            # gedruckt wird sie mit der Spitze nach hinten (Naht), hier zeigt die Spitze nach vorn
 
 
 def ring_schmuck(x, y, z, r=9.2, d=1.05, farbe=(0.83, 0.62, 0.25), M=None):
@@ -665,14 +666,14 @@ def schluessel(x, y, z, d):
 
 @szene("m17_1")
 def m17_1():
-    teile(O17, "Herzschale")
+    teile(O17, "Herzschale", LIEGT17)
     mitte(10, 0.95)
     st.kamera((0, -2, 6), azim=-14, elev=56, abstand=9.0, brennweite=168)
 
 
 @szene("m17_2")
 def m17_2():
-    teile(O17, "Herzschale")
+    teile(O17, "Herzschale", LIEGT17)
     ring_schmuck(-34, 22, 3.6); ring_schmuck(-22, 30, 3.6, 8.2, 0.8, (0.86, 0.86, 0.88))
     schluessel(26, 27, 2.5, 112)
     karte(78, -78, 12)

@@ -339,7 +339,7 @@ def gruppe():
     teile(z.O12, "Schild", M)
     teile(z.O12, "Fuss", T(-38, 62, 0) @ R("Z", 5))
     z.warnemuende(T(104, 24, 0) @ R("Z", 14))
-    teile(z.O17, "Herzschale", T(122, -112, 0) @ R("Z", 10))
+    teile(z.O17, "Herzschale", T(122, -112, 0) @ R("Z", 10) @ z.LIEGT17)
     z.dose("gross", T(212, 0, 0) @ R("Z", 12))
     z.dose("klein", T(236, -92, 0) @ R("Z", 6))
     L = T(372, 10, 0) @ R("Z", -124) @ T(0, 42, 0)
