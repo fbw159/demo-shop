@@ -55,6 +55,7 @@
     "herzform": true,
     "bilderrahmen": false,
     "lampe": true,
-    "reliefkarte": true
+    "reliefkarte": true,
+    "figuren": true
   }
 }

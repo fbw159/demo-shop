@@ -116,19 +116,28 @@ const korb = {
   dateien: (l = korb.liste()) => new Set([...l.map((p) => p.s && p.s.datei).filter(Boolean), ...(druck ? druck.gemerkt(l) : [])]),
 };
 
-/** Preis eines selbst gestalteten Stücks: Größe g (0, 1, 2), bei Reliefkarten mal Zahl der Karten, dazu, was Farbe, Halterung und Strecke mehr oder weniger kosten (aufpreis). */
-const stueckpreis = (a, g, wahl, karten) => (wahl || []).reduce((s, k) => s + ((a.aufpreis || {})[k] || 0), a.groessen[g].cent * Math.max(1, Math.round(Number(karten)) || 1));
+const ganz = (n) => Math.max(1, Math.round(Number(n)) || 1);
+/**
+ * Preis eines selbst gestalteten Stücks: Größe g (0, 1, 2; beim Tabletop-Zubehör die Nummer des Teils), bei Reliefkarten mal Zahl der Karten, dazu, was Farbe,
+ * Halterung und Strecke mehr oder weniger kosten (aufpreis). trupp = [verschiedene Figuren, Figuren insgesamt]: Nach der ersten kostet jede andere und jede gleiche weniger.
+ */
+function stueckpreis(a, g, wahl, karten, trupp) {
+  const cent = (wahl || []).reduce((s, k) => s + ((a.aufpreis || {})[k] || 0), a.groessen[g].cent * ganz(karten));
+  if (!a.weitere || !trupp) return cent;
+  const arten = ganz(trupp[0]);
+  return cent + (arten - 1) * a.weitere[g] + (Math.max(arten, ganz(trupp[1])) - arten) * a.gleiche[g];
+}
 
 /** Alles, was über eine Position zu sagen ist. Personalisiert heißt: nach Kundenangaben gefertigt, kein Widerrufsrecht. */
 function info(p) {
   const a = K[p.id];
   if (!a) return null;
   const v = a.varianten ? a.varianten.find((x) => x.id === p.v) || a.varianten[0] : null, f = p.f || {};
-  let cent = (v || a).cent, versand = (v || a).v || a.v, zeilen = [], bild = (v && v.bild) || a.bild;
+  let cent = (v || a).cent, versand = (v || a).v || a.v, zeilen = [], bild = (v && v.bild) || a.bild, art = '';
   if (a.groessen) {
-    const g = a.groessen[p.s ? p.s.g : -1];
+    const nr = !p.s ? -1 : p.s.teil ? a.groessen.findIndex((x) => x.id === p.s.teil) : p.s.g, g = a.groessen[nr];          // teil: Kennung beim Tabletop-Zubehör
     if (!g) return null;
-    cent = stueckpreis(a, p.s.g, p.s.wahl, p.s.karten); versand = g.v; zeilen = (p.s.zeilen || []).slice();
+    art = g.titel || ''; cent = stueckpreis(a, nr, p.s.wahl, p.s.karten, p.s.trupp); versand = g.v; zeilen = (p.s.zeilen || []).slice();
   }
   if (v) zeilen.push([a.variante, [v.name, v.sub].filter(Boolean).join(', ')]);
   const felder = (a.felder || []).filter((x) => gilt(x, f, v && v.id)), mitText = felder.some((x) => !x.wahl && !x.zahl && f[x.id]);          // eine Nummer allein macht noch keine Einzelanfertigung
@@ -143,7 +152,7 @@ function info(p) {
     else if (x.leer) zeilen.push([x.name, x.leer]);                    // zum Beispiel Passwort: keins, offenes Netz
   }
   if (a.ohne && !mitText) zeilen.push(a.ohne);
-  const persoenlich = a.art === 'persoenlich' || (a.art === 'wahlweise' && mitText), titel = (v && v.titel) || a.titel, zusatz = v && v.titel ? '' : a.untertitel || '';
+  const persoenlich = a.art === 'persoenlich' || (a.art === 'wahlweise' && (mitText || Boolean(p.s && p.s.text))), titel = (v && v.titel) || art || a.titel, zusatz = v && v.titel ? '' : a.untertitel || '';
   return {
     a, v, cent, versand, zeilen, bild, persoenlich, titel, zusatz, fehlt: (v && v.fehlt) || a.fehlt || '',
     ganz: zusatz ? `${titel}${/^[a-zäöü]/.test(zusatz) ? '' : ','} ${zusatz}` : titel, nummer: (v || a).id || p.id,
@@ -307,7 +316,7 @@ const mailOk = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
   const roh = dauer.lesen(KORB);
   if (Array.isArray(roh) && roh.length) { const l = korb.liste(); if (l.length < roh.length) { if (l.length) dauer.schreiben(KORB, l); else dauer.weg(KORB); dateien.aufraeumen(korb.dateien(l)); } }
   const z = dauer.lesen('kunde.zeit');
-  if (z && Date.now() - z > TAGE * 864e5) for (const k of ['kunde.stadtkarte.v1', 'kunde.topografie.v1', 'kunde.lithophanie.v1', 'kunde.zeit']) dauer.weg(k);
+  if (z && Date.now() - z > TAGE * 864e5) for (const k of ['kunde.stadtkarte.v1', 'kunde.topografie.v1', 'kunde.lithophanie.v1', 'kunde.figuren.v1', 'kunde.zeit']) dauer.weg(k);
 }
 
 /** Kann der Browser AVIF mit Transparenz? (Safari erst ab 16.4) */

@@ -10,12 +10,12 @@ SHOP.angaben.JAHR = String(new Date().getFullYear());          // für ©, auch 
 /** Solange der Shop eine Demo ist: { zugang: Prüfsumme des Codes, pfad: Unterordner im Netz }. Vor dem Start in shop.json auf null. */
 export const DEMO = SHOP.demo || null;
 /** Was sich selbst gestalten lässt, in der Reihenfolge des Shops. Schlüssel aus GESTALTEN in daten/produkte.mjs, an und aus in shop.json unter „zeige“. */
-export const SELBST = ['SK', SHOP.zeige.reliefkarte && 'TO', 'LI', SHOP.zeige.lampe && 'LI-L'].filter(Boolean);
+export const SELBST = ['SK', SHOP.zeige.reliefkarte && 'TO', 'LI', SHOP.zeige.lampe && 'LI-L', ...(SHOP.zeige.figuren ? ['FI', 'FI-Z'] : [])].filter(Boolean);
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const euro = (cent) => (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€';
 // weiche Trennstellen für lange Wörter in Überschriften
-const TRENNEN = { Kopfhörerhalter: 'Kopfhörer|halter', Batteriespender: 'Batterie|spender', Spielkartenbox: 'Spielkarten|box', Namensschild: 'Namens|schild', Schallplatten: 'Schall|platten', Schaltzeichen: 'Schalt|zeichen', Lesezeichen: 'Lese|zeichen', Widerrufsbelehrung: 'Widerrufs|belehrung', Datenschutzerklärung: 'Datenschutz|erklärung', Gewährleistungsrechte: 'Gewähr|leistungs|rechte', Stadtkarte: 'Stadt|karte', Reliefkarte: 'Relief|karte', Fotolampe: 'Foto|lampe', Untersetzer: 'Unter|setzer', Wellenmuster: 'Wellen|muster', Kompassrose: 'Kompass|rose', Elementsymbolen: 'Element|symbolen', Warnemünde: 'Warne|münde' };
+const TRENNEN = { Kopfhörerhalter: 'Kopfhörer|halter', Batteriespender: 'Batterie|spender', Spielkartenbox: 'Spielkarten|box', Namensschild: 'Namens|schild', Schallplatten: 'Schall|platten', Schaltzeichen: 'Schalt|zeichen', Lesezeichen: 'Lese|zeichen', Widerrufsbelehrung: 'Widerrufs|belehrung', Datenschutzerklärung: 'Datenschutz|erklärung', Gewährleistungsrechte: 'Gewähr|leistungs|rechte', Stadtkarte: 'Stadt|karte', Reliefkarte: 'Relief|karte', Fotolampe: 'Foto|lampe', Drachenschlund: 'Drachen|schlund', Geländeflächen: 'Gelände|flächen', Zustandsringe: 'Zustands|ringe', Messschwert: 'Mess|schwert', Untersetzer: 'Unter|setzer', Wellenmuster: 'Wellen|muster', Kompassrose: 'Kompass|rose', Elementsymbolen: 'Element|symbolen', Warnemünde: 'Warne|münde' };
 export const trenn = (s) => esc(s).replace(/3D-[A-Za-zäöüß]+/g, (w) => `<span class="nu">${w}</span>`).replace(/(?<![\w-<])[A-Za-zÄÖÜäöüß-]+/g, (w) => (TRENNEN[w] ? TRENNEN[w].replace(/\|/g, '&shy;') : w));
 
 export const IKON = {
@@ -81,14 +81,14 @@ const FEST = {
   DATUM: SHOP.rechtstexteStand,
   'NAME, LIEFERADRESSE UND E-MAIL-ADRESSE': 'Name, Lieferadresse und E-Mail-Adresse',
   'WARENKORB UND SITZUNG DES SHOPS': 'shop.korb.v1<br>Datenbank „shop“<br>shop.kasse.v1<br>shop.fertig.v1',
-  INHALT: 'Ihr Warenkorb mit allen Eingaben, die Druckaufträge Ihrer Karten und Leuchtbilder samt Foto und Ihre Angaben an der Kasse. Das alles bleibt in Ihrem Browser, bis Sie bestellen. Danach steht dort noch die Bestätigung Ihrer Bestellung.',
+  INHALT: `Ihr Warenkorb mit allen Eingaben, die Druckaufträge Ihrer Karten${SHOP.zeige.figuren ? ', Figuren' : ''} und Leuchtbilder samt Foto und Ihre Angaben an der Kasse. Das alles bleibt in Ihrem Browser, bis Sie bestellen. Danach steht dort noch die Bestätigung Ihrer Bestellung.`,
   DAUER: 'Bis Sie bestellen oder den Artikel entfernen. Nach 30 Tagen löscht die Seite beides, sobald Sie das nächste Mal vorbeikommen. Die Angaben an der Kasse und die Bestätigung bleiben nur, bis Sie den Tab schließen.',
 };
 export const offeneFelder = new Set();
-/** {{Feld}} -> Angabe aus shop.json oder gelb markierter Platzhalter; {{~Wert}} -> Vorschlagswert; {{#lampe}}…{{/lampe}} -> nur, wenn die Lampe im Shop ist. */
+/** {{Feld}} -> Angabe aus shop.json oder gelb markierter Platzhalter; {{~Wert}} -> Vorschlagswert; {{#lampe}}…{{/lampe}} -> nur, wenn die Lampe im Shop ist (ebenso reliefkarte und figuren). */
 export function fuellen(t, w = '') {
   return t
-    .replace(/\{\{#(reliefkarte|lampe)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, k, x) => (SHOP.zeige[k] ? x : ''))
+    .replace(/\{\{#(reliefkarte|lampe|figuren)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, k, x) => (SHOP.zeige[k] ? x : ''))
     .replace(/\{\{#klein\}\}([\s\S]*?)\{\{\/klein\}\}/g, SHOP.kleinunternehmer ? '$1' : '')
     .replace(/\{\{#regel\}\}([\s\S]*?)\{\{\/regel\}\}/g, SHOP.kleinunternehmer ? '' : '$1')
     .replace(/\{\{~([\s\S]*?)\}\}/g, (_, v) => (SHOP.vorschlaegeBestaetigt || !SHOP.entwurf ? v : `<mark class="vorschlag" title="Vorschlag, noch zu bestätigen">${v}</mark>`))
@@ -105,7 +105,7 @@ export const hersteller = (w) => fuellen('{{SHOPNAME}}, {{VORNAME NACHNAME 1}} u
 export const STEUER = SHOP.kleinunternehmer ? 'Endpreis, keine Umsatzsteuer gemäß § 19 UStG' : 'inklusive gesetzlicher Umsatzsteuer';
 
 // ------------------------------------------------------------------ Seite
-export const HAUPT = [['sortiment.html', 'Sortiment'], ['stadtkarte.html', 'Stadtkarte'], SHOP.zeige.reliefkarte && ['reliefkarte.html', 'Reliefkarte'], ['leuchtbild.html', 'Leuchtbild'], ['druckauftrag.html', 'Druckauftrag'], ['ueber-uns.html', 'Über uns']].filter(Boolean);
+export const HAUPT = [['sortiment.html', 'Sortiment'], ['stadtkarte.html', 'Stadtkarte'], SHOP.zeige.reliefkarte && ['reliefkarte.html', 'Reliefkarte'], ['leuchtbild.html', 'Leuchtbild'], SHOP.zeige.figuren && ['tabletop-figuren.html', 'Figuren'], ['druckauftrag.html', 'Druckauftrag'], ['ueber-uns.html', 'Über uns']].filter(Boolean);
 
 /**
  * Prüfsumme des Zugangscodes, im Browser und hier dieselbe. Sie schützt nichts, Repo und Seiten sind öffentlich. Sie sorgt nur dafür,
@@ -146,7 +146,7 @@ export function fuss(w) {
 <div><a class="marke" href="${w}index.html" aria-label="${esc(SHOP.name)}, zur Startseite">${LOGO(true)}<span class="marke-name">${esc(SHOP.name)}</span></a>
 <p>${esc(SHOP.zusatz)}. Eigene Entwürfe, Karten und Leuchtbilder nach Ihren Wünschen und Drucke aus Ihrer Datei.</p>
 <p>${fuellen('{{E-MAIL}}', w)}<br>${fuellen('{{TELEFON}}', w)}</p></div>
-<div><h2>Einkaufen</h2><ul>${li('sortiment.html', 'Sortiment')}${li('stadtkarte.html', 'Stadtkarte gestalten')}${SHOP.zeige.reliefkarte ? li('reliefkarte.html', 'Reliefkarte gestalten') : ''}${li('leuchtbild.html', 'Leuchtbild gestalten')}${SHOP.zeige.lampe ? li('fotolampe.html', 'Fotolampe gestalten') : ''}${li('druckauftrag.html', 'Eigene Datei drucken lassen')}${li('was-wir-nicht-drucken.html', 'Was wir nicht drucken')}</ul></div>
+<div><h2>Einkaufen</h2><ul>${li('sortiment.html', 'Sortiment')}${li('stadtkarte.html', 'Stadtkarte gestalten')}${SHOP.zeige.reliefkarte ? li('reliefkarte.html', 'Reliefkarte gestalten') : ''}${li('leuchtbild.html', 'Leuchtbild gestalten')}${SHOP.zeige.lampe ? li('fotolampe.html', 'Fotolampe gestalten') : ''}${SHOP.zeige.figuren ? `${li('tabletop-figuren.html', 'Tabletop-Figuren gestalten')}${li('tabletop-zubehoer.html', 'Tabletop-Zubehör gestalten')}` : ''}${li('druckauftrag.html', 'Eigene Datei drucken lassen')}${li('was-wir-nicht-drucken.html', 'Was wir nicht drucken')}</ul></div>
 <div><h2>Hilfe</h2><ul>${li('versand-zahlung.html', 'Versand und Zahlung')}${li('fragen.html', 'Fragen und Antworten')}${li('material-pflege.html', 'Material und Pflege')}${li('kontakt.html', 'Kontakt')}${li('ueber-uns.html', 'Über uns')}</ul></div>
 <div><h2>Rechtliches</h2><ul>${li('impressum.html', 'Impressum')}${li('datenschutz.html', 'Datenschutz')}${li('agb.html', 'AGB')}${li('widerrufsbelehrung.html', 'Widerrufsbelehrung')}${li('gewaehrleistung.html', 'Ihre gesetzlichen Gewährleistungsrechte')}${li('quellen-lizenzen.html', 'Quellen und Lizenzen')}</ul>
 <a class="knopf klein" href="${w}widerrufen.html">Vertrag widerrufen</a></div>

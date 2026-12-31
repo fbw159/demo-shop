@@ -1,12 +1,12 @@
 # Demo-Shop
 
-Die Shop-Website als Demo zum Ausprobieren: Sortiment, Warenkorb, Kasse und die Seiten, auf denen Kunden ihre Stadtkarte, Reliefkarte, ihr Leuchtbild oder ihre runde Lampe selbst gestalten. **Hier wird nichts verkauft.** Bestellungen bleiben im Browser, jede Seite trägt oben einen Demo-Hinweis, und Suchmaschinen sind ausgesperrt.
+Die Shop-Website als Demo zum Ausprobieren: Sortiment, Warenkorb, Kasse und die Seiten, auf denen Kunden ihre Stadtkarte, Reliefkarte, ihr Leuchtbild, ihre runde Lampe oder Figuren und Zubehör für den Spieltisch selbst gestalten. **Hier wird nichts verkauft.** Bestellungen bleiben im Browser, jede Seite trägt oben einen Demo-Hinweis, und Suchmaschinen sind ausgesperrt.
 
 **Online:** `https://fbw159.github.io/demo-shop/?code=…` (GitHub Pages, Branch `main`, Ordner `/ (root)`). Ohne Code landet man auf einer Eingangsseite. Der Code steht nicht hier, weil das Repo öffentlich ist. Er ist auch kein echter Schutz: Er sorgt nur dafür, dass niemand zufällig in der Demo landet.
 
-**Neu am 30.12.2026:** Zu allem, was sich selbst gestalten lässt, gibt es in der Demo die fertige Projektdatei für Bambu Studio, siehe „Projektdateien zum Drucken“.
+**Neu am 31.12.2026:** Tabletop-Figuren und Tabletop-Zubehör zum Selbstgestalten, siehe „Figuren“. **Neu am 30.12.2026:** Zu allem, was sich selbst gestalten lässt, gibt es in der Demo die fertige Projektdatei für Bambu Studio, siehe „Projektdateien zum Drucken“.
 
-**Stand 31.12.2026**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.20.
+**Stand 31.12.2026**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.21.
 
 ---
 
@@ -22,7 +22,7 @@ Im `quellcode/`:
 | Datei oder Ordner | Inhalt |
 |---|---|
 | `shop.json` | Name, Demo, Angaben fürs Impressum, Versandpreise, Lieferzeiten, Lohndruckpreise, was im Shop zu sehen ist (`zeige`) |
-| `daten/produkte.mjs` | Artikel mit Preisen, Texten, Maßen und Sicherheitshinweisen. Unter `GESTALTEN` stehen Stadtkarte (SK), Reliefkarte (TO), Leuchtbild (LI) und runde Lampe (LI-L) mit ihren Größen und Aufpreisen |
+| `daten/produkte.mjs` | Artikel mit Preisen, Texten, Maßen und Sicherheitshinweisen. Unter `GESTALTEN` stehen Stadtkarte (SK), Reliefkarte (TO), Leuchtbild (LI), runde Lampe (LI-L), Tabletop-Figuren (FI) und Tabletop-Zubehör (FI-Z) mit ihren Größen und Aufpreisen |
 | `seiten/` | Texte und Aufbau der Seiten. „Über uns“, „Kontakt“, „Material und Pflege“ und „Fragen und Antworten“ stehen in `seiten/texte.mjs`, die Seiten der selbst gestalteten Artikel in `seiten/gestalten.mjs` |
 | `recht/` | Rechtstexte. Vorlage sind die Word-Dateien in der OneDrive |
 | `js/`, `css/shop.css` | Warenkorb, Kasse, Vorschau mit Namen, Aussehen |
@@ -42,18 +42,27 @@ cd quellcode
 npm install                                                     # einmalig
 node bauen.mjs                                                  # alles außer den Gestaltungsseiten
 node bauen.mjs --generator=../../Generator_3D-Shop/quellcode    # auch die Gestaltungsseiten (im Generator vorher einmal: npm ci)
-node pruefung/alles.mjs                                         # danach prüfen, dauert etwa zehn Minuten
+node pruefung/alles.mjs                                         # danach prüfen, dauert etwa zwanzig Minuten
 ```
 
 - **Preis der Gestaltungsartikel geändert?** Mit `--generator` bauen, denn die Aufpreise stehen auch an den Knöpfen der Gestaltungsseiten.
-- **Etwas aus- oder einblenden:** in `shop.json` unter `zeige`. `reliefkarte` und `lampe` nehmen den Artikel ganz aus dem Shop: Menü, Startseite, Sortiment, eigene Seite, Texte. Danach mit `--generator` bauen. `bilderrahmen` (für LED-Leuchtplatten) ist aus und hat noch keinen Preis.
-- **Eine Farbe ist nicht da:** oben in `daten/produkte.mjs` herausnehmen. `DOSE` gilt für die Schraubdose mit eigenem Deckel (PLA), `PETG` für alle Untersetzer zum Selbstgestalten, die Mondphasen haben ihre zwei Farben in `varianten`.
+- **Etwas aus- oder einblenden:** in `shop.json` unter `zeige`. `reliefkarte`, `lampe` und `figuren` nehmen den Artikel ganz aus dem Shop: Menü, Startseite, Sortiment, eigene Seite, Texte. Danach mit `--generator` bauen. `bilderrahmen` (für LED-Leuchtplatten) ist aus und hat noch keinen Preis.
+- **Eine Farbe ist nicht da:** oben in `daten/produkte.mjs` herausnehmen. `DOSE` gilt für die Schraubdose mit eigenem Deckel (PLA), `PETG` für alle Untersetzer zum Selbstgestalten, die Mondphasen haben ihre zwei Farben in `varianten`. Die Farben der Figuren stehen im Generator (`PALETTE` in `quellcode/figuren/src/core/params.js`), danach mit `--generator` bauen.
 - **Neuer Zugangscode:** `node werkzeuge/zugang.mjs <neuer code>`, dann bauen. Eingetragen wird nur eine Prüfsumme. Den Code nicht ins Repo und nicht in eine Commit-Nachricht schreiben.
 - **Echte Fotos:** quadratisch als `quellcode/fotos/<Bildname>.jpg` ablegen, zum Beispiel `m01_1.jpg` für den Leuchtturm (die Namen stehen in `produkte.mjs` bei `bilder`), dann `node werkzeuge/bilder.mjs` und `node bauen.mjs`. Der Hinweis „Computeransicht“ verschwindet bei diesem Bild von selbst. Handyfotos enthalten oft den Aufnahmeort: vorher ohne Ortsdaten speichern, das Repo ist öffentlich.
 - **Vorschau mit Namen:** `daten/wunsch.json`, `trikots.json` und `auslage.json` nicht von Hand ändern. `werkzeuge/wunsch_daten.py`, `trikot_daten.py` und `auslage_daten.py` lesen sie aus den Modellordnern der OneDrive.
-- **Bilder:** Die Produktbilder entstehen aus den Druckdaten (`werkzeuge/render/`, Blender als Python-Modul `bpy`). Für Reliefkarte und Lampe rechnen `relief.mjs` und `lampe.mjs` die Modelle mit dem Generator.
+- **Bilder:** Die Produktbilder entstehen aus den Druckdaten (`werkzeuge/render/`, Blender als Python-Modul `bpy`). Für Reliefkarte, Lampe und Figuren rechnen `relief.mjs`, `lampe.mjs` und `figuren.mjs` die Modelle mit dem Generator (Szenen der Figuren: `szenen6.py`).
 
 **Gelb und gepunktet:** Gelbe Felder wie `[TELEFON]` fehlen noch in `shop.json` unter `angaben`. Gepunktet unterstrichen sind Werte, die in den Rechtstexten als Vorschlag stehen. Stimmen sie, `vorschlaegeBestaetigt` auf `true` setzen.
+
+## Figuren
+
+Zwei Artikel, eine Gestaltungsseite (`gestalten/figuren.html`), oben umzuschalten: **Tabletop-Figuren** (FI) und **Tabletop-Zubehör** (FI-Z).
+
+- **Preis der Figuren:** in `daten/produkte.mjs` je Größe drei Werte: die erste Figur (`groessen`), jede weitere andere (`weitere`) und jede weitere gleiche (`gleiche`). Reiter und Tiere kosten dasselbe. **Preis des Zubehörs:** je Teil einer, dazu die Versandgröße. Alles Vorschläge, noch nicht beschlossen.
+- **Widerruf:** Ohne eigenen Text sind es Katalogwaren mit Widerrufsrecht und kurzer Lieferzeit. Steht ein Name auf der Base oder ein eigener Text auf Wappenbox, Taverne oder Kerker, behandelt der Shop das Stück wie die anderen mit Namen (`p.s.text` in `js/app.js`).
+- **Farben:** nur, was wir auf Vorrat haben. Eine andere Farbe kommt auch über alte Einstellungen nicht in den Auftrag.
+- **Vor dem Verkauf** klären, ob die Figuren als Spielzeug gelten. Bis dahin sind sie hier nur zum Ausprobieren, `figuren: false` nimmt sie heraus.
 
 ## Projektdateien zum Drucken
 
@@ -61,7 +70,7 @@ Nur in der Demo: Neben „In den Warenkorb“ steht **Projektdatei zum Drucken l
 
 | Artikel | Wer rechnet | Dauer |
 |---|---|---|
-| Stadtkarte, Reliefkarte, Leuchtbild, runde Lampe | die Gestaltungsseite selbst, mit dem Rechenkern des Generators | wenige Sekunden |
+| Stadtkarte, Reliefkarte, Leuchtbild, runde Lampe, Figuren und Zubehör | die Gestaltungsseite selbst, mit dem Rechenkern des Generators | wenige Sekunden |
 | WLAN-Aufsteller, Organizer, Namensschild, Türschild, Herzschale, Lesezeichen, Spielkartenbox, Schraubdose, Disketten, Trikots, Schallplatten, Ihre Auswahl | `druck/`: die Python-Skripte aus der OneDrive, unverändert im Browser | 5 bis 45 Sekunden, beim ersten Mal lädt der Browser dazu rund 10 MB |
 | fertige Artikel ohne eigene Angaben | niemand, ihre Datei liegt in der OneDrive. Der Arbeitszettel der Bestellung nennt den Ort (`daten/ablage.mjs`) | |
 
@@ -81,7 +90,7 @@ PayPal fehlt ebenfalls. Angeschlossen wird beides in `js/kasse.js`, Funktion `ab
 
 ## Vor dem echten Start
 
-1. Was noch nicht fertig ist, in `shop.json` unter `zeige` ausschalten, zum Beispiel Reliefkarte und Lampe.
+1. Was noch nicht fertig ist, in `shop.json` unter `zeige` ausschalten, zum Beispiel Reliefkarte, Lampe und Figuren.
 2. Angaben in `shop.json` eintragen, Vorschläge in den Rechtstexten bestätigen.
 3. Bestellungen anschließen, dann `bestellungenGehenRaus` auf `true`, `entwurf` auf `false` und `demo` auf `null` setzen. Damit verschwinden Demo-Hinweis, Zugangscode, die Sperre für Suchmaschinen und die Projektdateien zum Drucken. Vorher entscheiden, wo sie bei echten Bestellungen entstehen: Im Browser der Kunden geht es nur ohne die Skripte aus `druck/`, also bei uns nach dem Eingang. Der Bau bricht ab, solange das nicht zusammenpasst.
 4. Mit `--generator` bauen, prüfen und den Hauptordner ohne `quellcode/` auf den eigenen Webspace legen.

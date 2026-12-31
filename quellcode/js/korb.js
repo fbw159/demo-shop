@@ -5,7 +5,7 @@ const { $, h, euro, korb, info, summe, postenBild, angabenListe, titelZeile, mit
 const liste = $('#posten'), meld = $('#korb-meldung');
 
 /** Die Übersicht vor dem Kauf (Kasse) zeigt alles. Hier steht, woran man sein Stück erkennt und was den Preis bestimmt. */
-const LANG = ['Ausschnitt', 'Auf Ihrer Karte'], RELIEF = ['Relief', 'Farben', 'Fels und Schnee', 'Gewässer'];
+const LANG = ['Ausschnitt', 'Auf Ihrer Karte', 'Base'], RELIEF = ['Relief', 'Farben', 'Fels und Schnee', 'Gewässer'];
 const knapp = (l, id) => l.filter(([k, v]) => !LANG.includes(k) && !(id === 'TO' && RELIEF.includes(k)) && !(k === 'Markierung' && v === 'keine')).map(([k, v]) => [k, k === 'Farben' ? v.split(':')[0] : k === 'Gebiet' ? v.replace(/ \([-\d., ]+\)$/, '') : v]);
 function zeile(p) {
   const i = info(p), zuviel = h('p.leise', { role: 'status', hidden: true, style: 'margin:8px 0 0' }, `Höchstens ${HOECHSTENS} Stück. Mehr bieten wir Ihnen gern auf Anfrage an.`);

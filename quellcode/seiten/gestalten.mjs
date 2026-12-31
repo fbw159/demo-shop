@@ -42,18 +42,38 @@ const TEXT = {
     schritte: [['Foto laden', 'JPG, PNG oder WebP. Helle Bilder mit klaren Kontrasten wirken am besten.'], ['Ausschnitt, Größe und Sockelfarbe wählen', 'Ziehen Sie einen Rahmen um das, was zu sehen sein soll.'], ['Im Licht ansehen', 'Die Vorschau dreht sich mit der Maus oder dem Finger und schaltet das Licht an und aus.'], ['In den Warenkorb legen', 'Bis zum Klick auf „zahlungspflichtig bestellen“ können Sie alles ändern.']],
     mehr: ['Wo das Bild hell ist, ist die Wand dünn und lässt viel Licht durch, wo es dunkel ist, ist sie dicker. Das nennt man Lithophanie, im 19. Jahrhundert gab es das schon aus Porzellan.', 'In die kleine und die mittlere Lampe passt ein LED-Teelicht, in die große passen mehrere. Im echten Licht wirkt das Bild etwas anders als in der Vorschau.', 'Lieber flach oder gebogen? Das gibt es als <a href="leuchtbild.html">Leuchtbild</a>.'],
   },
+  FI: {
+    titel: 'Ihre eigenen Tabletop-Figuren', pfad: 'tabletop-figuren.html', ziel: 'gestalten/figuren.html?form=figuren', knopf: 'Figur jetzt gestalten',
+    vor: 'Eine Ritterin, ein Ork oder gleich ein ganzer Goblin-Trupp für den Spieltisch: Sie wählen Volk, Ausrüstung und Farben, wir drucken Ihre Figuren flach und farbig, vorn und hinten mit eigenem Bild.',
+    meta: 'Fantasy-Figuren für den Spieltisch selbst gestalten: zwölf Völker, Reiter und Tiere, Waffen, Rüstung und Farben wählen, in 3D ansehen und bestellen. Farbig gedruckt, nichts zu bemalen.',
+    punkte: ['Zwölf Völker: Mensch, Elf, Zwerg, Halbling, Ork, Goblin, Skelett, Echse, Dämon, Troll, Minotaurus und Golem', 'Zu Fuß, beritten oder ein Tier allein, mit 35 Vorlagen zum Loslegen', 'Waffe, Schild, Rüstung, Kopfbedeckung, Haare und Umhang einzeln wählbar', 'Vier Farben je Figur, 19 stehen zur Wahl', '32 mm für den Spieltisch, 54 und 75 mm für Vitrine und Regal', 'Sieben Böden für die Base, auf Wunsch mit Namen'],
+    schritte: [['Figur aussuchen', 'Vorlage antippen oder eine zufällige würfeln.'], ['Anpassen und färben', 'Jede Änderung sehen Sie sofort in 3D, auch von hinten.'], ['Trupp zusammenstellen', 'Gleiche Figuren hochzählen, andere dazunehmen. Nach der ersten kostet jede weniger.'], ['In den Warenkorb legen', 'Bis zum Klick auf „zahlungspflichtig bestellen“ können Sie alles ändern.']],
+    mehr: ['Unsere Figuren sind flach, wie ein kräftiger Aufsteller, und keine rundum geformten Miniaturen. Dafür sind sie farbig gedruckt: Sie brauchen weder Pinsel noch Farbe.', 'Figur und Base kommen in zwei Teilen zum Zusammenstecken. Mit einem Tropfen Sekundenkleber im Schlitz sitzt die Figur auch im Getümmel fest.', 'Alle Motive haben wir selbst entworfen. Sie gehören zu keinem bestimmten Spiel und passen auf jeden Tisch.', 'Dazu gibt es <a href="tabletop-zubehoer.html">Würfeltürme, Gelände und Spielhilfen</a>.'],
+  },
+  'FI-Z': {
+    titel: 'Würfeltürme, Gelände und Spielhilfen', pfad: 'tabletop-zubehoer.html', ziel: 'gestalten/figuren.html?form=zubehoer', knopf: 'Zubehör jetzt gestalten',
+    vor: 'Vom Wachturm, durch den die Würfel poltern, bis zum Messdolch: 16 Teile und Sets für den Spieltisch, alle in Ihren Farben.',
+    meta: 'Würfeltürme, Würfelboxen, Mauern, Bäume und Spielhilfen für Tabletop und Rollenspiel: Farben, Zeichen und Text selbst wählen, in 3D ansehen und bestellen.',
+    punkte: ['Drei Würfeltürme, dazu Box, Fass, Arena und Kerker für Ihre Würfel', 'Sechs Sets Gelände: Mauern, Bäume, Lager, Ruinen, Hügel und Flächen', 'Zustandsringe, Marschblock und Messklingen in Zoll und Zentimetern', 'Jeder Bereich in seiner eigenen Farbe, 19 stehen zur Wahl', 'Auf Banner und Deckel ein Zeichen nach Wahl, vom zwanzigseitigen Würfel bis zur Krone', 'Taverne, Wappenbox und Würfelkerker auf Wunsch mit eigenem Text'],
+    schritte: [['Teil aussuchen', 'Alle 16 stehen mit Bild und Preis zur Wahl.'], ['Farben, Zeichen und Text wählen', 'Das Modell zeigt jede Änderung sofort.'], ['In 3D ansehen', 'Drehen und zoomen, bis alles passt.'], ['In den Warenkorb legen', 'Bis zum Klick auf „zahlungspflichtig bestellen“ können Sie alles ändern.']],
+    mehr: ['Alles wird gesteckt, geschraubt oder gelegt, Kleber brauchen Sie nicht. In die Würfeltürme passen Würfel bis 25 mm.', 'Die Größen passen zu Figuren im Maßstab 32 mm: Die Mauern stehen in einem Raster von einem Zoll, die Ringe gibt es für die üblichen Bases.', 'Würfel und Figuren auf den Bildern sind nicht dabei. Passende Figuren gestalten Sie unter <a href="tabletop-figuren.html">Tabletop-Figuren</a>.'],
+  },
 };
 
-/** Größen und Preise. Bei der Stadtkarte zwei Preise je Größe (bunt, weiß), darunter, was Standfüße, Ständer oder die eigene Strecke kosten. */
-const preisliste = (p) => (p.aufpreis && p.aufpreis.weiss ? `<table class="beispiele groessen zwei"><caption class="unsichtbar">Größen und Preise</caption><thead><tr><th scope="col">Größe</th><th scope="col">Bunt</th><th scope="col">Weiß</th></tr></thead><tbody>${p.groessen.map(([n, m, c]) => `<tr><th scope="row">${n}<small>${m}</small></th><td>${euro(c)}</td><td>${euro(c + p.aufpreis.weiss)}</td></tr>`).join('')}</tbody></table>
+/** Figuren: erste, jede andere und jede gleiche Figur, je Größe. */
+const figurenpreise = (p) => `<table class="beispiele groessen zwei drei"><caption class="unsichtbar">Größen und Preise</caption><thead><tr><th scope="col">Größe</th><th scope="col">Erste Figur</th><th scope="col">Jede andere</th><th scope="col">Jede gleiche</th></tr></thead><tbody>${p.groessen.map(([n, m, c], i) => `<tr><th scope="row">${n}<small>${m}</small></th><td>${euro(c)}</td><td>${euro(p.weitere[i])}</td><td>${euro(p.gleiche[i])}</td></tr>`).join('')}</tbody></table>
+<p class="leise dazu">Zum Beispiel ein Ork und fünf gleiche Goblins in Klein: ${euro(p.groessen[0][2] + p.weitere[0] + 4 * p.gleiche[0])}. Reiter und Tiere kosten dasselbe, der Name auf der Base nichts extra.</p>`;
+/** Größen und Preise, beim Tabletop-Zubehör die Teile (jedes führt gleich zu seiner Gestaltung). Bei der Stadtkarte zwei Preise je Größe (bunt, weiß), darunter, was Standfüße, Ständer oder die eigene Strecke kosten. */
+const preisliste = (p, w) => (p.weitere ? figurenpreise(p) : p.aufpreis && p.aufpreis.weiss ? `<table class="beispiele groessen zwei"><caption class="unsichtbar">Größen und Preise</caption><thead><tr><th scope="col">Größe</th><th scope="col">Bunt</th><th scope="col">Weiß</th></tr></thead><tbody>${p.groessen.map(([n, m, c]) => `<tr><th scope="row">${n}<small>${m}</small></th><td>${euro(c)}</td><td>${euro(c + p.aufpreis.weiss)}</td></tr>`).join('')}</tbody></table>
 <p class="leise dazu">Zum Aufhängen. Mit zwei Standfüßen ${euro(p.aufpreis.fuesse)} mehr, Kreis und Herz mit Ständer ${euro(p.aufpreis.staender)} mehr.</p>`
-  : `<table class="beispiele groessen"><caption class="unsichtbar">Größen und Preise</caption><tbody>${p.groessen.map(([n, m, c]) => `<tr><th scope="row">${n}</th><td>${m}</td><td>${euro(c)}</td></tr>`).join('')}</tbody></table>${p.aufpreis ? `
+  : `<table class="beispiele groessen${p.groessen[0][3] ? ' teile' : ''}"><caption class="unsichtbar">Größen und Preise</caption><tbody>${p.groessen.map(([n, m, c, teil]) => `<tr><th scope="row">${teil ? `<a href="${w}gestalten/${p.gestaltung}.html?form=${teil.id}">${n}</a>` : n}</th><td>${m}</td><td>${euro(c)}</td></tr>`).join('')}</tbody></table>${p.aufpreis ? `
 <p class="leise dazu">Je Karte, zum Aufhängen. Mit zwei Standfüßen ${euro(p.aufpreis.fuesse)} mehr, mit Ihrer eigenen Strecke ${euro(p.aufpreis.strecke)} mehr.</p>` : ''}`);
 /** Teuerste Zusammenstellung und Zahl der Preise, für Suchmaschinen. */
-const spanne = (p) => { const a = p.aufpreis || {}; return { hoch: p.groessen.at(-1)[2] + (a.staender || 0) + (a.strecke ? a.fuesse + a.strecke : 0), zahl: p.groessen.length * (a.weiss ? 6 : a.strecke ? 4 : 1) }; };
+const spanne = (p) => { const a = p.aufpreis || {}; return { hoch: Math.max(...p.groessen.map((g) => g[2])) + (a.staender || 0) + (a.strecke ? a.fuesse + a.strecke : 0), zahl: p.groessen.length * (a.weiss ? 6 : a.strecke ? 4 : 1) }; };
 
 export default (k) => {
-  const p = GESTALTEN[k], t = TEXT[k], v = SHOP.versand[p.v];
+  const p = GESTALTEN[k], t = TEXT[k], v = SHOP.versand[p.v], wahlweise = p.art === 'wahlweise';          // ohne eigenen Text ist es Katalogware (AGB 2.1)
+  const gross = { LI: ['die große Fassung', 'P'], 'FI-Z': ['Würfeltürme, Fass und Kerker', 'M'] }[k];          // was in einer größeren Versandart kommt
   return {
     pfad: t.pfad, titel: t.titel, text: t.meta, js: ['galerie'],
     ld: { '@context': 'https://schema.org', '@type': 'Product', name: p.titel, sku: p.id, description: t.vor, material: p.material, brand: { '@type': 'Brand', name: SHOP.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: (abPreis(p) / 100).toFixed(2), highPrice: (spanne(p).hoch / 100).toFixed(2), offerCount: spanne(p).zahl } },
@@ -64,11 +84,11 @@ ${galerie(w, p)}
 <h1>${trenn(t.titel)}</h1>
 <p class="vorspann" style="margin:14px 0 0">${t.vor}</p>
 <div class="preisblock"><p class="preis">ab ${euro(abPreis(p))}</p><p>${STEUER}. Zuzüglich <a href="${w}versand-zahlung.html">Versandkosten</a>.</p></div>
-${preisliste(p)}
+${preisliste(p, w)}
 <div class="kaufreihe"><a class="knopf voll" href="${w}${t.ziel}">${t.knopf}</a></div>
-<p class="lieferzeile">${IKON.uhr}<span>Lieferzeit: ${fuellen(`{{~${SHOP.lieferzeit.persoenlich}}}`, w)} ab Auftragsbestätigung.</span></p>
-<p class="lieferzeile">${IKON.paket}<span>${k !== 'LI' ? `${v.name}, ${euro(v.cent)}` : `${v.name} ${euro(v.cent)}, die große Fassung als ${SHOP.versand.P.name} ${euro(SHOP.versand.P.cent)}`}${SHOP.abholung ? ', oder kostenlose Abholung in Rostock nach Absprache' : ''}.</span></p>
-<p class="meldung">${NICHT_WIDERRUFBAR}</p>
+<p class="lieferzeile">${IKON.uhr}<span>Lieferzeit: ${wahlweise ? `${fuellen(`{{~${SHOP.lieferzeit.katalog}}}`, w)}, mit eigenem Text ` : ''}${fuellen(`{{~${SHOP.lieferzeit.persoenlich}}}`, w)} ab Auftragsbestätigung.</span></p>
+<p class="lieferzeile">${IKON.paket}<span>${!gross ? `${v.name}, ${euro(v.cent)}` : `${v.name} ${euro(v.cent)}, ${gross[0]} als ${SHOP.versand[gross[1]].name} ${euro(SHOP.versand[gross[1]].cent)}`}${SHOP.abholung ? ', oder kostenlose Abholung in Rostock nach Absprache' : ''}.</span></p>
+${wahlweise ? `<p class="meldung">Ohne eigenen Text können Sie den Kauf innerhalb von 14 Tagen widerrufen. Steht ein Name oder Text darauf, den Sie eingegeben haben, geht das nicht: Dann ist es nach Ihren persönlichen Vorgaben angefertigt (§ 312g Abs. 2 Nr. 1 BGB). Ihre gesetzlichen Rechte bei Mängeln haben Sie immer. <a href="${w}widerrufsbelehrung.html">Zur Widerrufsbelehrung</a></p>` : `<p class="meldung">${NICHT_WIDERRUFBAR}</p>`}
 ${p.haken ? `<p class="meldung warnung"><strong>Bitte beachten:</strong> ${HAKEN_KURZ.lithophanie}. Das bestätigen Sie an der Kasse noch einmal.</p>` : ''}
 </div>
 </article>
@@ -85,7 +105,7 @@ ${p.haken ? `<p class="meldung warnung"><strong>Bitte beachten:</strong> ${HAKEN
 <div><dt>Hersteller</dt><dd>${hersteller(w)}</dd></div></dl></div>
 <section class="sicherheit" aria-labelledby="sicher"><h2 id="sicher">Sicherheitshinweise</h2><p>${esc(p.sicherheit)}</p></section>
 ${t.quellen ? `<p class="leise">${t.quellen(w)}</p>
-<p class="leise">Beim Gestalten lädt Ihr Browser die Karten direkt bei den Kartendiensten. Welche das sind, steht in der <a href="${w}datenschutz.html">Datenschutzerklärung</a>.</p>` : `<p class="leise">Beispielfoto: Stefan van der Walt, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0</a>.</p>`}
+<p class="leise">Beim Gestalten lädt Ihr Browser die Karten direkt bei den Kartendiensten. Welche das sind, steht in der <a href="${w}datenschutz.html">Datenschutzerklärung</a>.</p>` : p.haken ? `<p class="leise">Beispielfoto: Stefan van der Walt, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0</a>.</p>` : ''}
 </div>
 </div>`,
   };

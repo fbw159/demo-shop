@@ -47,7 +47,7 @@ for (const p of PRODUKTE) {
 }
 for (const k of SELBST) {
   const p = GESTALTEN[k];
-  katalog[k] = { id: p.id, slug: p.slug, seite: p.gestaltung || p.slug, titel: p.titel, art: p.art, v: p.v, bild: kurz(p.bilder[0]), masse: p.masse, material: p.material, dabei: p.dabei, fehlt: p.fehlt && fest(p.fehlt), haken: p.haken, vergleich: [], aufpreis: p.aufpreis, groessen: p.groessen.map(([name, sub, cent], i) => ({ name, sub, cent, v: k === 'LI' && i === 2 ? 'P' : p.v })) };
+  katalog[k] = { id: p.id, slug: p.slug, seite: p.gestaltung || p.slug, titel: p.titel, art: p.art, v: p.v, bild: kurz(p.bilder[0]), masse: p.masse, material: p.material, dabei: p.dabei, fehlt: p.fehlt && fest(p.fehlt), haken: p.haken, vergleich: [], aufpreis: p.aufpreis, weitere: p.weitere, gleiche: p.gleiche, groessen: p.groessen.map(([name, sub, cent, teil], i) => ({ name, sub, cent, v: k === 'LI' && i === 2 ? 'P' : p.v, ...teil })) };
 }
 const druck = DEMO && DEMO.druckdateien ? await baueDruck() : null;          // Fassung der Druckprogramme oder null
 if (!druck) fs.rmSync(path.join(ZIEL, 'druck'), { recursive: true, force: true });
@@ -86,7 +86,7 @@ for (const s of seiten) if (s.js && (s.js.includes('start') || s.js.includes('pr
 for (const s of seiten) schreib(s.pfad, seite(s));
 // Seiten, die es nicht mehr gibt (Artikel aus dem Sortiment, in shop.json ausgeschaltet), wieder entfernen
 const da = new Set(seiten.map((s) => s.pfad)), weg = ['.', 'produkt'].flatMap((o) => fs.readdirSync(path.join(ZIEL, o)).filter((f) => f.endsWith('.html')).map((f) => path.posix.join(o, f))).filter((f) => !da.has(f));
-if (!SELBST.includes('TO') && fs.existsSync(path.join(ZIEL, 'gestalten/reliefkarte.html'))) weg.push('gestalten/reliefkarte.html');
+for (const [k, n] of [['TO', 'reliefkarte'], ['FI', 'figuren']]) if (!SELBST.includes(k) && fs.existsSync(path.join(ZIEL, `gestalten/${n}.html`))) weg.push(`gestalten/${n}.html`);
 for (const f of weg) fs.unlinkSync(path.join(ZIEL, f));
 if (weg.length) console.log(`Entfernt, weil es sie im Shop nicht mehr gibt: ${weg.join(', ')}`);
 schreib('bilder/zeichen.svg', LOGO().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
@@ -103,7 +103,7 @@ if (gen) { const { baueGestaltung } = await import('./gestalten/bauen.mjs'); awa
     for (const [a, b] of paare) { if (!a.test(u)) throw new Error(`${datei}: ${a} nicht gefunden`); u = u.replace(a, b); }
     if (u !== t) fs.writeFileSync(f, u);
   };
-  for (const n of ['stadtkarte', 'reliefkarte', 'leuchtbild'].map((x) => `gestalten/${x}.html`).filter((x) => fs.existsSync(path.join(ZIEL, x)))) {
+  for (const n of ['stadtkarte', 'reliefkarte', 'leuchtbild', 'figuren'].map((x) => `gestalten/${x}.html`).filter((x) => fs.existsSync(path.join(ZIEL, x)))) {
     if (/class="demo"/.test(fs.readFileSync(path.join(ZIEL, n), 'utf8')) !== Boolean(DEMO)) { console.error(`Achtung: ${n} ist noch ${DEMO ? 'ohne' : 'mit'} Demo-Hinweis, bitte mit --generator=… bauen.`); process.exitCode = 1; continue; }
     ersetze(n, [
       [/(js\/app\.js\?v=)[0-9a-f]{8}/, `$1${SHOP.version}`],

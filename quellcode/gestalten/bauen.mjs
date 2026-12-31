@@ -1,4 +1,4 @@
-// Gestaltungsseiten des Shops: Stadtkarte, Reliefkarte und Leuchtbild (mit der runden Lampe) aus dem Quellcode des Generators 3D-Shop (Ordner quellcode/kunde).
+// Gestaltungsseiten des Shops: Stadtkarte, Reliefkarte, Leuchtbild (mit der runden Lampe) und Figuren (mit dem Zubehör) aus dem Quellcode des Generators 3D-Shop (Ordner quellcode/kunde).
 // Rechenkern, Oberfläche und Prüfungen bleiben, wie sie dort sind. Geändert werden nur Kopfzeile, Farben, ein paar Sätze und
 // der letzte Schritt: Statt „Auftrag abschicken“ (Herunterladen) kommt der Auftrag „In den Warenkorb“.
 // Findet der Bau eine Stelle nicht mehr, bricht er ab – dann hat sich der Generator geändert und diese Datei muss nachziehen.
@@ -20,7 +20,7 @@ function tausche(text, paare, wo) {
 const SCHRIFTEN = ['@font-face{font-family:"Archivo";src:url("../schriften/archivo.woff2") format("woff2");font-weight:500 900;font-stretch:90% 125%;font-display:swap}',
   ...[400, 500, 600].map((w) => `@font-face{font-family:"Fira Sans";src:url("../schriften/fira-${w}.woff2") format("woff2");font-weight:${w};font-display:swap}`)].join('\n');
 
-const ARTIKEL = { stadtkarte: 'SK', reliefkarte: 'TO', leuchtbild: 'LI' };
+const ARTIKEL = { stadtkarte: 'SK', reliefkarte: 'TO', leuchtbild: 'LI', figuren: 'FI' };
 const kopf = (seite) => `${demoStreifen}<header class="kopf">
   <a class="marke" href="../index.html" aria-label="${esc(SHOP.name)}, zur Startseite">${LOGO()}<b>${esc(SHOP.name)}</b></a>
   <nav aria-label="Shop"><a href="../${seite}.html">Größen und Preise</a><a href="../sortiment.html">Sortiment</a></nav>
@@ -104,6 +104,24 @@ export async function baueGestaltung(Q, { katalog }) {
       ['So leuchtet Ihre Lithophanie mit Licht von hinten.', 'So leuchtet Ihr Bild mit Licht von hinten.'],
       ['Gestalten und Abschicken funktioniert trotzdem.', 'Gestalten und Bestellen funktioniert trotzdem.'],
     ],
+    'figuren.js': [
+      ["ansehen ? 'Auftrag abschicken' : 'Weiter zur Übersicht'", "ansehen ? 'In den Warenkorb' : 'Weiter zur Übersicht'"],
+      ["const title = 'Auftrag wird abgeschickt';", "const title = zb() ? 'Ihr Zubehör kommt in den Warenkorb' : 'Ihre Figuren kommen in den Warenkorb';"],
+      ...ohneDatei('const { mf, mfName } = await projectFile(title, nummer);', "const mf = null, mfName = '';"),
+      ['drucken: [...druckZeilen(e), ...e.zusammenbau],', 'drucken: [],'],
+      ['showDone(info, png, pkg.name, toDesign);', 'await showDone(info, png, pkg.name, toDesign, S.size);'],
+      ['foto(1200, 900, 0xe7edf1)', 'foto(1200, 900, 0xdfe7eb)'],
+      ['Der Auftrag ließ sich nicht abschicken (${x.message || x}).', 'Das hat nicht geklappt (${x.message || x}). Bitte versuchen Sie es noch einmal.'],
+      ...[1, 2].map(() => ['Gestalten und Abschicken funktioniert trotzdem.', 'Gestalten und Bestellen funktioniert trotzdem.']),
+      // Auf der Unterseite steht der Name aus shop.json
+      ['const HERSTELLER = DEFAULTS.hersteller;', `const HERSTELLER = ${JSON.stringify(SHOP.name)};`],
+      // Steuerzeichen und Ähnliches aus den Texten nehmen (js/app.js, rein)
+      ['const rein = (t) => t;', 'const rein = window.HS.rein;'],
+      // Was mehr kostet, steht gleich dabei
+      ["'Gleiche Figuren zählen Sie einfach hoch, für eine andere nehmen Sie „Weitere Figur“.'", 'window.HS.mehrpreis()'],
+      ['<span>${esc(z.label)}</span></button>`', '<span>${esc(z.label)}</span><small>${window.HS.teilpreis(id)}</small></button>`'],
+      ['gehen in zwei Aufträgen.', 'legen Sie bitte in zwei Schritten in den Warenkorb.'],
+    ],
     'viewer.js': [          // Bühne des Leuchtbilds in den Farben des Shops
       ['const STAGE_OFF = 0xd9dce2, STAGE_ON = 0x0b0f18;', 'const STAGE_OFF = 0xdfe7eb, STAGE_ON = 0x16233f;'],
       ['this.ground.material.color.set(on ? 0x2a3142 : 0xbfc4cc);', 'this.ground.material.color.set(on ? 0x6a7da6 : 0xbfc4cc);'],
@@ -119,7 +137,7 @@ export async function baueGestaltung(Q, { katalog }) {
       b.onResolve({ filter: /auftrag\.js$/ }, (a) => (path.dirname(a.importer) === q('kunde') ? { path: path.join(HERE, 'auftrag.js') } : null));
       b.onResolve({ filter: /^generator-auftrag$/ }, () => ({ path: q('kunde/auftrag.js') }));
       b.onResolve({ filter: /^fflate$/ }, (a) => (a.importer.startsWith(HERE) ? { path: q('node_modules/fflate/esm/browser.js') } : null));
-      b.onLoad({ filter: /(kunde[\\/](stadtkarte|topografie|lithophanie|sucher)|lithophanie[\\/]src[\\/]ui[\\/]viewer)\.js$/ }, (a) => { const n = path.basename(a.path); return { contents: tausche(fs.readFileSync(a.path, 'utf8'), texte[n], n), loader: 'js', resolveDir: path.dirname(a.path) }; });
+      b.onLoad({ filter: /(kunde[\\/](stadtkarte|topografie|lithophanie|sucher|figuren)|lithophanie[\\/]src[\\/]ui[\\/]viewer)\.js$/ }, (a) => { const n = path.basename(a.path); return { contents: tausche(fs.readFileSync(a.path, 'utf8'), texte[n], n), loader: 'js', resolveDir: path.dirname(a.path) }; });
     },
   };
 
@@ -236,6 +254,24 @@ export async function baueGestaltung(Q, { katalog }) {
     ]);
     fs.writeFileSync(path.join(ZIEL, 'gestalten/leuchtbild.html'), html);
     console.log(`gestalten/leuchtbild.html ${(html.length / 1048576).toFixed(1)} MB`);
+  }
+
+  // ---------------------------------------------------------------- Figuren und Zubehör
+  if (SELBST.includes('FI')) {
+    const F = (...p) => q('figuren/src/ui', ...p), bilder = Object.fromEntries(fs.readdirSync(F('bilder')).filter((f) => f.endsWith('.webp')).sort().map((f) => [f.slice(0, -5), `data:image/webp;base64,${b64(F('bilder', f))}`]));
+    const worker = await text({ ...basis, entryPoints: [q('figuren/src/worker/worker.js')] });
+    const main = await text({ ...basis, entryPoints: [q('kunde/figuren.js')], plugins: [eingriff] });
+    const html = gemeinsam(lies('kunde/figuren.html'), 'figuren', 'Tabletop-Figuren gestalten', 'Eigene Fantasy-Figuren und Zubehör für den Spieltisch: Volk, Ausrüstung, Farben und Größe wählen, in 3D ansehen und in den Warenkorb legen.', [
+      ['Dort sehen Sie noch einmal alles zusammen und schicken den Auftrag ab.', 'Dort sehen Sie noch einmal alles zusammen und legen es in den Warenkorb.'],
+      ['Passt alles, schicken Sie den Auftrag ab.', 'Passt alles, legen Sie es in den Warenkorb.'],
+      ['Anpassen<small>optional</small>', 'Anpassen<small>freiwillig</small>'], ['Name auf der Base <small>(optional)</small>', 'Name auf der Base <small>(freiwillig)</small>'], ['<span id="zb-text-label"></span> <small>(optional)</small>', '<span id="zb-text-label"></span> <small>(freiwillig)</small>'], ['Ihre Wünsche<small>optional</small>', 'Ihre Wünsche<small>freiwillig</small>'],
+      [' Testbetrieb: Aufträge werden noch nicht übertragen, sondern als Datei gespeichert.', ''],
+      ['/*FIGUREN_CSS*/', lies('figuren/src/ui/kacheln.css')], ['/*BILDER_JSON*/', JSON.stringify(bilder)], ['/*WASM_B64*/', kernel],
+      ['/*FONTS_JSON*/', JSON.stringify({ fonts: JSON.parse(fonts).fonts.filter((f) => f.id === 'fira-xb') }).replace(/<\//g, '<\\/')], ['/*ZEICHEN_JSON*/', JSON.stringify({ 'fira-xb': zeichen['fira-xb'] })], ['/*WORKER_JS*/', safeJs(worker)],
+      ['<script>/*MAIN_JS*/</script>', `${vorneweg}<script>${safeJs(main)}</script>`],
+    ]);
+    fs.writeFileSync(path.join(ZIEL, 'gestalten/figuren.html'), html);
+    console.log(`gestalten/figuren.html ${(html.length / 1048576).toFixed(1)} MB`);
   }
 
   // Lizenztexte der Bibliotheken (Tabelle und Texte aus der LIZENZEN.txt des Generators) samt Schriften des Shops

@@ -353,7 +353,9 @@ export const PRODUKTE = [
 const KARTE_SICHER = `Kein Spielzeug. Dünne Türme und Spitzen können stechen, abbrechen und verschluckt werden. Von Kindern unter 3 Jahren fernhalten. Zum Aufhängen zwei Schrauben mit Kopf bis 8 mm und Schaft bis 4 mm verwenden, sie liegen nicht bei. Nicht über Bett oder Sitzplatz hängen. ${HITZE} ${INNEN}`;
 // Leuchtbild und runde Lampe ebenso
 const LICHT_SICHER = `Brandgefahr! Nur mit LED-Licht beleuchten, niemals mit einer echten Kerze, weder im Sockel noch dahinter. Nicht über andere Leuchten stülpen. Nur LED-Teelichter mit verschraubtem Batteriefach verwenden: Verschluckte Knopfzellen sind für Kinder lebensgefährlich. Die dünne Bildplatte kann brechen, Bruchkanten sind scharf. Kein Spielzeug, von Kindern unter 3 Jahren fernhalten. ${HITZE} ${INNEN}`;
-// Reliefkarte (TO) und runde Lampe (LI-L) lassen sich in shop.json unter „zeige“ aus- und einschalten. gestaltung: Seite unter gestalten/, wenn sie anders heißt.
+// Figuren und Zubehör ebenso. Der erste Satz steht so im Wissensspeicher, Dokument 03
+const FIGUR_SICHER = `Kein Spielzeug. Von Kindern unter 3 Jahren fernhalten. Kleine, zum Teil spitze Teile können abbrechen, stechen und verschluckt werden. ${HITZE} ${INNEN}`;
+// Reliefkarte (TO), runde Lampe (LI-L) und Figuren mit Zubehör (FI, FI-Z) lassen sich in shop.json unter „zeige“ aus- und einschalten. gestaltung: Seite unter gestalten/, wenn sie anders heißt.
 export const GESTALTEN = {
   SK: {
     // cent ist der kleinste Preis („ab …“). In groessen stehen die Preise der bunten Karte zum Aufhängen, in aufpreis, was dazukommt
@@ -389,6 +391,29 @@ export const GESTALTEN = {
     sicherheit: LICHT_SICHER,
     haken: ['lithophanie', 'fotorechte'],
     bilder: [{ datei: 'li_4', ton: 'd', alt: 'Runde Lampe im Dunkeln, rundherum leuchtet das Foto einer Katze' }, { datei: 'li_5', ton: 'n', alt: 'Dieselbe Lampe bei Tageslicht: weißes Relief auf schwarzem Sockel, daneben Deckel und LED-Teelicht' }],
+  },
+  // Figuren (FI) und Zubehör (FI-Z) entstehen auf einer Seite, gestalten/figuren.html. Die Preise sind ein Vorschlag vom 30.12.2026, gerechnet wie
+  // in der Preisliste. FI: groessen ist der Preis der ersten Figur, weitere der jeder anderen im selben Stück, gleiche der jeder weiteren
+  // gleichen, je Größe (js/app.js, stueckpreis). FI-Z: je Teil Name, Maße, Preis und { Kennung im Generator, Titel im Warenkorb, Versand }.
+  FI: {
+    id: 'FI', slug: 'tabletop-figuren', gestaltung: 'figuren', titel: 'Tabletop-Figuren', kurzTitel: 'Tabletop-Figuren', cent: 990, v: 'S', art: 'wahlweise',
+    groessen: [['Klein', 'Maßstab 32 mm', 990], ['Mittel', 'Maßstab 54 mm', 1190], ['Groß', 'Maßstab 75 mm', 1490]],
+    weitere: [590, 750, 890], gleiche: [250, 390, 590],
+    masse: 'Ein Mensch ist ohne Base rund 37, 63 oder 88 mm hoch, Zwerge und Goblins sind kleiner, Trolle und Reiter größer. Figuren je nach Höhe 3 bis 5 mm dick, Bases rund ab 25 mm, für Reiter und Vierbeiner länglich ab 60 × 35 mm', material: 'PLA Matte und PLA Basic, vier Farben je Figur aus 19 zur Wahl', dabei: 'Figuren und Bases, zum Zusammenstecken', nichtDabei: 'Würfel, Kleber',
+    sicherheit: FIGUR_SICHER,
+    bilder: [{ datei: 'fi_1', ton: 's', alt: 'Ork mit Doppelaxt, Ritterin mit Schild und Elf mit Bogen, drei farbige flache Figuren auf runden Bases' }, { datei: 'fi_2', ton: 'n', alt: 'Dieselben drei Figuren von hinten: roter Umhang, Köcher und breites Kreuz sind auf der Rückseite eigens gezeichnet' }, { datei: 'fi_3', ton: 'e', alt: 'Ritterin auf einem Pferd mit roter Decke, Goblin auf einem Wolf und ein einzelner Wolf auf länglichen Bases' }, { datei: 'fi_4', ton: 'n', alt: 'Fünf verschiedene Goblins vor einem grauen Troll, vorn einer mit Namen auf der Base' }, { datei: 'fi_5', ton: 's', alt: 'Dieselbe Ritterin in den drei Größen neben einer Karte im Scheckkartenformat', vergleich: true }],
+  },
+  'FI-Z': {
+    id: 'FI-Z', slug: 'tabletop-zubehoer', gestaltung: 'figuren', titel: 'Tabletop-Zubehör', kurzTitel: 'Tabletop-Zubehör', cent: 1390, v: 'S', art: 'wahlweise',
+    groessen: [
+      ['Wachturm', 'Würfelturm, 112 × 161 × 184 mm', 2490, { id: 'wachturm', titel: 'Würfelturm „Wachturm“', v: 'M' }], ['Drachenschlund', 'Würfelturm, 124 × 167 × 189 mm', 2490, { id: 'drache', titel: 'Würfelturm „Drachenschlund“', v: 'M' }], ['Taverne', 'Würfelturm, 119 × 162 × 194 mm', 2490, { id: 'taverne', titel: 'Würfelturm „Taverne“', v: 'M' }],
+      ['Wappenbox', 'für sieben Würfel, 91 × 103 × 25 mm', 1490, { id: 'wappenbox', titel: 'Würfelbox „Wappen“', v: 'S' }], ['Würfelfass', 'mit Schraubdeckel, 67 × 67 × 72 mm', 1490, { id: 'fass', titel: 'Würfelfass', v: 'M' }], ['Würfelarena', 'Würfelteller, 188 × 188 × 25 mm', 1690, { id: 'arena', titel: 'Würfelarena', v: 'S' }], ['Würfelkerker', 'Zelle für Würfel, 61 × 61 × 45 mm', 1490, { id: 'kerker', titel: 'Würfelkerker', v: 'M' }],
+      ['Mauer-Baukasten', '17 Teile, Mauern bis 95 × 72 mm', 1990, { id: 'mauern', titel: 'Mauer-Baukasten', v: 'S' }], ['Steckbäume', '3 Bäume, 96 bis 110 mm hoch', 1590, { id: 'baeume', titel: 'Steckbäume', v: 'S' }], ['Deckung „Lager“', '6 Teile, 45 bis 59 mm hoch', 1590, { id: 'lager', titel: 'Deckung „Lager“', v: 'S' }], ['Deckung „Alte Ruinen“', '4 Teile, 39 bis 61 mm hoch', 1490, { id: 'ruinen', titel: 'Deckung „Alte Ruinen“', v: 'S' }], ['Stapelhügel', '3 Stufen, 167 × 124 × 38 mm', 1590, { id: 'huegel', titel: 'Stapelhügel', v: 'S' }], ['Geländeflächen', '3 Stück, bis 131 × 94 mm', 1590, { id: 'flaechen', titel: 'Geländeflächen', v: 'S' }],
+      ['Zustandsringe', '8 Ringe für eine Basegröße', 1390, { id: 'ringe', titel: 'Zustandsringe', v: 'S' }], ['Marschblock', 'bis 4 Reihen, 96 bis 216 mm lang', 1390, { id: 'marschblock', titel: 'Marschblock', v: 'S' }], ['Messschwert und Messdolch', '12 und 6 Zoll', 1390, { id: 'klingen', titel: 'Messschwert und Messdolch', v: 'S' }],
+    ],
+    masse: 'Breite × Tiefe × Höhe stehen oben bei jedem Teil', material: 'PLA Matte und PLA Basic, Farben je Teil aus 19 zur Wahl', dabei: 'das gewählte Teil oder Set, zum Zusammenstecken ohne Kleber', nichtDabei: 'Würfel, Figuren',
+    sicherheit: FIGUR_SICHER,
+    bilder: [{ datei: 'fz_1', ton: 'e', alt: 'Grauer Würfelturm mit Zinnen und rotem Banner, davor zwei Figuren und zwei Würfel' }, { datei: 'fz_2', ton: 'n', alt: 'Zwei Würfeltürme: ein roter Drachenkopf mit offenem Maul und ein Fachwerkhaus mit rotem Dach' }, { datei: 'fz_3', ton: 's', alt: 'Gelände für den Spieltisch: gesteckte Mauern, drei Bäume, Grabsteine, Brunnen und türkise Kristalle' }, { datei: 'fz_4', ton: 'n', alt: 'Runde Würfelarena, Wappenbox mit Krone und Namen, Fass und Würfelkerker' }, { datei: 'fz_5', ton: 'e', alt: 'Marschblock mit acht Figuren, Figuren in farbigen Zustandsringen und ein Messdolch mit Zollmarken' }, { datei: 'fz_6', ton: 's', alt: 'Der Wachturm neben einer Karte im Scheckkartenformat', vergleich: true }],
   },
   LD: {
     id: 'LD', slug: 'druckauftrag', titel: 'Druck nach Ihrer Datei', kurzTitel: 'Druckauftrag', cent: 1290, art: 'anfrage',

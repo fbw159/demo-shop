@@ -8,15 +8,16 @@ DENSO WAVE INCORPORATED.
 In der Demo kommt die Software dazu, die Projektdateien zum Drucken rechnet. Ihre Lizenzen stehen in druck/LIZENZEN.txt.
 
   Bibliothek / Schrift      wofür                                   Lizenz          in
-  manifold-3d 3.5.5, 4.0.0  Geometriekern (WebAssembly)             Apache-2.0      Stadtkarte und Topografie (3.5.5), Lithophanie (4.0.0)
+  manifold-3d 3.5.5, 4.0.0  Geometriekern (WebAssembly)             Apache-2.0      Stadtkarte, Topografie und Figuren (3.5.5), Lithophanie (4.0.0)
   three.js 0.187.0          3D-Vorschau                             MIT             alle
   Leaflet 1.9.4             Kartenansicht                           BSD-2-Clause    Stadtkarte, Topografie
-  opentype.js 1.3.4         Schriftumrisse                          MIT             Stadtkarte, Topografie
+  opentype.js 1.3.4         Schriftumrisse                          MIT             Stadtkarte, Topografie, Figuren
   fflate 0.8.2              ZIP/3MF-Kompression                     MIT             alle
   earcut 3.2.4              Triangulierung von Polygonen            ISC             Lithophanie
   Draco-Dekoder (glTF)      komprimierte 3D-Kacheln (Schweiz)       Apache-2.0      Stadtkarte
   meshoptimizer-Dekoder     komprimierte 3D-Kacheln (Niederlande)   MIT             Stadtkarte
-  Fira Sans                 Schrift der Oberfläche, „NUR LED“       SIL OFL 1.1     alle
+  Fira Sans                 Schrift der Oberfläche, „NUR LED“,      SIL OFL 1.1     alle
+                            Schrift auf Figuren und Zubehör
   Archivo Black             Überschriften, Schrift der Karte        SIL OFL 1.1     alle
   Pacifico                  Schrift auf Stadtkarte und Reliefkarte  SIL OFL 1.1     Stadtkarte, Topografie
 
@@ -31,10 +32,12 @@ Diese abgeleitete Datenbank steht selbst unter der ODbL 1.0. Lesbar liegt sie hi
 github.com/fbw159/Generator_3D-Shop, quellcode/stadtkarte/src/core/wahrzeichen_osm.js
 
 Die Topografie beruht auf dem Topografie-Generator 4.0 von Lennart (eigene Entwicklung,
-github.com/lennartbrokate-hue/Topographie-Generator-).
+github.com/lennartbrokate-hue/Topographie-Generator-), die Figuren auf seinem Figurengenerator 3.1
+(eigene Entwicklung, github.com/lennartbrokate-hue/congenial-disco). Alle Figuren, Waffen, Zeichen
+und das Zubehör sind eigene Zeichnungen, fremde Modelle oder Bilder stecken nicht darin.
 
 ------------------------------------------------------------------------------
-manifold-3d 3.5.5 (Stadtkarte, Topografie) und 4.0.0 (Lithophanie) – Geometriekern (WebAssembly) – Lizenz: Apache-2.0
+manifold-3d 3.5.5 (Stadtkarte, Topografie, Figuren) und 4.0.0 (Lithophanie) – Geometriekern (WebAssembly) – Lizenz: Apache-2.0
 Quelle: https://github.com/elalish/manifold#readme
 ------------------------------------------------------------------------------
 

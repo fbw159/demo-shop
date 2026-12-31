@@ -7,8 +7,8 @@ Wir liefern an Adressen in Deutschland. Sie wohnen in einem anderen Land der EU?
 | **Versandart**               | **Kosten** | **Wofür**                                                                                  |
 |------------------------------|------------|--------------------------------------------------------------------------------------------|
 | Warensendung (Deutsche Post) | {{~3,50 €}} | kleine, flache Teile wie Lesezeichen, Kabelhalter, kleine Schraubdose, Spielkartenbox      |
-| DHL Päckchen S               | {{~4,90 €}} | Untersetzer, Namens- und Türschilder, WLAN-Aufsteller und Ähnliches                        |
-| DHL Päckchen M               | {{~5,90 €}} | Leuchttürme, Liegestuhl, größere Schraubdosen, Organizer, kleine und mittlere Leuchtbilder |
+| DHL Päckchen S               | {{~4,90 €}} | Untersetzer, Namens- und Türschilder, {{#figuren}}Tabletop-Figuren, {{/figuren}}WLAN-Aufsteller und Ähnliches                        |
+| DHL Päckchen M               | {{~5,90 €}} | Leuchttürme, Liegestuhl, größere Schraubdosen, Organizer, {{#figuren}}Würfeltürme, {{/figuren}}kleine und mittlere Leuchtbilder |
 | DHL Paket                    | {{~6,90 €}} | Stadtkarten, {{#reliefkarte}}Reliefkarten, {{/reliefkarte}}große Leuchtbilder{{#lampe}}, Fotolampen{{/lampe}} |
 
 {{~Bestellen Sie mehrere Artikel, zahlen Sie nur einmal: den höchsten Betrag, der auf einen Ihrer Artikel zutrifft.}} Der genaue Betrag steht im Warenkorb und in der Übersicht, bevor Sie bestellen.

@@ -2,18 +2,21 @@
 import { unzipSync, strFromU8 } from 'fflate';
 
 window.HS.dauer.schreiben('kunde.zeit', Date.now());          // app.js löscht die gemerkten Einstellungen 30 Tage nach dem letzten Besuch
-const H = window.HS, ID = document.body.dataset.artikel, MERK = { SK: 'kunde.stadtkarte.v1', TO: 'kunde.topografie.v1', LI: 'kunde.lithophanie.v1' }[ID], frage = new URLSearchParams(location.search);
-/** Gehört dieses Stück zu dieser Seite? Leuchtbild und runde Lampe teilen sich eine. */
+const H = window.HS, ID = document.body.dataset.artikel, MERK = { SK: 'kunde.stadtkarte.v1', TO: 'kunde.topografie.v1', LI: 'kunde.lithophanie.v1', FI: 'kunde.figuren.v1' }[ID], frage = new URLSearchParams(location.search);
+/** Gehört dieses Stück zu dieser Seite? Leuchtbild und runde Lampe teilen sich eine, Figuren und Zubehör ebenso. */
 H.vonHier = (p) => Boolean(p && H.K[p.id] && H.K[p.id].seite === H.K[ID].seite);
 const pos = H.korb.finde(frage.get('pos') || ''), alt = H.vonHier(pos) ? pos.s : null;
 if (alt && alt.stand) { try { localStorage.setItem(MERK, alt.stand); } catch { /* ohne Speicher */ } } else if (frage.has('form')) form(frage.get('form'));
 
-/** ?form=lampe oder bild: Der Knopf auf der Seite der Lampe wählt die Lampe vor, der auf der Seite des Leuchtbilds nimmt sie zurück. */
+/**
+ * ?form=lampe oder bild: Der Knopf auf der Seite der Lampe wählt die Lampe vor, der auf der Seite des Leuchtbilds nimmt sie zurück.
+ * Bei Figuren und Zubehör: figuren, zubehoer oder die Kennung eines Teils (zum Beispiel wachturm).
+ */
 function form(f) {
   let m = null;
   try { m = JSON.parse(localStorage.getItem(MERK) || 'null'); } catch { /* von vorn */ }
   const lampe = Boolean(m && m.shape === 'zylinder');
-  try { if (f === 'lampe' && !lampe && H.K['LI-L']) localStorage.setItem(MERK, JSON.stringify({ holderColor: '#000000', size: 'M', ...m, shape: 'zylinder', contour: 'rechteck', holder: 'lampensockel', lights: 0 })); else if (f === 'bild' && lampe) localStorage.removeItem(MERK); } catch { /* ohne Speicher */ }
+  try { if (ID === 'FI') { const p = { ...(m && m.params) }; if (H.K['FI-Z'].groessen.some((x) => x.id === f)) p.zubehoer = { ...p.zubehoer, id: f }; localStorage.setItem(MERK, JSON.stringify({ ...m, params: { ...p, bereich: f === 'figuren' ? 'figuren' : 'zubehoer' } })); } else if (f === 'lampe' && !lampe && H.K['LI-L']) localStorage.setItem(MERK, JSON.stringify({ holderColor: '#000000', size: 'M', ...m, shape: 'zylinder', contour: 'rechteck', holder: 'lampensockel', lights: 0 })); else if (f === 'bild' && lampe) localStorage.removeItem(MERK); } catch { /* ohne Speicher */ }
   frage.delete('form'); history.replaceState(history.state, '', location.pathname + (String(frage) ? `?${frage}` : ''));
 }
 
@@ -21,11 +24,18 @@ function form(f) {
 const an = (reihe) => { const b = document.querySelector(`${reihe} .opt[aria-pressed="true"]`); return b ? b.dataset.v : ''; };
 /** Kreis und Herz stehen in einem Ständer, die übrigen Formen auf zwei Füßen (wie oneStand im Generator). */
 const halter = () => (['circle', 'heart'].includes(an('#formen')) ? 'staender' : 'fuesse');
-/** Artikel im Katalog: Die runde Lampe entsteht auf der Seite des Leuchtbilds, ist aber ein eigener. */
-H.artikel = () => (ID === 'LI' && an('#formen') === 'zylinder' && H.K['LI-L'] ? 'LI-L' : ID);
+/** Artikel im Katalog: Die runde Lampe entsteht auf der Seite des Leuchtbilds, ist aber ein eigener. So auch das Zubehör auf der Seite der Figuren. */
+H.artikel = () => (ID === 'LI' && an('#formen') === 'zylinder' && H.K['LI-L'] ? 'LI-L' : ID === 'FI' && an('#bereich') === 'zubehoer' ? 'FI-Z' : ID);
+/** Zeile der Preisliste: die Größe, beim Zubehör das Teil. */
+H.stufe = () => (H.artikel() === 'FI-Z' ? H.K['FI-Z'].groessen.findIndex((x) => x.id === an('#zb-liste')) : ['S', 'M', 'L'].indexOf(an('#groessen')));
+/** Figuren: [verschiedene, insgesamt]. Nach der ersten kosten sie weniger (js/app.js, stueckpreis). */
+H.trupp = () => { if (H.artikel() !== 'FI' || !window.__kunde) return undefined; const l = window.__kunde.S.params.figuren; return [l.length, l.reduce((s, q) => s + q.anzahl, 0)]; };
+/** Sätze und Preise, die der Generator in seine Seite einsetzt (bauen.mjs). */
+H.mehrpreis = () => { const i = Math.max(0, H.stufe()), A = H.K.FI; return `Jede weitere gleiche Figur kostet ${H.euro(A.gleiche[i])}, jede andere ${H.euro(A.weitere[i])}.`; };
+H.teilpreis = (id) => H.euro(H.K['FI-Z'].groessen.find((x) => x.id === id).cent);
 const strecke = () => { const e = document.querySelector('#strecke-info'); return Boolean(e && !e.hidden); };
 /** Was den Preis der Karten neben der Größe bestimmt: Schlüssel aus „aufpreis“ in daten/produkte.mjs. Auch für den Warenkorb (auftrag.js). */
-H.wahl = () => ({ SK: () => [an('#farben') === 'weiss' && 'weiss', an('#halt') === 'stehen' && halter()], TO: () => [an('#halt') === 'stehen' && 'fuesse', strecke() && 'strecke'], LI: () => [] }[ID]().filter(Boolean));
+H.wahl = () => ({ SK: () => [an('#farben') === 'weiss' && 'weiss', an('#halt') === 'stehen' && halter()], TO: () => [an('#halt') === 'stehen' && 'fuesse', strecke() && 'strecke'], LI: () => [], FI: () => [] }[ID]().filter(Boolean));
 /** Reliefkarten ohne Rahmen lassen sich aneinanderlegen, jede kostet gleich viel. */
 H.karten = () => (ID === 'TO' && window.__kunde ? Math.max(1, window.__kunde.S.params.fields.list.length) : 1);
 
@@ -33,9 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const ziel = document.querySelector('#preis'), dazu = document.querySelector('#halt-preis'), mehr = document.querySelector('.kopf nav a');
   let zuletzt = '';
   const zeige = () => {
-    const A = H.K[H.artikel()], i = ['S', 'M', 'L'].indexOf(an('#groessen')), t = i < 0 ? '' : H.euro(H.stueckpreis(A, i, H.wahl(), H.karten()));
+    const A = H.K[H.artikel()], i = H.stufe(), t = i < 0 ? '' : H.euro(H.stueckpreis(A, i, H.wahl(), H.karten(), H.trupp()));
     if (dazu) { const h = `, + ${H.euro(A.aufpreis[halter()])}`; if (dazu.textContent !== h) dazu.textContent = h; }
-    // „Größen und Preise“ im Kopf führt zu dem Artikel, der gerade entsteht: Leuchtbild oder runde Lampe
+    // „Größen und Preise“ im Kopf führt zu dem Artikel, der gerade entsteht: Leuchtbild oder runde Lampe, Figuren oder Zubehör
     if (mehr && !mehr.href.endsWith(`/${A.slug}.html`)) mehr.href = `../${A.slug}.html`;
     if (t === zuletzt) return;
     zuletzt = t;

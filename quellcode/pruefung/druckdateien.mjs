@@ -24,7 +24,7 @@ export function lies3mf(b) {
   return { gut: n.includes('3D/3dmodel.model') && n.includes('Metadata/project_settings.config') && /BambuStudio-/.test(strFromU8(z['3D/3dmodel.model'].slice(0, 2000))), platten: (cfg.match(/<plate>/g) || []).length, teile: (cfg.match(/<part /g) || []).length };
 }
 
-/** Gestaltungsseiten: Knopf unter „In den Warenkorb“, auch im Fenster „Im Warenkorb“ und in der Bestellung (Aufruf aus stadtkarte, reliefkarte, leuchtbild und fotolampe). */
+/** Gestaltungsseiten: Knopf unter „In den Warenkorb“, auch im Fenster „Im Warenkorb“ und in der Bestellung (Aufruf aus stadtkarte, reliefkarte, leuchtbild, fotolampe und figuren). */
 export async function projektdatei(p, ok, n, name) {
   if (!(DEMO && DEMO.druckdateien)) { ok(n('Projektdatei ausgeschaltet'), await p.locator('.druck').count(), 0); return; }
   const [d] = await Promise.all([p.waitForEvent('download', { timeout: 180000 }), p.click('.leiste-fuss .druck button')]), x = lies3mf(fs.readFileSync(await d.path()));

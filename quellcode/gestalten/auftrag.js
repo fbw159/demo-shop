@@ -45,12 +45,20 @@ function relief(zeilen, p) {
   return { dabei, material: `PLA Matte in ${farben}${rot ? ', Strecke aus PLA Basic in Rot' : ''}${frei ? `, ${klammern ? 'Klammern und Aufhänger' : 'Aufhänger'} aus PLA Basic in Jadeweiß` : ''}` };
 }
 
+/** Figuren und Zubehör: was dabei ist, woraus es besteht, Zahl der Figuren oder Kennung des Teils, und ob eigener Text darauf steht (dann ohne Widerrufsrecht). */
+function tabletop(art, S) {
+  const material = window.__kunde.material();
+  if (art === 'FI-Z') { const Z = H.K['FI-Z'].groessen[H.stufe()]; return { teil: Z.id, text: window.__kunde.eigenerText(), dabei: Z.name, material }; }
+  const n = S.params.figuren.reduce((s, q) => s + q.anzahl, 0);
+  return { trupp: H.trupp(), text: window.__kunde.eigenerText(), dabei: n > 1 ? `${n} Figuren mit je einer Base` : 'Figur, Base', material };
+}
+
 export async function showDone(info, png, zipName, onAgain, groesse) {
-  const g = Math.max(0, ['S', 'M', 'L'].indexOf(groesse)), datei = `auftrag:${info.nummer}`;
+  const g = H.artikel() === 'FI-Z' ? H.stufe() : Math.max(0, ['S', 'M', 'L'].indexOf(groesse)), datei = `auftrag:${info.nummer}`;
   const OHNE = 'Ihr Browser speichert hier nichts, vielleicht ist es ein privates Fenster oder der Speicher ist voll';
   if (!(await H.dateien.legen(datei, new Blob([paket], { type: 'application/zip' })))) throw new Error(OHNE);
   // Stand dieser Seite, nicht der gemeinsame Speicher: In einem zweiten Tab kann inzwischen ein anderes Stück in Arbeit sein
-  const { S } = window.__kunde, art = H.artikel(), stand = JSON.stringify(ID === 'LI' ? { shape: S.p.shape, contour: S.p.contour, holder: S.p.holder, holderColor: S.p.holderColor, lights: S.p.lights, size: S.size } : { params: S.params, size: S.size, wide: S.wide });
+  const { S } = window.__kunde, art = H.artikel(), stand = JSON.stringify(ID === 'LI' ? { shape: S.p.shape, contour: S.p.contour, holder: S.p.holder, holderColor: S.p.holderColor, lights: S.p.lights, size: S.size } : { params: S.params, size: S.size, wide: S.wide, aktiv: S.aktiv });
   const foto = ID === 'LI' ? { ratio: S.ratio, px: [S.srcW, S.srcH] } : {};
   const zeilen = info.zusammenfassung.filter(([k]) => k !== 'Produkt' && k !== 'Rechte am Foto');
   if (info.kommentar) zeilen.push(['Ihr Wunsch', info.kommentar]);
@@ -59,7 +67,7 @@ export async function showDone(info, png, zipName, onAgain, groesse) {
   // Die weiße Karte braucht Schwarz nur für die Schrift und Rot nur für die Markierung (Zeile „Farben“ aus dem Generator)
   const wahl = H.wahl(), farben = (zeilen.find(([k]) => k === 'Farben') || ['', ''])[1];
   const filament = !wahl.includes('weiss') ? 'Weiß, Marineblau, Grün und Schwarz' : ['Weiß', /Schrift/.test(farben) && 'Schwarz', /Markierung/.test(farben) && 'Rot'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' und ');
-  const teile = art === 'TO' ? relief(zeilen, S.params) : ID === 'LI' ? { dabei: `${art === 'LI-L' ? 'Bildzylinder' : 'Bildplatte'}${hf ? `, ${hf[1]}${art === 'LI-L' ? ', weißer Deckel' : ''}` : ''}`, material: `PLA Basic in Jadeweiß${hf ? `, ${hf[1]} aus PLA Matte in ${hf[2]}` : ''}` } : { dabei: hk ? `Karte, ${hk[1].replace('füßen', 'füße')}` : 'Karte', material: `PLA Matte in ${filament}${hk ? `, ${hk[1].replace('füßen', 'füße')} in ${/schwarz/.test(halter) ? 'Schwarz' : 'Weiß'}` : ''}` };
+  const teile = art === 'TO' ? relief(zeilen, S.params) : ID === 'FI' ? tabletop(art, S) : ID === 'LI' ? { dabei: `${art === 'LI-L' ? 'Bildzylinder' : 'Bildplatte'}${hf ? `, ${hf[1]}${art === 'LI-L' ? ', weißer Deckel' : ''}` : ''}`, material: `PLA Basic in Jadeweiß${hf ? `, ${hf[1]} aus PLA Matte in ${hf[2]}` : ''}` } : { dabei: hk ? `Karte, ${hk[1].replace('füßen', 'füße')}` : 'Karte', material: `PLA Matte in ${filament}${hk ? `, ${hk[1].replace('füßen', 'füße')} in ${/schwarz/.test(halter) ? 'Schwarz' : 'Weiß'}` : ''}` };
   // Zeigt der Browser kein 3D, gibt es kein Vorschaubild. Im Warenkorb steht dann das Bild des Artikels (js/app.js)
   const { bild, rand } = png ? await klein(png) : {}, s = { g, wahl, karten: H.karten(), ...teile, ...foto, auftrag: info.nummer, datei, druck: Boolean(projekt), zeilen, bild, stand, wunsch: info.kommentar || '' };
   if (projekt) await H.dateien.legen(`druck:${info.nummer}`, [projekt]);

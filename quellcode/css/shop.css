@@ -176,6 +176,7 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
   .haupt { display: flex; align-self: stretch; margin-right: 14px; white-space: nowrap; }
   .haupt a { display: inline-flex; align-items: center; padding: 0 clamp(9px, 1vw, 16px); color: var(--tinte); font-weight: 500; text-decoration: none; }
   .haupt a:hover { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .4em; }
+  @media (max-width: 1079px) { .haupt a { padding: 0 7px; } }          /* sieben Punkte passen sonst nicht neben den Namen */
   .haupt a[aria-current] { color: var(--blau); box-shadow: inset 0 -3px 0 var(--blau); }
   .menue-knopf { display: none; }
 }
@@ -312,6 +313,19 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
   .vier .weg:not(.ton-d) .weg-bild { width: 56%; }
   .vier .weg:not(.ton-d) .weg-bild img { object-fit: contain; object-position: center; }
 }
+/* Figuren: eine breite Kachel unter den anderen, am Rechner mit zwei Bildern nebeneinander */
+.weg.breit .weg-bild { display: grid; }
+.weg.breit picture { position: relative; }
+.weg.breit picture + picture { display: none; }
+@media (min-width: 700px) {
+  .weg.weg.breit { grid-column: 1 / -1; flex-direction: row; min-height: 380px; }
+  .weg.weg.breit .weg-text { flex: 0 0 32%; padding-right: 0; padding-bottom: 28px; }
+  .weg.weg.breit .weg-bild { position: relative; inset: auto; width: auto; min-height: 0; grid-template-columns: 1fr 1fr; }
+  .weg.weg.breit .weg-bild img { object-fit: contain; object-position: center; }
+  .weg.breit picture + picture { display: block; }
+  .weg.weg.breit h3 { font-size: clamp(1.4rem, .9rem + 1.15vw, 1.95rem); }
+}
+@media (min-width: 1340px) { .wege { grid-template-rows: 1fr 1fr auto; } }
 
 /* ------------------------------------------------------------------ Waren */
 .waren { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 3vw, 40px) clamp(10px, 1.5vw, 22px); margin: 0; padding: 0; list-style: none; }
@@ -394,6 +408,15 @@ select.eingabe { appearance: none; padding-right: 42px; background-image: url("d
 /* Stadtkarte: zwei Preise je Größe, bunt und weiß */
 .beispiele.zwei td, .beispiele.zwei thead th:not(:first-child) { width: 1%; padding: 13px 0 13px 24px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .beispiele.zwei thead th:not(:first-child) { font-weight: 400; }
+@media (max-width: 460px) {          /* Tabletop-Zubehör: Maße unter den Namen, sonst passen drei Spalten nicht aufs Handy */
+  .beispiele.teile tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--linie); }
+  .beispiele.teile th, .beispiele.teile td { border: 0; }
+  .beispiele.teile th { padding-bottom: 0; }
+  .beispiele.teile td:nth-child(2) { grid-row: 2; padding: 0 0 13px; color: var(--tinte-3); font-size: .94rem; }
+  .beispiele.teile td:last-child { grid-area: 1 / 2; padding-bottom: 0; }
+}
+.beispiele.drei thead th:not(:first-child) { white-space: normal; }          /* Figuren: drei Preise je Größe */
+@media (max-width: 560px) { .beispiele.zwei.drei td, .beispiele.zwei.drei thead th:not(:first-child) { padding-left: 14px; } }
 .beispiele.zwei th small { display: block; color: var(--tinte-3); font-size: .94rem; font-weight: 400; }
 .dazu { margin: 12px 0 0; }
 .zweispalt { display: grid; gap: clamp(28px, 5vw, 80px); }
