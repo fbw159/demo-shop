@@ -373,7 +373,7 @@ export const GESTALTEN = {
     id: 'TO', slug: 'reliefkarte', titel: '3D-Reliefkarte mit eigenem Ausschnitt', kurzTitel: 'Reliefkarte', cent: 2990, v: 'P', art: 'persoenlich',
     groessen: [['Klein', '15 cm', 2990], ['Mittel', '18 cm', 3990], ['Groß', '21 cm, als Rechteck und Sechseck 23 cm', 4990]],
     aufpreis: { fuesse: 200, strecke: 500 },
-    masse: '15, 18, 21 oder 23 cm breit, die Höhe des Reliefs hängt vom Gebiet ab', material: 'PLA Matte in Weiß, Marineblau, Grün und Grau, Meeresboden in zwei Blautönen auch mit Eisblau, eine eigene Strecke aus PLA Basic in Rot', dabei: 'Karte, je nach Wahl Standfüße oder Aufhänger, bei mehreren Karten Klammern zum Verbinden', nichtDabei: 'Schrauben, Dübel',
+    masse: '15, 18, 21 oder 23 cm breit, die Höhe des Reliefs hängt vom Gebiet ab', material: 'PLA Matte in Weiß, Marineblau, Grün und Grau, eine eigene Strecke aus PLA Basic in Rot', dabei: 'Karte, je nach Wahl Standfüße oder Aufhänger, bei mehreren Karten Klammern zum Verbinden', nichtDabei: 'Schrauben, Dübel',
     sicherheit: KARTE_SICHER,
     bilder: [{ datei: 'to_1', ton: 'n', alt: 'Quadratische Reliefkarte der Zugspitze mit weißem Rahmen auf zwei Standfüßen' }, { datei: 'to_2', ton: 'e', alt: 'Dieselbe Karte aus der Nähe: der Eibsee, grauer Fels und weißer Schnee' }, { datei: 'to_5', ton: 'e', alt: 'Reliefkarte mit einer eigenen Strecke als roter Linie vom Tal bis zum Gipfel' }, { datei: 'to_4', ton: 'n', alt: 'Drei sechseckige Karten ohne Rahmen, aneinandergelegt rund um den Königssee' }, { datei: 'to_3', ton: 's', alt: 'Rechteckige Reliefkarte von Rügen neben einer Karte im Scheckkartenformat', vergleich: true }],
   },

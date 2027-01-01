@@ -4,7 +4,7 @@
 
 - 3D-Gebäude und Gelände in Deutschland: © [GeoBasis-DE / BKG](https://www.bkg.bund.de) {{JAHR}} (Daten verändert), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-{{#reliefkarte}}- Meerestiefen für Reliefkarten mit Meeresboden: EMODnet Bathymetry Consortium, [EMODnet Digital Bathymetry (DTM)](https://emodnet.ec.europa.eu/en/bathymetry), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), außerhalb Europas GEBCO Compilation Group (2026), [GEBCO 2026 Grid](https://www.gebco.net). Für den Druck geglättet und überhöht, nicht zur Navigation. Den Grund der meisten Seen bilden wir nach.
+{{#reliefkarte}}- Meerestiefen für Reliefkarten mit Meeresboden: EMODnet Bathymetry Consortium, [EMODnet Digital Bathymetry (DTM)](https://emodnet.ec.europa.eu/en/bathymetry), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), außerhalb Europas GEBCO Compilation Group (2026), [GEBCO 2026 Grid](https://www.gebco.net). Für den Druck geglättet und überhöht, nicht zur Navigation. Wo brauchbare Tiefen fehlen, und bei den meisten Seen, bilden wir den Grund nach.
 
 {{/reliefkarte}}- Karten außerhalb Deutschlands: Die Quellen stehen in der 3D-Ansicht unter „Quellen der Kartendaten“, auf der Rückseite der Karte und auf dem Beileger.
 

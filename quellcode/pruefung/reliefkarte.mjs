@@ -62,7 +62,7 @@ export default async function pruefe({ U, ok, seite }) {
   await meeresboden({ U, ok, seite });
 }
 
-/** Wellen, Meeresboden oder Seegrund, ein oder zwei Blautöne; Rahmen in einem Stück oder als eigenes Teil. Kostet alles gleich viel. */
+/** Wellen oder Seegrund, gewählt schon beim Gestalten oder in der 3D-Ansicht; Rahmen in einem Stück oder als eigenes Teil. Kostet alles gleich viel. */
 async function meeresboden({ U, ok, seite }) {
   const p = await seite(390, 844), n = (t) => `Seegrund: ${t}`, zahl = await dienste(p.context(), U, SEE); p.setDefaultTimeout(240000);
   const ruhig = async () => { await p.waitForFunction(() => window.__kunde.S.phase === 'ansehen' && !window.__kunde.S.busy); await p.waitForTimeout(500); }, betrag = async () => ((await p.textContent('#preis')).match(/[\d,]+\s€/) || [''])[0];
@@ -70,20 +70,20 @@ async function meeresboden({ U, ok, seite }) {
   await p.geh('gestalten/reliefkarte.html'); await p.waitForFunction(() => window.__kunde); await p.waitForTimeout(1000);
   await p.fill('#q', 'Tiefsee'); await p.click('#btn-suche'); await p.waitForSelector('#treffer li[data-i]'); await p.locator('#treffer li[data-i]').first().click(); await p.waitForTimeout(1200);
   await p.evaluate(() => { const k = window.__kunde; k.S.params.groundWidth = 12000; k.fieldsChanged(); }); await p.waitForTimeout(500);
-  await p.click('#halt .opt[data-v="wand"]'); await p.click('#btn-weiter'); await ruhig(); const preis = await betrag();
-  ok(n('zuerst Wellen und Rahmen in einem Stück, wie bisher'), await lage(), ['off', false, true]);
-  ok(n('die Wahl steht in der 3D-Ansicht'), await p.evaluate(() => [...document.querySelectorAll('#boden .opt')].map((b) => [b.dataset.v, b.getAttribute('aria-pressed'), b.offsetHeight >= 44])), [['off', 'true', true], ['one', 'false', true], ['two', 'false', true]]);
-  await p.click('#boden .opt[data-v="one"]'); await ruhig(); await p.locator('#s-boden').scrollIntoViewIfNeeded(); await p.bild('6_boden_eins');
-  ok(n('ein Blau, Rahmen als eigenes Teil'), await lage(), ['one', true, false]); ok(n('Hinweis: nachgebildet'), /nachgebildet/.test(await text('#boden-info')), true);
-  await p.click('#rahmen .opt[data-v="0"]'); await ruhig(); ok(n('ein Blau, Rahmen in einem Stück'), await lage(), ['one', false, false]);
-  await p.click('#boden .opt[data-v="two"]'); await ruhig(); await p.locator('#s-boden').scrollIntoViewIfNeeded(); await p.bild('7_boden_zwei');
-  ok(n('zwei Blautöne, der Rahmen ist dann immer ein eigenes Teil'), [await lage(), await p.isDisabled('#rahmen .opt[data-v="0"]')], [['two', true, false], true]); ok(n('kostet gleich viel'), await betrag(), preis);
-  const blick = await text('#zusammenfassung'); ok(n('Übersicht'), [/Seegrund statt Wellen, zwei Blautöne \(Seegrund nachgebildet\)/, /Eisblau \(/, /Rahmen als eigenes Teil/].map((x) => x.test(blick)), [true, true, true]);
+  const gewaehlt = (q) => p.evaluate((id) => [...document.querySelectorAll(`${id} .opt`)].map((b) => [b.dataset.v, b.getAttribute('aria-pressed'), b.offsetHeight >= 44]), q);
+  await p.click('#halt .opt[data-v="wand"]'); ok(n('beim Gestalten: zuerst Wellen und Rahmen in einem Stück'), [await gewaehlt('#boden-wahl'), await gewaehlt('#rahmen-wahl')], [[['off', 'true', true], ['one', 'false', true]], [['0', 'true', true], ['1', 'false', true]]]); const vorab = await betrag();
+  await p.click('#boden-wahl .opt[data-v="one"]'); await p.waitForTimeout(200); await p.locator('#s-wahl').scrollIntoViewIfNeeded(); await p.bild('6_boden_wahl');
+  ok(n('Meeresboden gewählt, der Rahmen wird ein eigenes Teil, der Preis bleibt'), [(await gewaehlt('#boden-wahl'))[1][1], (await gewaehlt('#rahmen-wahl'))[1][1], await betrag()], ['true', 'true', vorab]);
+  await p.click('#btn-weiter'); await ruhig(); const preis = await betrag(); await p.locator('#s-boden').scrollIntoViewIfNeeded(); await p.bild('7_boden');
+  ok(n('die erste 3D-Ansicht zeigt schon den Grund'), [await lage(), await gewaehlt('#boden')], [['one', true, false], [['off', 'false', true], ['one', 'true', true]]]); ok(n('Hinweis: nachgebildet'), /nachgebildet/.test(await text('#boden-info')), true);
+  await p.click('#rahmen .opt[data-v="0"]'); await ruhig(); ok(n('Rahmen in einem Stück'), await lage(), ['one', false, false]);
+  await p.click('#boden .opt[data-v="off"]'); await ruhig(); ok(n('zurück zu Wellen'), await lage(), ['off', false, true]);
+  await p.click('#boden .opt[data-v="one"]'); await ruhig(); await p.click('#rahmen .opt[data-v="1"]'); await ruhig(); ok(n('wieder der Grund, Rahmen als eigenes Teil'), await lage(), ['one', true, false]); ok(n('kostet gleich viel'), await betrag(), preis);
+  const blick = await text('#zusammenfassung'); ok(n('Übersicht'), [/Seegrund statt Wellen \(nachgebildet\)/, /Rahmen als eigenes Teil/, /Eisblau/].map((x) => x.test(blick)), [true, true, false]);
   await projektdatei(p, ok, n, /^Topografie_.*\.3mf$/);
   await p.click('#btn-weiter'); await p.waitForSelector('#fertig[open]'); await p.click('text=Zum Warenkorb'); await p.waitForTimeout(800); await p.bild('8_boden_korb');
   const korb = await text('#posten'), teil = await p.evaluate(() => { const i = window.HS.info(window.HS.korb.liste()[0]); return [i.dabei, i.material]; }); ok(n('Warenkorb nennt den Seegrund'), /Seegrund statt Wellen/.test(korb), true);
-  ok(n('Material mit Eisblau'), teil, ['Karte', 'PLA Matte in Weiß, Marineblau, Eisblau und Grün']);
-  await p.click('text=Ändern'); await p.waitForFunction(() => window.__kunde); await p.waitForTimeout(1000); await p.click('#btn-weiter'); await ruhig(); ok(n('Ändern holt die Wahl zurück'), await lage(), ['two', true, false]);
-  await p.click('#boden .opt[data-v="off"]'); await ruhig(); ok(n('zurück zu Wellen, Rahmen wieder in einem Stück'), await lage(), ['off', false, true]);
+  ok(n('Lieferumfang und Material'), teil, ['Karte', 'PLA Matte in Weiß, Marineblau und Grün']);
+  await p.click('text=Ändern'); await p.waitForFunction(() => window.__kunde); await p.waitForTimeout(1000); await p.click('#btn-weiter'); await ruhig(); ok(n('Ändern holt die Wahl zurück'), await lage(), ['one', true, false]);
   ok(n('keine Verbindung zu anderen Servern'), zahl.andere, []); await p.fertig();
 }
