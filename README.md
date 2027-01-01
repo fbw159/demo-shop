@@ -6,7 +6,7 @@ Die Shop-Website als Demo zum Ausprobieren: Sortiment, Warenkorb, Kasse und die 
 
 **Neu am 01.01.2027:** Auf der Reliefkarte gibt es statt der Wellen auch den Meeresboden und den weißen Rahmen als eigenes Teil. Beides wählt man beim Gestalten und kann es in der 3D-Ansicht noch ändern, der Preis bleibt gleich. Fehlen für ein Gebiet brauchbare Tiefen, wird der Meeresboden nachgebildet, und das steht dabei. **Neu am 31.12.2026:** Tabletop-Figuren und Tabletop-Zubehör zum Selbstgestalten, siehe „Figuren“. **Neu am 30.12.2026:** Zu allem, was sich selbst gestalten lässt, gibt es in der Demo die fertige Projektdatei für Bambu Studio, siehe „Projektdateien zum Drucken“.
 
-**Stand 01.01.2027**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.23.
+**Stand 01.01.2027**, Gestaltungsseiten aus dem [Generator 3D-Shop](https://github.com/fbw159/Generator_3D-Shop) 3.24.
 
 ---
 
